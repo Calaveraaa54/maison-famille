@@ -58,9 +58,9 @@ function ecrire(id, o) {
 }
 `;
 // Page de résultats copiée par la personne (Ctrl+A, Ctrl+C) puis collée ici : une ligne par annonce, avec son lien quand il est présent.
-const PRIX = /(?<!\d)(\d{1,3}(?:[ .]\d{3})+|\d{4,7}) ?€(?! ?\/)/g;
+const PRIX = /(?<!\d)(\d{1,3}(?:[ .]\d{3})+|\d{4,7}) ?€(?![ |]*(?:\/|par\b))/g;
 export function lirePage(texte, liens = []) {
-  const t = String(texte || '').replace(/\s*[\r\n]\s*/g, ' | ').replace(/[\u00a0\u202f\u2009\s]+/g, ' '), P = [...t.matchAll(PRIX)].map(m => m.index), L = [], vus = new Set();
+  const t = String(texte || '').replace(/\s*[\r\n]\s*/g, ' | ').replace(/[\u00a0\u202f\u2009\s]+/g, ' '), P = [...t.matchAll(PRIX)].map(m => m.index).reduce((R, i) => (!R.length || /(?<!\d)\d{5}(?!\d)/.test(t.slice(R.at(-1), i)) ? R.push(i) : 0, R), []), L = [], vus = new Set();
   P.forEach((a, k) => { const bloc = t.slice(a, Math.min(P[k + 1] ?? t.length, a + 420)), x = lireTexte(bloc); if (!x.prix || !x.cp || !x.surface) return; const cle = [x.prix, x.surface, x.cp].join('-'); if (vus.has(cle)) return; vus.add(cle);
     const l = liens.find(l => { const y = lireTexte(l.texte); return y.prix === x.prix && y.surface === x.surface && y.cp === x.cp; });
     L.push({ ...x, id: l?.id || cle, texte: bloc.trim().slice(0, 400), url: l ? 'https://www.leboncoin.fr/ad/ventes_immobilieres/' + l.id : `https://www.leboncoin.fr/recherche?category=9&locations=${encodeURIComponent(x.titre + '_' + x.cp)}&price=${x.prix}-${x.prix}` }); });
