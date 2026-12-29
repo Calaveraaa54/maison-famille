@@ -1,0 +1,28 @@
+name: Installer la nouvelle version
+on:
+  push: { branches: [nouvelle-version], paths: ['.github/workflows/installer-maj.yml'] }
+permissions: { contents: write }
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: nouvelle-version, path: envoi }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site-en-ligne }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: |
+          cat envoi/partie-00 envoi/partie-01 > app.tar.xz
+          echo "0ffc43c668e85111fc3ac1eb12352db270cfd78b9db5f45a147082620bea3029  app.tar.xz" | sha256sum -c
+          mkdir neuf; tar -xJf app.tar.xz -C neuf
+          (cd neuf && node --test moteur/essais.test.mjs)
+          cd site-en-ligne
+          git rev-parse HEAD
+          rm -rf donnees moteur site config.json
+          cp -r ../neuf/donnees ../neuf/moteur ../neuf/site ../neuf/config.json .
+          git config user.name maison-famille; git config user.email maison@example.invalid
+          git add -A donnees moteur site config.json
+          git commit -q -m "Nouvelle version de l'application"
+          git push -q origin main
