@@ -1,0 +1,34 @@
+name: Veille immobilière
+on:
+  schedule:
+    - cron: '17 1,5,9,13,17,21 * * *'  # toutes les 4 heures (heure UTC)
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: veille, cancel-in-progress: false }
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    environment: { name: github-pages, url: '${{ steps.site.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Retrouver les textes déjà lus (non publiés)
+        uses: actions/cache@v4
+        with: { path: prive, key: 'textes-${{ github.run_id }}', restore-keys: textes- }
+      - name: Vérifier les règles de notation
+        run: node --test moteur/essais.test.mjs
+      - name: Chercher, noter, alerter
+        run: node moteur/veille.mjs --minutes=85
+        env:
+          NTFY_CANAL: ${{ secrets.NTFY_CANAL }}
+          FAMILLE_CODE: ${{ secrets.FAMILLE_CODE }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - name: Enregistrer l'historique
+        run: bash moteur/enregistrer.sh
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: site
+        uses: actions/deploy-pages@v4
