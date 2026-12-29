@@ -15,7 +15,7 @@ const CR = {
 };
 const ligne = c => { const p = c.poids || POIDS[c.id]; return `<div class="il ${c.etat}"><span>${NOM[c.id]}</span><i><b style="width:${Math.round((c.val ?? 0) * 100)}%"></b></i><em>${pt(p * (c.val ?? 0))}/${p}</em></div>`; };
 const DEP = { A: 'très économe', B: 'économe', C: 'correcte', D: 'moyenne', E: 'gourmande', F: 'très gourmande', G: 'une passoire' };
-import { lignes } from './comparer.js?v=9';
+import { lignes } from './comparer.js?v=10';
 const LC = Object.fromEntries(lignes().map(l => [l.id, l]));
 const SUR = { confirme: 'Confirmé : écrit au même chiffre à deux endroits.', seul: 'Écrit à un seul endroit de l\'annonce. À faire confirmer.', contredit: 'La fiche de la maison montre où chaque chiffre est écrit.', brute: 'Surface habitable non précisée.' };
 const T = {
@@ -40,7 +40,7 @@ const T = {
   pris: () => ({ t: 'Signalée comme prise', d: 'Quelqu\'un de la famille l\'a apprise vendue ou sous offre.', c: 'Un bouton sur la fiche permet de le dire, ou de revenir en arrière.' }),
   mot: (a, id) => T.crit(a, id),
   cout: a => ({ t: 'Ce que ça coûterait vraiment', d: `Bleu : le prix. Gris : le notaire. Orange : les travaux${a.couts.travaux == null ? ', ici inconnus' : ''}. Le trait marque le maximum de la famille.`, c: `Notaire : environ 8,5 % du prix, soit ${eu(a.couts.notaire)}.` }),
-  nego: a => ({ t: `Négocier de ${a.nego.bas} à ${a.nego.haut} %`, d: `Première offre vers ${eu(a.nego.premiereOffre)}, pour finir vers ${eu(a.nego.prixVise)}.`, c: `On part de 3 à 6 %, puis on ajoute selon la durée en vente, les baisses, l'énergie, les travaux et les prix autour.` }),
+  nego: a => ({ t: `Négocier de ${a.nego.bas} à ${a.nego.haut} %`, d: `Première offre vers ${eu(a.nego.premiereOffre)}, pour finir vers ${eu(a.nego.prixVise)}.`, c: `On calcule d'abord ce que vaut la maison : annonces du même style et du même état, puis vraies ventes autour. On retire les défauts à payer, et on tient compte de la durée en vente.` }),
   marche: a => { const m = a.nego.marche; return { t: m.ecart ? `${Math.abs(m.ecart)} % ${m.ecart > 0 ? 'au-dessus' : 'en dessous'} du repère` : 'Au même prix que le repère', d: `Le repère est de ${eu(m.mediane)} : ce que coûterait cette surface au prix des maisons semblables vendues autour.`, c: `${m.n} ventes réelles à moins de ${m.rayon} km, publiées par l'État. Prix au m² du milieu, ${eu(m.m2)}, multiplié par la surface. L'état des maisons n'est pas connu.` }; },
   ici: a => ({ t: `Dans la commune même`, d: 'Toutes les maisons vendues seules dans la commune, grandes et petites.', c: 'Le prix du milieu : la moitié s\'est vendue plus cher, la moitié moins cher. Peu de ventes, repère fragile.' }),
   courbe: () => ({ t: 'L\'histoire du prix', d: 'Chaque point est un prix affiché. La ligne descend quand le vendeur baisse.', c: 'Relevé à chaque passage du robot, ou donné par le site.' }),

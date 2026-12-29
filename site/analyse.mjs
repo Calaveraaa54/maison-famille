@@ -1,6 +1,7 @@
 // Cerveau commun : utilisé par le robot (Node) ET par le site (navigateur).
 // Règle de conduite : ce que l'annonce ne dit pas reste « à vérifier », jamais inventé.
-import { decider } from './chiffres.js?v=9';
+import { decider } from './chiffres.js?v=10';
+import { honorairesDe, questionFrais } from './frais.js?v=10';
 export const sansAccent = (t = '') => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/œ/g, 'oe').replace(/[’‘`´]/g, "'").replace(/[\u00a0\u202f\u2009]/g, ' ');
 // Texte prêt pour les règles : accents retirés, « m2 » et milliers unifiés.
@@ -55,6 +56,7 @@ export function extraireFaits(titre = '', texte = '') {
   const pi = t.match(/\b(\d{1,2}) pieces?\b/); if (pi) f.pieces = +pi[1];
   const d = t.match(/(?:dpe|classe energ\w*|etiquette energ\w*|consommation energ\w*)[^a-z\d]{0,6}(?:classe )?\(?([a-g])\b(?!')/); if (d) f.dpe = d[1].toUpperCase();
   // Combles ou grenier : « oui » seulement si l'annonce les dit aménageables, sinon « voir ». Combles perdus ou déjà aménagés : rien.
+  if (/batiments de france|\babf\b|(?:perimetre|abords?|secteur|proximite|zone)[^.]{0,30}monuments? historiques?|site (?:classe|inscrit)\b|secteur sauvegarde/.test(t)) f.abf = 1;
   // Idées de la famille : sans vis-à-vis, sans mur commun. Seulement si c'est écrit, jamais déduit d'un silence.
   if (/(?:sans|aucun|pas de|ni|absence de|0) (?:aucun )?(?:vis[- ]a[- ]vis|voisins? (?:direct|immediat|proche|vis))|sans (?:aucun )?voisins?\b|(?:sans|aucun) voisinage/.test(t) && !/(?:sans|pas de|aucun) vis[- ]a[- ]vis[^.;,]{0,12}(?:sur la terrasse|en facade seulement)/.test(t)) f.visavis = 1;
   if (/non[- ]mitoyen|sans (?:aucune? )?mitoyen|pas de mitoyen|aucune mitoyen|pas mitoyen|(?:maison|habitation|pavillon|longere|fermette|propriete|villa)s? (?:[a-z]+ ){0,2}(?:independante?|individuelle?|isolee?)\b(?! de)|independante? sur (?:ses )?(?:4|quatre) (?:faces|cotes)|4 faces/.test(t)) f.seule = 1;
@@ -139,22 +141,23 @@ export function analyser(a, cfg, ctx = {}) {
   const fiches = a.annonces || [{ site: 'annonce', texte: a.texte || '', rel: { surface: a.surface ? [{ v: a.surface, ou: 'fiche' }] : [], chambres: a.chambres ? [{ v: a.chambres, ou: 'fiche' }] : [] } }], CH = { surface: decider('surface', fiches), chambres: decider('chambres', fiches) };
   const tout0 = fiches.map(x => x.texte).join(' . '); for (const c of Object.values(CH)) for (const p of c?.preuves || []) if (p.ou === 'texte' && p.ph) p.ph = p.ph.split(' … ').map(x => citation(x, tout0).replace(/^…|…$/g, '')).join(' … ');
   const f = extraireFaits(a.titre, a.texte), S = CH.surface, K = CH.chambres, faits = {
-    prix: a.prix ?? f.prix ?? null, surface: S?.v ?? S?.brute ?? null, terrain: (a.src && f.terrain && a.terrain && !new RegExp('\\b' + a.terrain + '\\b').test(t) ? f.terrain : Math.max(f.enSus?.includes(a.terrain) ? 0 : a.terrain || 0, f.terrain || 0)) || null, combles: f.combles || null, ...(f.visavis ? { visavis: 1 } : {}), ...(f.seule ? { seule: 1 } : {}), ...(S?.etat === 'brute' || f.brute && f.brute === S?.v && S.etat !== 'confirme' ? { brute: true } : {}), ...(S?.haut ? { surfaceHaut: S.haut } : {}), ...(S?.principale ? { principale: S.principale } : {}), ...(K?.haut ? { chambresHaut: K.haut } : {}), ...(K?.possibles ? { chambresPlus: K.possibles } : {}), sur: { ...(S ? { surface: S.etat } : {}), ...(K ? { chambres: K.etat } : {}) },
+    prix: a.prix ?? f.prix ?? null, surface: S?.v ?? S?.brute ?? null, terrain: (a.src && f.terrain && a.terrain && !new RegExp('\\b' + a.terrain + '\\b').test(t) ? f.terrain : Math.max(f.enSus?.includes(a.terrain) ? 0 : a.terrain || 0, f.terrain || 0)) || null, combles: f.combles || null, ...(f.visavis ? { visavis: 1 } : {}), ...(f.abf ? { abf: 1 } : {}), ...(f.seule ? { seule: 1 } : {}), ...(S?.etat === 'brute' || f.brute && f.brute === S?.v && S.etat !== 'confirme' ? { brute: true } : {}), ...(S?.haut ? { surfaceHaut: S.haut } : {}), ...(S?.principale ? { principale: S.principale } : {}), ...(K?.haut ? { chambresHaut: K.haut } : {}), ...(K?.possibles ? { chambresPlus: K.possibles } : {}), sur: { ...(S ? { surface: S.etat } : {}), ...(K ? { chambres: K.etat } : {}) },
     chambres: K?.v || null, pieces: a.pieces || f.pieces || null, dpe: a.officiel?.classe || classeDpe(a.kwh, a.ges) || a.dpe || f.dpe || null
   };
   const red = [], cr = [], aDuTexte = (a.texte || '').length > 120;
-  const tv = estimerTravaux(t, faits), prix = faits.prix, notaire = prix ? arrondi(prix * .085, 100) : null, E = n => n.toLocaleString('fr-FR') + ' €';
+  const tv = estimerTravaux(t, faits), prix = faits.prix, notaire = prix ? arrondi(prix * .085, 100) : null, frais = prix ? a.frais || honorairesDe(a.texte, prix) : null, enPlus = frais?.etat === 'ensus' ? frais.montant || 0 : 0, paye = prix + enPlus, E = n => n.toLocaleString('fr-FR') + ' €';
 
   // 1. Budget : le prix est un fait, les travaux sont une estimation. Rouge seulement si l'annonce elle-même parle de très gros travaux.
   if (prix) {
-    const cap = prix <= C.petitPrix ? C.travauxMaxSiPetitPrix : C.travauxMax, reste = Math.max(0, Math.min(cap, C.budgetTotalMax - prix)), lourd = tv.niveau === 'total' || tv.niveau === 'ruine', R = `Il reste ${E(reste)} pour des travaux dans votre budget.`, est = tv.bas != null ? `Notre estimation : ${E(tv.bas)} à ${E(tv.haut)}, à confirmer par des devis.` : '';
+    const cap = prix <= C.petitPrix ? C.travauxMaxSiPetitPrix : C.travauxMax, reste = Math.max(0, Math.min(cap, C.budgetTotalMax - paye)), lourd = tv.niveau === 'total' || tv.niveau === 'ruine', R = `Il reste ${E(reste)} pour des travaux dans votre budget.`, est = tv.bas != null ? `Notre estimation : ${E(tv.bas)} à ${E(tv.haut)}, à confirmer par des devis.` : '';
     let v, et, d;
-    if (prix > C.prixMax) { v = 0; et = NON; d = `${E(prix)} : au-dessus du maximum de la famille.`; red.push('Prix supérieur à 150 000 €'); }
+    if (paye > C.prixMax) { v = 0; et = NON; d = `${E(paye)}${enPlus ? ' frais d\'agence compris' : ''} : au-dessus du maximum de la famille.`; red.push('Prix supérieur à 150 000 €'); }
     else if (tv.niveau === 'bon' && !tv.haut || tv.niveau === 'bon' && tv.bas <= reste) { v = 1; et = OUI; d = `${E(prix)}, et l'annonce la dit habitable ou déjà rénovée.`; }
     else if (tv.niveau === 'inconnu' || tv.bas == null) { v = reste >= 40000 ? .85 : .6; et = reste >= 40000 && (tv.bas || 0) <= reste ? OUI : PART; d = `${E(prix)}. ${R} L'annonce ne ${tv.niveau === 'inconnu' ? 'dit pas s\'il y en a' : 'permet pas de les estimer'}.${tv.partiel ? ` Postes cités : ${E(tv.bas)} à ${E(tv.haut)}.` : ''}`; }
     else if (tv.estime <= reste) { v = .95; et = OUI; d = `${E(prix)}. ${R} ${est}`; }
     else if (tv.bas <= reste || !lourd) { v = tv.bas <= reste ? .6 : .4; et = PART; d = `${E(prix)}. ${R} ${est}`; }
     else { v = .15; et = NON; d = `${E(prix)}, avec de très gros travaux annoncés. ${R} ${est}`; if (tv.bas > cap * 1.35 && prix + tv.bas > C.budgetTotalMax) red.push('Trop de travaux par rapport au budget'); }
+    if (enPlus && paye <= C.prixMax) d += ` Frais d'agence à ajouter : ${E(enPlus)}, soit ${E(paye)}.`; else if (frais.etat === 'ensus' && !enPlus) d += ' Frais d\'agence à ajouter, montant non indiqué.';
     cr.push(crit('budget', 'Budget achat + travaux', 13, v, et, d, tv.preuve, tv.niveau === 'inconnu' ? 'Quels travaux sont à prévoir (toiture, électricité, chauffage, assainissement) ? Y a-t-il des devis ?' : 'Avez-vous des devis pour les travaux annoncés ?'));
   } else cr.push(crit('budget', 'Budget achat + travaux', 13, .4, INC, 'Prix non affiché.', '', 'Quel est le prix, honoraires compris ?'));
 
@@ -260,7 +263,7 @@ export function analyser(a, cfg, ctx = {}) {
   const nonE = cr.filter(c => c.etat === NON && c.id !== 'trajet' && c.id !== 'rdc'); if (nonE.length || !faits.terrain || !faits.surface || tv.nue || cr[0].val <= .15 || cr.some(c => c.id === 'dependance' && c.etat === INC) || prix && tv.bas > Math.max(0, C.budgetTotalMax - prix)) note = Math.min(note, 79); if (tv.nue) red.push('Grange ou bâtiment nu, pas une maison'); if (ee === NON) note = Math.min(note, ve <= .1 ? 60 : 74);
   const fiab = Math.round(cr.filter(c => c.etat !== INC).reduce((s, c) => s + c.poids, 0));
   const avis = red.length ? 'ecartee' : note >= C.seuilPepite ? 'pepite' : note >= C.seuilEtudier ? 'etudier' : 'moyenne';
-  return { faits, chiffres: CH, criteres: cr, redhibitoires: [...new Set(red)], note, fiabilite: fiab, avis, travaux: tv, photosDisent: direPhotos(a.vuPhotos), betes: petitesBetes(t, a, faits, ctx).map(b => b.preuve ? { ...b, preuve: citation(b.preuve, (a.titre || '') + ' . ' + (a.texte || '')) } : b), couts: prix ? { prix, notaire, travaux: tv.estime, total: prix + notaire + (tv.estime || 0) } : null, nego: negocier(a, faits, tv, ctx), conseils: conseils(a, faits, tv, t, cr, ctx) };
+  return { faits, chiffres: CH, criteres: cr, redhibitoires: [...new Set(red)], note, fiabilite: fiab, avis, travaux: tv, photosDisent: direPhotos(a.vuPhotos), betes: petitesBetes(t, a, faits, ctx).map(b => b.preuve ? { ...b, preuve: citation(b.preuve, (a.titre || '') + ' . ' + (a.texte || '')) } : b), couts: prix ? { prix, frais, ...(enPlus ? { agence: enPlus } : {}), notaire, travaux: tv.estime, total: paye + notaire + (tv.estime || 0) } : null, nego: negocier(a, faits, tv, ctx), conseils: conseils(a, faits, tv, t, cr, ctx, frais) };
 }
 
 // Ce que les photos montrent et que le texte ne dit pas toujours. Elles précisent un critère, jamais l'inverse d'un fait écrit.
@@ -349,29 +352,42 @@ export function petitesBetes(t, a, f, ctx = {}) {
   return L.sort((x, y) => y.grave - x.grave);
 }
 
+// Négocier : on part de ce que vaut la maison, pas du prix affiché. Deux repères indépendants (la cote des maisons du même style et du même état, les ventes réelles autour), moins les défauts à payer.
+// Puis on borne par ce qu'un vendeur peut entendre selon l'ancienneté de l'annonce. Chaque étape est gardée dans « calcul » et montrée à la famille.
 export function negocier(a, f, tv, ctx) {
   if (!f.prix) return null;
-  let bas = 3, haut = 6; const arg = [], j = ctx.joursEnLigne || 0;
-  if (j >= 365) { bas += 6; haut += 13; arg.push(`En vente depuis au moins ${j} jours. Personne n'en a voulu à ce prix : cherchez le défaut, puis négociez fermement.`); }
-  else if (j >= 180) { bas += 4; haut += 8; arg.push(`En ligne depuis au moins ${j} jours : demandez pourquoi elle ne part pas, la marge est réelle.`); }
-  else if (j >= 90) { bas += 2; haut += 4; arg.push(`En ligne depuis au moins ${j} jours.`); }
-  else if (j < 21 && ctx.dateSure) { haut -= 1; arg.push('Annonce récente : peu de marge, mieux vaut visiter vite si elle vous plaît.'); }
-  const h = a.histo || []; if (h.length > 1 && h.at(-1)[1] < h[0][1]) { arg.push(`Prix déjà baissé de ${(h[0][1] - h.at(-1)[1]).toLocaleString('fr-FR')} € : le vendeur est prêt à bouger.`); haut += 2; if (h.length > 3) { bas += 1; haut += 1; } }
-  if (a.officiel?.isolation?.ensemble === 'insuffisante') { haut += 2; arg.push('Isolation jugée insuffisante par le DPE officiel : faites-la chiffrer.'); }
-  if (f.dpe === 'F' || f.dpe === 'G') { bas += 1; haut += 4; arg.push(`DPE ${f.dpe} : audit énergétique obligatoire à la vente, demandez-le et chiffrez les travaux.`); }
-  if (f.dpe === 'E') arg.push('DPE E : le vendeur doit fournir un audit énergétique, demandez-le et chiffrez les travaux.');
-  if (tv.niveau === 'total' || tv.niveau === 'ruine') { haut += 3; arg.push('Gros travaux : venez avec deux devis d\'artisans, c\'est l\'argument le plus solide.'); }
-  if (tv.postes.length) arg.push('Points à chiffrer cités dans l\'annonce : ' + tv.postes.map(p => p.nom.toLowerCase()).join(', ') + '.');
-  const c = ctx.comparables; let marche = null;
-  if (c && c.n >= 5) { const e = Math.round((f.prix / c.mediane - 1) * 100); marche = { ...c, ecart: e };
-    if (e > 15) { bas += 2; haut += 5; arg.push(`Affichée ${e} % au-dessus du repère : ${c.n} maisons semblables vendues à moins de ${c.rayon || 25} km.`); }
-    else if (e < -20) { bas = Math.max(0, bas - 3); haut = Math.max(4, haut - 3); arg.push(`Affichée ${-e} % sous le repère des maisons semblables vendues autour : soit une affaire, soit un défaut caché à trouver.`); } }
-  if (!arg.length) arg.push('Aucun levier particulier dans l\'annonce : demandez depuis quand elle est en vente et pourquoi.');
-  bas = clamp(bas, 0, 14); haut = clamp(haut, bas + 2, 25);
-  return { bas, haut, prixVise: arrondi(f.prix * (1 - (bas + haut) / 200), 500), premiereOffre: arrondi(f.prix * (1 - haut / 100), 500), arguments: arg, marche };
+  const E = n => Math.round(n).toLocaleString('fr-FR') + ' €', arg = [], calcul = [], j = ctx.joursEnLigne || 0, c = ctx.comparables, cote = ctx.cote, prix = f.prix, sur = !f.brute && !f.surfaceHaut;
+  let marche = null; if (c && c.n >= 5) marche = { ...c, ecart: Math.round((prix / c.mediane - 1) * 100) };
+  // 1. La valeur. L'État ne donne pas l'état des maisons vendues : on corrige avec l'effet mesuré sur les annonces.
+  const lourd = tv.niveau === 'total' || tv.niveau === 'ruine', corr = 1 + clamp(cote?.etat ?? { ruine: -40, total: -33, partiel: -19, bon: 16 }[tv.niveau] ?? 0, -45, 20) / 100, ventes = marche && marche.mediane * corr;
+  let valeur = null; const vendu = cote && cote.v * .95; if (cote && ventes) valeur = vendu * .7 + ventes * .3; else if (cote) valeur = vendu; else if (ventes) valeur = ventes;
+  if (cote) calcul.push({ t: `Cote des maisons du même style et du même état (${tv.nom.toLowerCase()})`, v: cote.v }, { t: 'Moins 5 % : ce sont des prix demandés, pas des prix vendus (estimation)', v: arrondi(vendu, 500) });
+  if (ventes) calcul.push({ t: `Ventes réelles autour, ${marche.n} maisons${corr === 1 ? '' : `, corrigées de ${Math.round((corr - 1) * 100)} % pour l'état`}`, v: arrondi(ventes, 500) });
+  if (cote && ventes) calcul.push({ t: 'Valeur retenue : 70 % la cote, 30 % les ventes', v: arrondi(valeur, 500) });
+  // 2. Les défauts écrits dans l'annonce qui ne sont pas déjà dans l'état général.
+  const def = tv.postes.filter(p => !p.inclus && !p.nom.startsWith('Isolation')), cout = def.reduce((s, p) => s + p.bas, 0);
+  if (cout) { calcul.push({ t: `À déduire : ${def.map(p => p.nom.toLowerCase()).join(', ')}`, v: -cout }); if (valeur) valeur -= cout; }
+  // 3. Ce que le vendeur peut entendre.
+  const h = a.histo || [], baisse = h.length > 1 ? h[0][1] - h.at(-1)[1] : 0, usage = j >= 365 ? .11 : j >= 180 ? .08 : j >= 90 ? .06 : j < 21 && ctx.dateSure ? .02 : .04, max = clamp((j >= 365 ? .35 : j >= 180 ? .28 : j >= 90 ? .22 : j < 21 && ctx.dateSure ? .12 : .18) + (lourd ? .05 : 0) + (baisse > 0 ? .02 : 0), 0, .4);
+  const confiance = !valeur ? 'faible' : cote && ventes && sur && cote.n >= 5 && Math.abs(cote.v / ventes - 1) < .3 ? 'bonne' : sur && cote ? 'moyenne' : 'faible', poids = { bonne: 1, moyenne: .85, faible: .6 }[confiance];
+  const simple = prix * (1 - usage) - (valeur ? 0 : cout), vise0 = valeur && valeur < simple ? simple - (simple - valeur) * poids : simple, vise = arrondi(Math.max(vise0, prix * (1 - max)), 500), bute = vise0 < prix * (1 - max);
+  calcul.push({ t: `Marge de discussion estimée après ${j >= 60 ? Math.round(j / 30) + ' mois' : j + ' jours'} en ligne`, v: -Math.round(usage * 100), u: '%' });
+  const premiere = Math.min(vise - 500, arrondi(Math.max(vise * .94, prix * (1 - max - .06)), 500)), plafond = Math.max(vise, Math.min(prix, arrondi(valeur ? Math.max(vise, valeur < prix ? (vise + Math.min(prix, valeur * 1.12)) / 2 : prix) : prix * (1 - usage / 2), 500)));
+  if (valeur) { const e = Math.round((prix / valeur - 1) * 100); if (e > 8) arg.push(`Le prix affiché dépasse de ${e} % la valeur calculée (${E(arrondi(valeur, 500))}) pour ce style et cet état.`); else if (e < -12) arg.push(`Le prix est ${-e} % sous la valeur calculée : peu à gagner en négociant, mais cherchez le défaut qui l'explique.`); else arg.push('Le prix affiché est proche de la valeur calculée : la marge vient surtout des défauts et de la durée de vente.'); }
+  if (bute && valeur) arg.push(`Le calcul irait plus bas, mais ${j < 90 ? 'l\'annonce est encore récente' : 'un vendeur accepte rarement une telle baisse d\'un coup'} : commencez là, puis revenez à la charge.`);
+  if (j >= 90) arg.push(`En vente depuis au moins ${j} jours${j >= 365 ? ' : personne n\'en a voulu à ce prix' : ''}. Demandez pourquoi elle ne part pas.`); else if (j < 21 && ctx.dateSure) arg.push('Annonce récente : peu de marge. Mieux vaut visiter vite si elle vous plaît.');
+  if (baisse > 0) arg.push(`Prix déjà baissé de ${E(baisse)} : le vendeur est prêt à bouger.`);
+  for (const p of tv.postes) arg.push(`${p.nom} : ${E(p.bas)} à ${E(p.haut)}${p.inclus ? '' : ', à déduire de l\'offre'}. Venez avec un devis.`);
+  if (lourd && !tv.postes.length) arg.push('Gros travaux : venez avec deux devis d\'artisans, c\'est l\'argument le plus solide.');
+  if (a.officiel?.isolation?.ensemble === 'insuffisante') arg.push('Isolation jugée insuffisante par le DPE officiel : faites-la chiffrer.');
+  if (['E', 'F', 'G'].includes(f.dpe)) arg.push(`DPE ${f.dpe} : le vendeur doit fournir un audit énergétique, qui chiffre les travaux. Demandez-le avant l'offre.`);
+  if (confiance === 'faible') arg.push(valeur ? 'Repères peu sûrs ici (surface incertaine ou peu de maisons semblables) : faites estimer avant l\'offre.' : 'Pas assez de repères pour calculer une valeur : demandez deux avis d\'agences avant l\'offre.');
+  const pc = x => Math.max(0, Math.round((1 - x / prix) * 100));
+  return { bas: pc(plafond), haut: pc(premiere), prixVise: vise, premiereOffre: premiere, plafond, valeur: valeur ? arrondi(valeur, 500) : null, confiance, calcul, semblables: cote?.semblables || [], arguments: arg, marche };
 }
 
-function conseils(a, f, tv, t, cr, ctx) {
+const QUESTION_ZONE = 'La maison est-elle dans une zone protégée (monument historique, site classé ou inscrit) ? A-t-on le droit de poser des panneaux solaires et de changer toiture, fenêtres et volets ?';
+function conseils(a, f, tv, t, cr, ctx, frais) {
   const v = [], plus = [], moins = [];
   for (const c of cr) { if (c.etat === OUI) plus.push(c.detail); if (c.etat === NON) moins.push(c.detail); }
   for (const c of cr) if (c.etat === PART && c.val <= .5) moins.push(c.detail);
@@ -389,7 +405,7 @@ function conseils(a, f, tv, t, cr, ctx) {
   v.push('Regarder la vue aérienne puis se rendre sur place un jour de semaine, matin et soir, pour écouter la route.');
   v.push('Toiture, charpente, humidité, fissures : visiter avec un artisan avant toute offre.');
   if (ctx.risques?.length) v.push('Risques recensés sur la commune : ' + ctx.risques.join(', ') + '. Lire l\'état des risques remis par le vendeur.');
-  return { plus, moins, verifier: v, questions: cr.map(c => c.question).filter(Boolean) };
+  return { plus, moins, verifier: v, questions: [frais && questionFrais(frais), ...cr.map(c => c.question), QUESTION_ZONE].filter(Boolean) };
 }
 
 // Texte de remplissage du site (formulaire, frais, « non communiquée ») : ce n'est pas une description.

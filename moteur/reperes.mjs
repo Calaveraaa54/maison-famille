@@ -78,4 +78,15 @@ export async function risques(insees) {
   for (const i of insees) { if (R[i]) continue; try { const j = await json(`https://georisques.gouv.fr/api/v1/gaspar/risques?code_insee=${i}`); R[i] = [...new Set((j.data?.[0]?.risques_detail || []).map(x => x.libelle_risque_long))].slice(0, 6); await attendre(150); } catch (e) { console.log('Risques', i, e.message); } }
   fs.writeFileSync(f, JSON.stringify(R)); return R;
 }
+// Périmètres protégés de la commune : base nationale des servitudes et espaces naturels (IGN, API Carto). L'adresse exacte étant cachée, on ne parle que de la commune et de son centre.
+export async function zones(insees, budget = 0, { aller = poster, contour = json, dormir = attendre, fichier = 'donnees/zones.json' } = {}) {
+  const Z = lire(fichier, {}), fin = Date.now() + budget; let rates = 0, lues = 0;
+  for (const i of insees) { if (Z[i] || rates > 6 || Date.now() > fin) continue; try {
+    const c = await contour(`https://geo.api.gouv.fr/communes/${i}?fields=contour,centre`), pas = Math.max(1, Math.ceil(Math.max(...(c.contour.type === 'Polygon' ? [c.contour.coordinates[0]] : c.contour.coordinates.map(p => p[0])).map(r => r.length)) / 80)), an = r => { const x = r.filter((_, n) => n % pas === 0 || n === r.length - 1); return x.length > 3 ? x : r; }, geom = c.contour.type === 'Polygon' ? { type: 'Polygon', coordinates: [an(c.contour.coordinates[0])] } : { type: 'MultiPolygon', coordinates: c.contour.coordinates.map(p => [an(p[0])]) }, o = { t: new Date().toISOString().slice(0, 10) };
+    for (const [k, u, corps] of [['mh', 'gpu/assiette-sup-s', { categorie: 'AC1' }], ['site', 'gpu/assiette-sup-s', { categorie: 'AC2' }], ['spr', 'gpu/assiette-sup-s', { categorie: 'AC4' }], ['natura', 'nature/natura-habitat', {}], ['oiseaux', 'nature/natura-oiseaux', {}]]) {
+      const lit = async g => (await aller('https://apicarto.ign.fr/api/' + u, { geom: g, ...corps })).features || [], F = await lit(geom); if (F.length) { o[k] = F.length; if (k === 'mh' || k === 'spr' || k === 'site') { const p = await lit(c.centre); if (p.length) (o.centre ??= []).push(k); } } await dormir(120); }
+    Z[i] = o; if (++lues % 100 === 0) fs.writeFileSync(fichier, JSON.stringify(Z)); } catch (e) { rates++; console.log('Zones', i, e.message); await dormir(1500); } }
+  if (lues) { fs.writeFileSync(fichier, JSON.stringify(Z)); console.log('Zones protégées : communes lues', lues); } return Z;
+}
+const poster = async (u, corps) => { const r = await fetch(u, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': UA }, body: JSON.stringify(corps), signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error('réponse ' + r.status); return r.json(); };
 export { lire };
