@@ -18,3 +18,4 @@ jobs:
         with: { path: site }
       - id: site
         uses: actions/deploy-pages@v4
+# Version 9, 29 décembre 2026
