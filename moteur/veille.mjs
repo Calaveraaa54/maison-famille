@@ -70,7 +70,8 @@ if (!arg('hors-ligne')) {
   // Chiffres jamais relevés endroit par endroit : la fiche est relue, les maisons retenues d'abord.
   for (const a of Object.values(A)) if (!a.retiree && a.fiche && !a.rel && !a.src.startsWith('notaires') && retenues.has(a.url) && (a.essais || 0) < 4) a.refaire = true;
   // Fiches détaillées : seulement les annonces plausibles, jamais relues sans raison.
-  const plausible = a => !a.retiree && (!a.prix || a.prix <= HORS) && (!a.insee || !a.src.startsWith('notaires') || deps.includes(a.insee.slice(0, 2)));
+  const petite = a => cfg.reve && !a.fiche && (a.surface || +norme(a.liste || '').match(/(\d{2,3}) ?m²/)?.[1] || 999) < 80;
+  const plausible = a => !a.retiree && !petite(a) && (!a.prix || a.prix <= HORS) && (!a.insee || !a.src.startsWith('notaires') || deps.includes(a.insee.slice(0, 2)));
   const urls = Object.values(A).filter(a => plausible(a) && (!a.fiche || a.refaire || !T[a.url] || (Date.parse(jour) - Date.parse(a.fiche)) / 864e5 >= (SRC.get(a.src)?.prixListe === false ? 4 : 21))).filter(a => !arg('retenues') || a.refaire && retenues.has(a.url)).sort((a, b) => (retenues.has(b.url) && !!b.refaire) - (retenues.has(a.url) && !!a.refaire) || (a.essais || 0) - (b.essais || 0) || !!T[a.url] - !!T[b.url] || (a.fiche || '').localeCompare(b.fiche || '')).slice(0, maxFiches);
   const g = Map.groupBy(urls, a => new URL(a.url).host); console.log('Fiches à lire :', urls.length, [...g].map(([h, l]) => h + ' ' + l.length).join(', '));
   let lues = 0, err = 0; const ecarts = {}; const bloque = new Set();

@@ -4,18 +4,21 @@ const DEP = {
   '23': { s: 'creuse', c21: 'd-23_creuse' }, '15': { s: 'cantal', c21: 'd-15_cantal' },
   '19': { s: 'correze', c21: 'd-19_correze' }, '87': { s: 'haute-vienne', c21: 'd-87_haute_vienne' }
 };
+// « Fais-moi rêver » : le même moteur, dans d'autres départements, avec les sources lisibles partout.
+const LOIN = { '08': 'ardennes', '12': 'aveyron', '16': 'charente', '22': 'cotes-d-armor', '24': 'dordogne', '29': 'finistere', '32': 'gers', '36': 'indre', '43': 'haute-loire', '50': 'manche', '52': 'haute-marne', '53': 'mayenne', '55': 'meuse', '56': 'morbihan', '58': 'nievre', '61': 'orne', '65': 'hautes-pyrenees', '70': 'haute-saone', '71': 'saone-et-loire', '72': 'sarthe', '79': 'deux-sevres', '86': 'vienne', '88': 'vosges', '89': 'yonne' };
 const seo = (id, nom, base, re, plus = {}) => ({ id, nom, type: 'agence', pages: n => n === 1 ? base : `${base}?page=${n}`, re, ...plus });
 const lbi = (id, nom, site, ville) => ({ id, nom, ville, type: 'agence', pages: n => `${site}/vente/${n}`, re: /^(?:https?:\/\/[^/]+)?\/vente\/\d+-[^/]+\/(?!appartement|duplex|terrain|garage|parking|commerce|local|bureau|fonds|studio)[^/]+\/(?:t\d+\/)?\d+-/, maxPages: 15, prixListe: false, commune: /\/vente\/\d+-([a-z-]+)\// });
 
 export function sources(deps) {
   const L = [];
   for (const d of deps) {
-    const x = DEP[d]; if (!x) continue; const v = `${x.s}-${d}`;
+    const loin = !DEP[d], x = DEP[d] || LOIN[d] && { s: LOIN[d] }; if (!x) continue; const v = `${x.s}-${d}`;
     L.push({ id: 'notaires-' + d, nom: 'Notaires de France', type: 'notaires', dep: d, api: n => `https://www.immobilier.notaires.fr/pub-services/inotr-www-annonces/v1/annonces?departements=${d}&typeTransactions=VENTE&typeBiens=MAI&page=${n}&parPage=20` });
     L.push({ id: 'lesiteimmo-' + d, nom: 'LeSiteImmo', type: 'portail', dep: d, pages: n => `https://www.lesiteimmo.com/acheter/maison/${v}${n > 1 ? '?page=' + n : ''}`, re: /^\/acheter\/maison[^/]*\/[^/]+-\d{5}\/\d+$/, maxPages: 90 });
     L.push({ id: 'paruvendu-' + d, nom: 'ParuVendu', type: 'portail', dep: d, pages: n => `https://www.paruvendu.fr/immobilier/vente/maison/${v}/${n > 1 ? '?p=' + n : ''}`, re: /^\/immobilier\/vente\/(?:maison|villa|ferme|propriete|pavillon|longere)[^/]*\/\d{8,}[A-Z]\w+$/, maxPages: 5, communes: new RegExp(`^/immobilier/vente/maison/[a-z-]+-${d}\\d{3}/$`) });
     L.push({ id: 'iad-' + d, nom: 'iad France', type: 'réseau', dep: d, pages: n => `https://www.iadfrance.fr/annonces/${v}/vente/maison${n > 1 ? '?page=' + n : ''}`, re: /^\/annonce\/maison-vente-/, prixAvant: true, maxPages: 40 });
     L.push({ id: 'safti-' + d, nom: 'SAFTI', type: 'réseau', dep: d, pages: n => `https://www.safti.fr/annonces/achat/maison/${v}${n > 1 ? '?page=' + n : ''}`, re: /^\/annonces\/achat\/maison\/[^/]+-\d{5}\/\d+$/, maxPages: 30 });
+    if (loin) { L.splice(-5, 5, ...L.slice(-5).filter(y => /^(?:notaires|iad|safti)-/.test(y.id)).map(y => ({ ...y, maxPages: Math.min(y.maxPages || 40, 25) }))); continue; }
     L.push({ id: 'century21-' + d, nom: 'Century 21', type: 'réseau', dep: d, pages: n => `https://www.century21.fr/annonces/achat-maison/${x.c21}/${n > 1 ? `page-${n}/` : ''}`, re: /^\/trouver_logement\/detail\/\d+\/$/, maxPages: 30 });
     L.push({ id: 'fnaim-' + d, nom: 'FNAIM (agences adhérentes)', type: 'portail', dep: d, depart: `https://www.fnaim.fr/liste-annonces-immobilieres/17-acheter-maison-${v}.htm`, fnaim: true, re: /^\/annonce-immobiliere\/\d+\/17-acheter-/, maxPages: 45 });
     L.push({ id: 'transaxia-' + d, nom: 'Transaxia', type: 'réseau', dep: d, pages: n => `https://transaxia.fr/recherche?type_offre=2&code_postal=${d}&prix2=150000&page=${n}`, re: /transaxia\.fr\/immobilier-[^/]+\/(?:maison|fermette|propriete|chateau|grange)/, maxPages: 15 });
