@@ -8,8 +8,8 @@ concurrency: { group: veille, cancel-in-progress: false }
 jobs:
   veille:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
-    environment: { name: github-pages, url: '${{ steps.site.outputs.page_url }}' }
+    timeout-minutes: 170
+    environment: { name: github-pages, url: '${{ steps.site1.outputs.page_url || steps.site2.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -45,7 +45,13 @@ jobs:
         run: bash moteur/enregistrer.sh
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
-      - id: site
+      - id: site1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.site1.outcome == 'failure'
+        run: sleep 45
+      - id: site2
+        if: steps.site1.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Prévenir les téléphones abonnés, seulement s'il y a du nouveau
         continue-on-error: true
