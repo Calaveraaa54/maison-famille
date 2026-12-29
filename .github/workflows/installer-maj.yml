@@ -1,7 +1,7 @@
 name: Installer la nouvelle version
 on:
   push: { branches: [nouvelle-version], paths: ['.github/workflows/installer-maj.yml'] }
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 jobs:
   installer:
     runs-on: ubuntu-latest
@@ -13,17 +13,19 @@ jobs:
         with: { ref: main, path: site-en-ligne }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: |
-          cat envoi/partie-* > app.tar.xz
-          echo "0cc895d829a8b3dcbaecbcfdf3c2efab966d05b01b0a27ff7028adc49dca6ca2  app.tar.xz" | sha256sum -c
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp envoi/code.tar.xz app.tar.xz
+          echo "d75d91761c2d09ecbddb5fb0d6e6b8c40e4743ba94ec40b6d57295095ab2a142  app.tar.xz" | sha256sum -c
           mkdir neuf; tar -xJf app.tar.xz -C neuf
-          (cd neuf && node --test moteur/essais.test.mjs)
-          cd site-en-ligne
-          git rev-parse HEAD
-          rm -rf donnees moteur site config.json
-          cp -r ../neuf/donnees ../neuf/moteur ../neuf/site ../neuf/config.json .
+          cd site-en-ligne; git rev-parse HEAD
+          # Le code est remplacé, les annonces en ligne restent celles du robot.
+          mkdir ../garde; cp -r site/data ../garde/data; [ -f site/reve.json ] && cp site/reve.json ../garde/ || true
+          rm -rf moteur site config.json; cp -r ../neuf/moteur ../neuf/site ../neuf/config.json .
+          rm -rf site/data; cp -r ../garde/data site/data; [ -f site/reve.json ] || cp ../garde/reve.json site/ 2>/dev/null || true
+          node --test moteur/essais.test.mjs
           git config user.name maison-famille; git config user.email maison@example.invalid
-          git add -A donnees moteur site config.json
+          git add -A moteur site config.json
           git commit -q -m "Nouvelle version de l'application"
           git push -q origin main
-# Version 11, second envoi
+          gh workflow run publier.yml --ref main -R "$GITHUB_REPOSITORY"
