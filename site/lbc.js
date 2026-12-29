@@ -6,7 +6,7 @@ export function jumelle(o, L, plat) { if (!o.prix) return null; const c = plat(o
 // Lecture d'un texte partagé ou collé : le lien, le prix, la surface, la commune. Ce qui n'est pas écrit reste vide.
 export function lireTexte(t) {
   t = String(t || '').replace(/[\u00a0\u202f\u2009]/g, ' '); const n = s => s ? +s.replace(/\D/g, '') : undefined, url = t.match(/https?:\/\/[^\s<>"]+/)?.[0] || '', s = t.replace(/https?:\/\/\S+/g, ' ');
-  const prix = n(s.match(/(\d{1,3}(?:[ .]\d{3})+|\d{4,7}) ?€/)?.[1]), terrain = n(s.match(/terrain[^\d.;]{0,25}(\d{1,3}(?: \d{3})+|\d{2,6}) ?m(?:²|2)/i)?.[1]), v = s.match(/([A-ZÀ-Ý][A-Za-zÀ-ÿ'’ -]{1,40}?) \(?(\d{5})\)?\b/), sf = [...s.matchAll(/(\d{2,4}) ?m(?:²|2)/g)].filter(m => !/terrain[^\d]{0,25}$/i.test(s.slice(0, m.index))).map(m => +m[1])[0];
+  const prix = n(s.match(/(?<!\d)(\d{1,3}(?:[ .]\d{3})+|\d{4,7}) ?€/)?.[1]), terrain = n(s.match(/terrain[^\d.;]{0,25}(\d{1,3}(?: \d{3})+|\d{2,6}) ?m(?:²|2)/i)?.[1]), v = s.match(/([A-ZÀ-Ý][A-Za-zÀ-ÿ'’ -]{1,40}?) \(?(\d{5})\)?\b/), sf = [...s.matchAll(/(\d{2,4}) ?m(?:²|2)/g)].filter(m => !/terrain[^\d]{0,25}$/i.test(s.slice(0, m.index))).map(m => +m[1])[0];
   return { url, prix: prix >= 5000 ? prix : undefined, surface: sf >= 20 && sf <= 1200 ? sf : undefined, terrain, titre: v ? v[1].trim().replace(/^(?:Maison|Vente|Vends|A|À)\s+(?=[A-ZÀ-Ý])/, '') : '', cp: v?.[2] || '', texte: s.replace(/\s+/g, ' ').trim() };
 }
 // Le petit programme à coller une fois dans Google Apps Script. Il tourne chez la personne, dans son propre Gmail, et n'envoie que les annonces.
@@ -57,3 +57,15 @@ function ecrire(id, o) {
   return r.getResponseCode() === 200;
 }
 `;
+// Page de résultats copiée par la personne (Ctrl+A, Ctrl+C) puis collée ici : une ligne par annonce, avec son lien quand il est présent.
+const PRIX = /(?<!\d)(\d{1,3}(?:[ .]\d{3})+|\d{4,7}) ?€(?! ?\/)/g;
+export function lirePage(texte, liens = []) {
+  const t = String(texte || '').replace(/\s*[\r\n]\s*/g, ' | ').replace(/[\u00a0\u202f\u2009\s]+/g, ' '), P = [...t.matchAll(PRIX)].map(m => m.index), L = [], vus = new Set();
+  P.forEach((a, k) => { const bloc = t.slice(a, Math.min(P[k + 1] ?? t.length, a + 420)), x = lireTexte(bloc); if (!x.prix || !x.cp || !x.surface) return; const cle = [x.prix, x.surface, x.cp].join('-'); if (vus.has(cle)) return; vus.add(cle);
+    const l = liens.find(l => { const y = lireTexte(l.texte); return y.prix === x.prix && y.surface === x.surface && y.cp === x.cp; });
+    L.push({ ...x, id: l?.id || cle, texte: bloc.trim().slice(0, 400), url: l ? 'https://www.leboncoin.fr/ad/ventes_immobilieres/' + l.id : `https://www.leboncoin.fr/recherche?category=9&locations=${encodeURIComponent(x.titre + '_' + x.cp)}&price=${x.prix}-${x.prix}` }); });
+  return L;
+}
+// Dans une page copiée, chaque lien d'annonce et le plus petit bloc qui contient aussi son prix et sa commune.
+export function liensDe(doc) { const M = new Map(); for (const a of doc.querySelectorAll('a[href*="ventes_immobilieres/"]')) { const id = a.getAttribute('href').match(/ventes_immobilieres\/(\d{8,12})/)?.[1]; if (!id || M.has(id)) continue; let e = a; for (let k = 0; e && k < 12; k++, e = e.parentElement) { const x = lireTexte(e.textContent.replace(/(€|m²)/g, '$1 ')); if (x.prix && x.cp && x.surface) { M.set(id, { id, texte: e.textContent.replace(/(€|m²)/g, '$1 ') }); break; } } } return [...M.values()]; }
+export const horsCriteres = (o, c) => o.prix > c.prixMax ? 'trop chère' : o.surface < 80 ? 'trop petite' : o.terrain && o.terrain < c.terrainMin * .9 ? 'terrain trop petit' : '';
