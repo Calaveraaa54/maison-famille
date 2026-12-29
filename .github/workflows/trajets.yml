@@ -1,0 +1,26 @@
+name: Calcul des trajets
+on:
+  push: { branches: [trajets] }
+permissions: { contents: write }
+jobs:
+  trajets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: |
+          cat > /tmp/t.mjs <<'FIN'
+          import fs from 'node:fs';
+          const F = [[48.6537, 2.4161], [43.538, 3.457], [43.817, 2.1457]], T = { source: 'osrm', p: {} }, K = F.map(f => f.join(',')); for (const k of K) T.p[k] = {};
+          const dormir = ms => new Promise(f => setTimeout(f, ms)), C = []; let rates = 0;
+          for (const d of ['03', '63', '23', '15', '19', '87']) for (const x of await (await fetch(`https://geo.api.gouv.fr/departements/${d}/communes?fields=code,centre`)).json()) C.push([x.code, x.centre.coordinates[1].toFixed(4), x.centre.coordinates[0].toFixed(4)]);
+          for (let z = 0; z < C.length && rates < 12; z += 80) { const G = C.slice(z, z + 80), pts = [...F.map(f => f[1] + ',' + f[0]), ...G.map(c => c[2] + ',' + c[1])].join(';');
+            try { const r = await fetch(`https://router.project-osrm.org/table/v1/driving/${pts}?sources=0;1;2&destinations=${G.map((_, n) => n + 3).join(';')}&annotations=duration`, { headers: { 'user-agent': 'maison-famille (projet familial, un seul passage)' } }), j = await r.json(); if (j.code !== 'Ok') throw new Error(j.code || r.status);
+              j.durations.forEach((l, f) => l.forEach((s, n) => { if (s > 0) T.p[K[f]][G[n][0]] = Math.round(s / 60 * .93); })); await dormir(1300); } catch (e) { rates++; console.log(e.message); await dormir(5000); z -= 80; } }
+          fs.writeFileSync('donnees/trajets.json', JSON.stringify(T)); console.log(C.length, K.map(k => Object.keys(T.p[k]).length));
+          FIN
+          node /tmp/t.mjs
+          git config user.name maison-famille; git config user.email maison@example.invalid
+          git add donnees/trajets.json; git commit -q -m "Trajets calculés"; git push -q
