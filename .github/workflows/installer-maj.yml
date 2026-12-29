@@ -26,3 +26,4 @@ jobs:
           git add -A donnees moteur site config.json
           git commit -q -m "Nouvelle version de l'application"
           git push -q origin main
+# Version 11, second envoi
