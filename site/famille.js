@@ -16,10 +16,10 @@ export async function demarrer(ecoute) {
   try { famille.base = (await (await fetch('famille.json', { cache: 'no-cache' })).json()).base.replace(/\/$/, ''); } catch { }
   const f = params().get('f'); if (f && /^[\w-]{20,64}$/.test(f)) ecrireL('code', f); famille.code = lireL('code', '');
   famille.partage = !!(famille.base && famille.code); if (!famille.partage) return;
-  // Première réponse attendue 5 s au plus, puis mises à jour en direct.
+  // Appareil qui connaît déjà la famille : affichage immédiat, le direct arrive ensuite. Premier passage : 5 s au plus.
   await new Promise(fin => {
-    const t = setTimeout(fin, 5000), es = new EventSource(adresse('direct'));
-    const recu = (e, fusion) => { const m = JSON.parse(e.data); if (fusion) for (const [k, v] of Object.entries(m.data || {})) poser(m.path + '/' + k, v); else poser(m.path, m.data); for (const [c, v] of file()) poser(c, v); garder(); famille.enLigne = true; clearTimeout(t); fin(); famille.ecoute(); vider(); };
+    const t = setTimeout(fin, Object.keys(famille.arbre.profils || {}).length ? 350 : 5000), es = new EventSource(adresse('direct'));
+    const recu = (e, fusion) => { const m = JSON.parse(e.data); if (fusion) for (const [k, v] of Object.entries(m.data || {})) poser(m.path + '/' + k, v); else poser(m.path, m.data); for (const [c, v] of file()) poser(c, v); garder(); famille.enLigne = famille.recu = true; clearTimeout(t); fin(); famille.ecoute(); vider(); };
     es.addEventListener('put', e => recu(e, false)); es.addEventListener('patch', e => recu(e, true));
     es.onerror = () => { if (famille.enLigne) { famille.enLigne = false; famille.ecoute(); } }; es.onopen = () => { famille.enLigne = true; };
     es.addEventListener('cancel', () => { famille.partage = false; famille.refus = true; es.close(); fin(); famille.ecoute(); });
@@ -35,4 +35,4 @@ export function ecrire(chemin, val) { poser(chemin, val); garder(); if (famille.
 export const nouvelId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 export async function envoyerPhoto(id, donnees) { if (!famille.partage) { ecrireL('photo-' + id, donnees); return; } const r = await fetch(adresse('photos/' + id), { method: 'PUT', body: JSON.stringify(donnees) }); if (!r.ok) throw new Error('photo ' + r.status); }
 const memoPhoto = new Map();
-export function photo(id) { if (!memoPhoto.has(id)) memoPhoto.set(id, famille.partage ? fetch(adresse('photos/' + id)).then(r => r.json()).catch(() => null) : Promise.resolve(lireL('photo-' + id, null))); return memoPhoto.get(id); }
+export function photo(id, v = '') { const m = id + v; if (!memoPhoto.has(m)) memoPhoto.set(m, famille.partage ? fetch(adresse('photos/' + id)).then(r => r.json()).catch(() => null) : Promise.resolve(lireL('photo-' + id, null))); return memoPhoto.get(m); }

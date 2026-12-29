@@ -3,7 +3,7 @@ import fs from 'node:fs'; import { createHash } from 'node:crypto';
 import { page, json } from './reseau.mjs'; import { sources } from './sources.mjs';
 import { lireListe, lirePlan, lireFiche, decode, prixDans } from './lecture.mjs';
 import { chargerCommunes, chargerVentes, comparables, trajets, risques, lire } from './reperes.mjs';
-import { dateAnnonce, histoPrix, mesuresDpe, dpeOfficiel, alentours } from './enquete.mjs'; import { analyser, anciennete, sansAccent, extraireFaits, memeTexte } from '../site/analyse.mjs'; import { alerter } from './alertes.mjs';
+import { dateAnnonce, histoPrix, mesuresDpe, dpeOfficiel, alentours } from './enquete.mjs'; import { analyser, anciennete, sansAccent, extraireFaits, memeTexte, creux, norme } from '../site/analyse.mjs'; import { alerter } from './alertes.mjs'; import { bilanPhotos } from './photos.mjs'; import { controler } from './controle.mjs'; import { compact, deplie, ficheDe, aGarder } from './releves.mjs';
 const arg = (n, d) => process.argv.find(x => x.startsWith(`--${n}=`))?.split('=')[1] ?? (process.argv.includes('--' + n) ? true : d);
 const cfg = lire('config.json'), deps = arg('deps', cfg.departements.join(',')).split(','), fin = Date.now() + arg('minutes', 50) * 6e4, maxFiches = +arg('fiches', 1500);
 const jour = new Date().toISOString().slice(0, 10), B = lire('donnees/base.json', { annonces: {}, sante: {} }), T = lire('prive/textes.json', {});
@@ -12,6 +12,7 @@ const sauver = () => { fs.mkdirSync('prive', { recursive: true }); fs.writeFileS
 const SRC = new Map(sources(cfg.departements).map(s => [s.id, s]));
 const com = await chargerCommunes([...new Set([...cfg.departements, ...cfg.departementsVoisins])]);
 
+const parasite = p => /\/Cello\/2272\/.*\.(?:png|webp)$|image_name_(?!910n)/.test(p);
 const initiales = new Set(sources(cfg.departements).map(s => s.id).filter(id => !B.sante[id]?.dernierSucces)); // premier passage sur un site : ses annonces ne sont pas « nouvelles »
 function noter(url, src, x) {
   let a = A[url]; if (!a) a = A[url] = { url, src: src.id, vu1: jour, vuT: new Date().toISOString().slice(0, 16), histo: [], ...(initiales.has(src.id) ? { init: true } : {}) };
@@ -19,7 +20,7 @@ function noter(url, src, x) {
   // Prix vu dans une liste : provisoire. Une fois la fiche lue, il ne sert plus qu'à repérer un changement.
   if (x.prixListe) { if (a.fiche) { if (a.prixListe && a.prixListe !== x.prixListe) a.refaire = true; } else a.prix = x.prixListe; a.prixListe = x.prixListe; }
   if (x.prix && a.histo.at(-1)?.[1] !== x.prix) a.histo.push([jour, x.prix]); if (x.prix) a.prix = x.prix;
-  for (const k of ['titre', 'surface', 'terrain', 'chambres', 'pieces', 'dpe', 'insee', 'maj', 'mise', 'misePar', 'kwh', 'ges', 'passe']) if (x[k]) a[k] = x[k];
+  for (const k of ['titre', 'surface', 'terrain', 'chambres', 'pieces', 'dpe', 'insee', 'maj', 'mise', 'misePar', 'kwh', 'ges', 'passe', 'rel']) if (x[k]) a[k] = x[k];
   if (x.photos?.length) a.photos = x.photos; if (x.texte && (x.fiche || x.texte.length > (T[url]?.length || 0))) T[url] = x.texte;
   return a;
 }
@@ -61,9 +62,16 @@ if (!arg('hors-ligne')) {
   await Promise.all([...parHote.values()].map(async g => { for (const s of g) await parcourir(s); })); sauver();
   for (const id in B.sante) if (!sources(cfg.departements).some(s => s.id === id)) delete B.sante[id];
 
+  // Description jamais lue ou photos parasites (logos du site) : la fiche est relue.
+  for (const a of Object.values(A)) if (!a.retiree && (a.fiche && creux(T[a.url]) || (a.photos || []).some(parasite)) && (a.essais || 0) < 4) a.refaire = true;
+  // Fiches lues avant la lecture complète des galeries (une seule photo gardée) : relues une fois, les maisons déjà retenues d'abord.
+  const GAL = /paruvendu|fnaim|iadfrance|century21/, retenues = new Set((lire('site/data/annonces.json')?.annonces || []).filter(x => x.avis !== 'ecartee').flatMap(x => x.liens.map(l => l.url)));
+  for (const a of Object.values(A)) if (!a.retiree && a.fiche && !a.gal && GAL.test(a.src + a.url) && (a.photos || []).length < 4 && (a.essais || 0) < 4) a.refaire = true;
+  // Chiffres jamais relevés endroit par endroit : la fiche est relue, les maisons retenues d'abord.
+  for (const a of Object.values(A)) if (!a.retiree && a.fiche && !a.rel && !a.src.startsWith('notaires') && retenues.has(a.url) && (a.essais || 0) < 4) a.refaire = true;
   // Fiches détaillées : seulement les annonces plausibles, jamais relues sans raison.
   const plausible = a => !a.retiree && (!a.prix || a.prix <= HORS) && (!a.insee || !a.src.startsWith('notaires') || deps.includes(a.insee.slice(0, 2)));
-  const urls = Object.values(A).filter(a => plausible(a) && (!a.fiche || a.refaire || !T[a.url] || (Date.parse(jour) - Date.parse(a.fiche)) / 864e5 >= (SRC.get(a.src)?.prixListe === false ? 4 : 21))).sort((a, b) => (a.essais || 0) - (b.essais || 0) || !!T[a.url] - !!T[b.url] || (a.fiche || '').localeCompare(b.fiche || '')).slice(0, maxFiches);
+  const urls = Object.values(A).filter(a => plausible(a) && (!a.fiche || a.refaire || !T[a.url] || (Date.parse(jour) - Date.parse(a.fiche)) / 864e5 >= (SRC.get(a.src)?.prixListe === false ? 4 : 21))).filter(a => !arg('retenues') || a.refaire && retenues.has(a.url)).sort((a, b) => (retenues.has(b.url) && !!b.refaire) - (retenues.has(a.url) && !!a.refaire) || (a.essais || 0) - (b.essais || 0) || !!T[a.url] - !!T[b.url] || (a.fiche || '').localeCompare(b.fiche || '')).slice(0, maxFiches);
   const g = Map.groupBy(urls, a => new URL(a.url).host); console.log('Fiches à lire :', urls.length, [...g].map(([h, l]) => h + ' ' + l.length).join(', '));
   let lues = 0, err = 0; const ecarts = {}; const bloque = new Set();
   await Promise.all([...g].map(async ([h, l]) => { for (const a of l) { if (Date.now() > fin || bloque.has(h)) break; try {
@@ -71,7 +79,7 @@ if (!arg('hors-ligne')) {
       const id = a.url.match(/(\d+)$/)?.[1], r = await page(`https://www.immobilier.notaires.fr/pub-services/inotr-www-annonces/v1/annonces/${id}`, 1500); if (r.statut === 404) { a.retiree = jour; continue; } if (r.statut !== 200) throw new Error('HTTP ' + r.statut);
       const j = JSON.parse(r.texte), desc = [], photos = []; let dpe = null;
       const voir = o => { for (const [k, v] of Object.entries(o || {})) { if (v && typeof v === 'object') { if (k === 'vga' && v.url) photos.push(v.url); else voir(v); } else if (/^desc/i.test(k) && typeof v === 'string') desc.push(v); else if (/(?:classe|lettre|etiquette).*(?:energ|dpe|conso)|^dpe$|(?:energ|conso).*classe/i.test(k) && /^[A-G]$/.test(v)) dpe ??= v; } }; voir(j);
-      noter(a.url, { id: a.src }, { prix: a.prix, texte: desc.sort((x, y) => y.length - x.length)[0]?.slice(0, 5000), photos: photos.slice(0, 8), dpe }); a.fiche = jour; lues++; continue;
+      noter(a.url, { id: a.src }, { prix: a.prix, texte: desc.sort((x, y) => y.length - x.length)[0]?.slice(0, 5000), photos: photos.slice(0, 14), dpe }); a.fiche = jour; lues++; continue;
     }
     const r = await page(a.url, 1500); if (r.statut === 404 || r.statut === 410) { a.retiree = jour; continue; } if (r.statut !== 200) throw new Error('HTTP ' + r.statut);
     const f = lireFiche(r.texte, r.url); if (f.retiree) { a.retiree = jour; continue; }
@@ -79,57 +87,82 @@ if (!arg('hors-ligne')) {
     if (a.prix && f.sur && f.prix && Math.abs(a.prix - f.prix) > 500) ecarts[src] = (ecarts[src] || 0) + 1;
     const x0 = {}; const slug = s.commune && a.url.match(s.commune)?.[1]; const c = com.trouver([f.cp && !slug ? f.cp + ' ' + f.titre : null, slug, a.url, f.titre, f.titrePage, a.liste, f.texte.slice(0, 300)], s.dep || '03'); if (c) a.insee = c.insee;
     const dt = dateAnnonce(r.texte, r.url), hp = histoPrix(r.texte), md = mesuresDpe(r.texte, f.page || f.texte); if (hp.length > 1 && hp.at(-1)[1] === p) x0.passe = hp; if (dt) { x0.mise = a.mise && a.mise < dt.date ? a.mise : dt.date; x0.misePar = dt.preuve; } if (md) { x0.kwh = md.kwh; x0.ges = md.ges; }
-    noter(a.url, { id: a.src }, { ...x0, prix: p, titre: src.startsWith('notaires') ? a.titre : f.titre, texte: f.texte, fiche: true, photos: f.photos.length ? f.photos : a.photos, dpe: f.dpe, ...f.faits, prix: p, ...(src.startsWith('notaires') ? { surface: a.surface, terrain: a.terrain } : {}) }); a.fiche = jour; delete a.refaire; if (++lues % 100 === 0) { console.log('  fiches lues', lues); sauver(); }
+    noter(a.url, { id: a.src }, { ...x0, prix: p, titre: src.startsWith('notaires') ? a.titre : f.titre, texte: f.texte, fiche: true, photos: f.photos.length ? f.photos : a.photos, dpe: f.dpe, ...f.faits, rel: compact(f.rel), ...(ficheDe(f.rel, 'surface') ? { surface: ficheDe(f.rel, 'surface') } : {}), ...(ficheDe(f.rel, 'chambres') ? { chambres: ficheDe(f.rel, 'chambres') } : {}), prix: p, ...(src.startsWith('notaires') ? { surface: a.surface, terrain: a.terrain } : {}) }); a.fiche = jour; a.gal = 1; delete a.refaire; if (++lues % 100 === 0) { console.log('  fiches lues', lues); sauver(); }
   } catch (e) { err++; a.essais = (a.essais || 0) + 1; if (e.code === 'REFUS') bloque.add(h); } } }));
   if (Object.keys(ecarts).length) console.log('Prix de liste corrigés par la fiche :', ecarts);
   console.log(`Fiches lues ${lues}, erreurs ${err}`, [...bloque].join(' ')); sauver();
 }
 
 // Analyse, dédoublonnage et publication
-const vivantes = Object.values(A).filter(a => !a.retiree && a.prix && a.prix <= HORS && a.insee && T[a.url] && cfg.departements.includes(a.insee.slice(0, 2)));
-const ventes = await chargerVentes(cfg.departements), tr = await trajets(com, cfg.foyers, new Set(vivantes.map(a => a.insee))), S = new Map(sources(cfg.departements).map(s => [s.id, s]));
+const vivantes = Object.values(A).filter(a => !a.retiree && !creux(T[a.url]) && a.prix && a.prix <= HORS && a.insee && T[a.url] && cfg.departements.includes(a.insee.slice(0, 2)));
+const ventes = await chargerVentes(cfg.departements), tr = await trajets(com, cfg.foyers, new Set(vivantes.map(a => a.insee)), 1), S = new Map(sources(cfg.departements).map(s => [s.id, s]));
 const pre = vivantes.map(a => { const f = extraireFaits('', T[a.url]); return { a: { ...a, texte: T[a.url], ...(a.surface && a.surface === a.terrain ? { surface: f.surface || null } : {}), ...(f.enSus?.includes(a.terrain) ? { terrain: f.terrain || null } : {}) } }; });
 let enquetes = 0, trouves = 0, ratees = 0; const groupes = []; const idx = new Map();
 // Même maison : même commune et chiffres voisins, ou mêmes surface et terrain au mètre près (les portails changent parfois la commune, les agences le prix).
 const ecartOk = (x, y, abs, rel) => x && y ? Math.abs(x - y) <= Math.max(abs, y * rel) : null, idx2 = new Map();
 const pareil = (a, b) => { const s = ecartOk(a.surface, b.surface, 3, 0), t = ecartOk(a.terrain, b.terrain, 10, .1), p = Math.abs(a.prix - b.prix) / b.prix; if (p <= .2 && a.surface && a.surface === b.surface && a.terrain > 300 && a.terrain === b.terrain) return true;
-  return p <= .04 && (s === true && t !== false || t === true && (s !== false || Math.abs(a.surface - b.surface) <= b.surface * .25) || sansAccent(a.texte).slice(0, 90) === sansAccent(b.texte).slice(0, 90) || memeTexte(a.texte, b.texte)); };
+  return memeTexte(a.texte, b.texte) && p <= .1 || p <= .01 && ecartOk(a.surface, b.surface, 3, .08) && ecartOk(a.terrain, b.terrain, 10, .05) || a.prix === b.prix && (ecartOk(a.surface, b.surface, 3, .2) && ecartOk(a.terrain, b.terrain, 10, .25) || ecartOk(a.surface, b.surface, 3, .3) && ecartOk(a.terrain, b.terrain, 10, .02) && a.terrain > 1000) && Math.abs((a.chambres || 0) - (b.chambres || 0)) <= 1 || p <= .04 && (s === true && t !== false && Math.abs((a.chambres || b.chambres || 0) - (b.chambres || a.chambres || 0)) <= 1 || t === true && s !== false && a.surface && b.surface || sansAccent(a.texte).slice(0, 160) === sansAccent(b.texte).slice(0, 160) && a.texte.length > 160); };
 const idxPrix = new Map(); // même prix et même texte dans deux communes : même maison
 for (const x of pre.sort((p, q) => q.a.texte.length - p.a.texte.length)) { const a = x.a, k2 = a.surface && a.terrain > 300 && [a.prix, a.surface, a.terrain].join('|'), g = (idx.get(a.insee) || []).find(g => g.some(y => pareil(a, y.a))) || (k2 && idx2.get(k2)) || (idxPrix.get(a.prix) || []).find(g => ecartOk(a.surface, g[0].a.surface, 3, 0) !== false && memeTexte(a.texte, g[0].a.texte)); if (g) g.push(x); else { const n = [x]; groupes.push(n); idx.set(a.insee, [...(idx.get(a.insee) || []), n]); idxPrix.set(a.prix, [...(idxPrix.get(a.prix) || []), n]); if (k2) idx2.set(k2, n); } }
 // Communes différentes pour la même maison : la plus petite est la vraie, la grande sert de repère aux portails.
 for (const g of groupes) { const pop = x => com.parInsee.get(x.a.insee)?.pop ?? 1e9, v = g.reduce((p, q) => pop(q) < pop(p) ? q : p); if (v.a.insee !== g[0].a.insee) g[0].a.insee = v.a.insee; }
+// Une photo vue sur trois maisons ou plus est un logo ou une publicité, jamais la maison.
+const freq = new Map(); for (const g of groupes) for (const k of new Set(g.flatMap(y => (y.a.photos || []).map(p => p)))) freq.set(k, (freq.get(k) || 0) + 1);
+const photosDe = a => { const vu = new Set(); return (a.photos || []).filter(p => { const k = p.match(/[?&]name=([^&]+)/)?.[1] || p.split('?')[0]; return !parasite(p) && freq.get(p) < 3 && !vu.has(k) && vu.add(k); }); };
+// Une maison déjà montrée à la famille reste consultable tant que son annonce existe, avec la raison de son classement.
+B.montrees ??= Object.fromEntries((lire('site/data/annonces.json')?.annonces || []).filter(x => x.avis !== 'ecartee').map(x => [x.id, 1]));
+// Un identifiant = une seule maison : il reste au groupe qui contient l'annonce d'origine, les autres en reçoivent un neuf.
+const sha = u => createHash('sha1').update(u).digest('hex').slice(0, 12), pris = new Set(), idDe = new Map();
+for (const [g, o] of groupes.map(g => [g, g.some(y => sha(y.a.url) === A[y.a.url].id)]).sort((x, y) => y[1] - x[1])) { const c = [...g.map(y => A[y.a.url]).filter(a => a.id && g.some(z => sha(z.a.url) === a.id)).map(a => a.id), ...g.map(y => A[y.a.url].id).filter(Boolean), ...g.map(y => sha(y.a.url))], id0 = c.find(i => !pris.has(i) && B.montrees[i]) ?? c.find(i => !pris.has(i)); pris.add(id0); idDe.set(g, id0); }
+// Chiffres différents selon les sites : le texte de l'annonce tranche, puis la majorité ; le portail LeSiteImmo compte moins.
+const accord = (g, k) => { const L = g.map(y => ({ v: y.a[k], f: k === 'terrain' || k === 'surface' || k === 'chambres' ? extraireFaits('', y.a.texte)[k] : null, niv: extraireFaits('', y.a.texte).parNiveau, faible: y.a.src.includes('lesiteimmo') })).filter(x => x.v), S = new Map(); for (const x of L) S.set(x.v, (S.get(x.v) || 0) + (x.faible ? .5 : 1) + (g.some(y => new RegExp('\\b' + x.v + (k === 'chambres' ? ' chambres' : ' ?m²')).test(norme(y.a.titre + ' . ' + y.a.texte))) ? 2 : 0)); const double = g.some(y => /(?:deux|2) (?:maisons|logements|habitations)|(?:seconde|deuxieme|2eme) (?:maison|habitation)|appartement independant|deux parties/.test(norme(y.a.texte))); if (double && S.size) { const v = Math.max(...S.keys()); return { v, autres: [] }; }
+  for (const v of new Set(L.filter(x => k !== 'chambres' || x.niv).map(x => x.f).filter(Boolean))) S.set(v, (S.get(v) || 0) + 1.5 * new Set(g.filter(y => extraireFaits('', y.a.texte)[k] === v).map(y => sansAccent(y.a.texte).slice(60, 140))).size); const o = [...S].sort((x, y) => y[1] - x[1]); return { v: o[0]?.[0] ?? null, autres: o.slice(1).map(x => x[0]).filter(v => k === 'chambres' ? v !== o[0][0] : Math.abs(v - o[0][0]) > Math.max(5, o[0][0] * .1)) }; };
+const PH = { ...lire('donnees/photos.json', {}) }; for (const [k, v] of Object.entries(lire('donnees/photos-relues.json', {}))) PH[k] = { ...PH[k], ...v }; // une photo relue par une personne l'emporte sur le modèle
 const R = await risques(new Set(groupes.map(g => g[0].a.insee))), Z = cfg.zoneFavorite, sortie = [], ecart = {};
 for (const g of groupes) {
-  const a = g[0].a, c = com.parInsee.get(a.insee), m = { ...a }; for (const y of g.slice(1)) for (const k of ['surface', 'terrain', 'chambres', 'pieces', 'dpe']) if (!m[k] && y.a[k]) m[k] = y.a[k];
+  const a = g[0].a, c = com.parInsee.get(a.insee), m = { ...a }; for (const y of g.slice(1)) for (const k of ['pieces', 'dpe']) if (!m[k] && y.a[k]) m[k] = y.a[k];
+  // Surface et chambres : décidées à partir de tous les relevés de toutes les annonces de cette maison.
+  m.annonces = g.map(y => ({ site: S.get(y.a.src)?.nom || y.a.src, texte: y.a.texte, rel: y.a.rel ? deplie(y.a.rel) : { surface: y.a.surface ? [{ v: y.a.surface, ou: 'fiche' }] : [], chambres: y.a.chambres ? [{ v: y.a.chambres, ou: 'fiche' }] : [] } }));
+  for (const k of ['terrain']) { const c = accord(g, k); m[k] = c.v; if (c.autres.length) (m.divers ??= {})[k] = [c.v, ...c.autres].slice(0, 3); }
   // Plusieurs agences décrivent parfois la même maison : on lit tous les textes réellement différents.
   const tx = []; for (const y of g) if (!tx.some(z => sansAccent(z).replace(/\W/g, '').includes(sansAccent(y.a.texte).replace(/\W/g, '').slice(40, 120)))) tx.push(y.a.texte); m.texte = tx.slice(0, 4).join(' . ');
-  m.photos = g.map(y => y.a.photos || []).sort((p, q) => q.length - p.length)[0];
+  m.photos = g.map(y => photosDe(y.a)).sort((p, q) => q.length - p.length)[0];
   m.prix = Math.min(...g.map(y => y.a.prix)); const pv = [...new Set(g.map(y => y.a.prix))].sort((p, q) => p - q); if (pv.at(-1) > pv[0] * 1.01) m.prixVus = [pv[0], pv.at(-1)]; const vu1 = g.map(y => y.a.mise && y.a.mise < y.a.vu1 ? y.a.mise : y.a.vu1).sort()[0], datee = g.map(y => y.a).filter(y => y.mise).sort((p, q) => p.mise.localeCompare(q.mise))[0];
+  const vp = bilanPhotos(m.photos = m.photos.slice(0, 14), PH); if (vp) m.vuPhotos = vp;
   for (const k of ['kwh', 'ges']) if (m[k] == null) m[k] = g.map(y => y.a[k]).find(v => v != null); const src0 = A[a.url]; m.officiel = src0.officiel; m.alentours = src0.alentours;
   const passe = g.map(y => y.a.passe || []).sort((p, q) => q.length - p.length)[0], rel = g.map(y => y.a.histo).sort((p, q) => q.length - p.length)[0], histo = passe.length ? [...passe, ...rel.filter(x => x[0] > passe.at(-1)[0] && x[1] !== passe.at(-1)[1])] : rel, ctx = { commune: c.nom, population: c.pop, trajets: tr[a.insee], risques: R[a.insee], dateSure: !!datee, joursEnLigne: Math.round((Date.parse(jour) - Date.parse(vu1)) / 864e5) };
-  const pr = analyser({ ...m, histo }, cfg, ctx); ctx.comparables = comparables(ventes, c, pr.faits); const r = analyser({ ...m, histo }, cfg, ctx);
+  const pr = analyser({ ...m, histo }, cfg, ctx); ctx.comparables = comparables(ventes, c, pr.faits, x => com.parInsee.get(x)?.nom || ''); const r = analyser({ ...m, histo }, cfg, ctx);
   if (r.avis === 'ecartee') { for (const k of r.redhibitoires) { const n = k.replace(/ \(.*/, ''); ecart[n] = (ecart[n] || 0) + 1; } }
   if (r.avis !== 'ecartee' && m.kwh && m.officiel === undefined && enquetes < 700 && !arg('hors-ligne')) { enquetes++;
     try { m.officiel = src0.officiel = await dpeOfficiel({ ...m, insee: a.insee, surface: pr.faits.surface }); if (m.officiel?.xy) m.alentours = src0.alentours = await alentours(m.officiel.xy); if (m.officiel?.trouve) { trouves++; Object.assign(r, analyser({ ...m, histo }, cfg, ctx)); } } catch { ratees++; } }
   const zone = c.lat <= Z.nord && c.lat >= Z.sud && c.lon >= Z.ouest && c.lon <= Z.est;
-  if (r.avis === 'ecartee' && r.note < 60) continue;
-  const id = g.map(y => A[y.a.url].id).find(Boolean) || createHash('sha1').update(a.url).digest('hex').slice(0, 12); for (const y of g) A[y.a.url].id = id;
-  sortie.push({ id, titre: m.titre, commune: c.nom, cp: c.cp[0], dep: c.dep, lat: c.lat, lon: c.lon, pop: c.pop, zone, vu1, vuN: g.map(y => y.a.vuN).sort().at(-1), decouverte: g.map(y => y.a.vuT || y.a.vu1).sort()[0], nouveau: !g.some(y => y.a.init) && g.every(y => (Date.parse(jour) - Date.parse(y.a.vu1)) / 864e5 <= 2), histo, age: anciennete(ctx.joursEnLigne, vu1, datee ? datee.misePar : 'première fois vue par le robot'), officiel: m.officiel?.trouve ? { ...m.officiel, xy: undefined } : null, alentours: m.alentours || null, kwh: m.kwh || null, ges: m.ges ?? null, trajets: ctx.trajets || null, risques: R[a.insee] || [], photos: m.photos.slice(0, 8), extrait: tx[0].replace(/\s+/g, ' ').slice(0, 280), liens: [...g].sort((p, q) => /paruvendu|lesiteimmo|fnaim/.test(p.a.src) - /paruvendu|lesiteimmo|fnaim/.test(q.a.src)).map(y => ({ nom: S.get(y.a.src)?.nom || y.a.src, url: y.a.url, prix: y.a.prix })), ...r });
+  const id = idDe.get(g); if (!aGarder(r, id, B.montrees)) continue; for (const y of g) A[y.a.url].id = id;
+  sortie.push({ id, titre: m.titre, commune: c.nom, cp: c.cp[0], dep: c.dep, lat: c.lat, lon: c.lon, pop: c.pop, zone, vu1, vuN: g.map(y => y.a.vuN).sort().at(-1), decouverte: g.map(y => y.a.vuT || y.a.vu1).sort()[0], nouveau: !g.some(y => y.a.init) && g.every(y => (Date.parse(jour) - Date.parse(y.a.vu1)) / 864e5 <= 2), histo, age: anciennete(ctx.joursEnLigne, vu1, datee ? datee.misePar : 'première fois vue par le robot'), officiel: m.officiel?.trouve ? { ...m.officiel, xy: undefined } : null, alentours: m.alentours || null, kwh: m.kwh || null, ges: m.ges ?? null, trajets: ctx.trajets || null, risques: R[a.insee] || [], photos: m.photos, vuPhotos: m.vuPhotos, extrait: tx[0].replace(/\s+/g, ' ').slice(0, 280), liens: [...g].sort((p, q) => /paruvendu|lesiteimmo|fnaim/.test(p.a.src) - /paruvendu|lesiteimmo|fnaim/.test(q.a.src)).map(y => ({ nom: S.get(y.a.src)?.nom || y.a.src, url: y.a.url, prix: y.a.prix })), ...r });
 }
 // Texte momentanément absent (mémoire du robot vidée) : on garde l'analyse précédente tant que l'annonce est en ligne.
-const deja = new Set(sortie.flatMap(x => x.liens.map(l => l.url))); let gardees = 0;
+const deja = new Set(sortie.flatMap(x => x.liens.map(l => l.url))), dejaId = new Set(sortie.map(x => x.id)); let gardees = 0;
 const anciennes = fs.existsSync('site/data/f') ? fs.readdirSync('site/data/f').flatMap(f => Object.values(lire('site/data/f/' + f, {}))) : [];
-for (const x of anciennes) if (!x.liens.some(l => deja.has(l.url)) && x.liens.some(l => A[l.url] && !A[l.url].retiree && !T[l.url])) { sortie.push({ ...x, nouveau: false }); gardees++; }
+for (const x of anciennes) if (!x.liens.some(l => deja.has(l.url)) && x.liens.some(l => A[l.url] && !A[l.url].retiree && (!T[l.url] || B.montrees[x.id])) && !dejaId.has(x.id)) { const i = com.liste.find(c => c.nom === x.commune && c.dep === x.dep)?.insee; sortie.push({ ...x, nouveau: false, trajets: tr[i] || (x.trajets?.length === cfg.foyers.length ? x.trajets : null) }); dejaId.add(x.id); gardees++; }
 if (gardees) console.log('Analyses précédentes gardées :', gardees);
-const legere = x => ({ id: x.id, commune: x.commune, cp: x.cp, dep: x.dep, lat: x.lat, lon: x.lon, zone: x.zone, vu1: x.vu1, decouverte: x.decouverte, nouveau: x.nouveau, photos: x.photos.slice(0, 1), liens: x.liens.map(l => ({ url: l.url })), faits: x.faits, note: x.note, avis: x.avis, redhibitoires: x.redhibitoires, criteres: x.criteres.map(c => ({ id: c.id, etat: c.etat })), travaux: { niveau: x.travaux.niveau, nom: x.travaux.nom, bas: x.travaux.bas, haut: x.travaux.haut }, couts: x.couts && { prix: x.couts.prix }, nego: x.nego && { haut: x.nego.haut }, age: x.age, histo: x.histo.length > 1 ? [x.histo[0], x.histo.at(-1)] : [], trajets: x.trajets, extrait: x.extrait.slice(0, 110), titre: x.titre.slice(0, 80), leger: 1 });
+const ctl = controler(sortie, x => x.liens.map(l => T[l.url] || '').sort((p, q) => q.length - p.length)[0] || x.extrait); console.log('Contrôle avant publication :', JSON.stringify(ctl.detail), 'retirées', ctl.retirees);
+if (ctl.grave) { console.error('ARRÊT : trop de fiches fautives, le site garde les données précédentes.'); process.exit(1); } sortie.splice(0, sortie.length, ...ctl.garde);
+// Mots cherchables sur le téléphone : ce que le texte complet cite vraiment, sans envoyer tout le texte.
+const LEX = ['grange', 'etang', 'mare', 'puits', 'piscine', 'cave', 'garage', 'veranda', 'cheminee', 'poele', 'four a pain', 'combles', 'grenier', 'verger', 'potager', 'source', 'ruisseau', 'riviere', 'bois', 'foret', 'moulin', 'ferme', 'fermette', 'longere', 'corps de ferme', 'pavillon', 'chateau', 'chalet', 'hangar', 'atelier', 'ecurie', 'box', 'pigeonnier', 'dependance', 'gite', 'terrasse', 'balcon', 'hameau', 'isolee', 'calme', 'campagne', 'plain pied', 'pierre', 'tomettes', 'parquet', 'poutres', 'fibre', 'panneaux solaires', 'pompe a chaleur', 'fioul', 'gaz', 'granules', 'tout a l egout', 'fosse septique', 'locataire', 'viager', 'vue', 'pres', 'chevaux', 'sous sol', 'appentis', 'serre', 'chapelle', 'ecole', 'gare', 'renovee', 'a renover', 'a restaurer', 'cloture'], motsDe = x => { const t = ' ' + norme(x.liens.map(l => T[l.url] || '').join(' ')).replace(/[^a-z0-9]+/g, ' ') + ' '; return LEX.filter(m => t.includes(' ' + m + ' ') || t.includes(' ' + m + 's ')).join(' '); };
+fs.writeFileSync('site/data/communes.json', JSON.stringify(com.liste.map(c => [c.nom, c.cp[0], +c.lat.toFixed(3), +c.lon.toFixed(3), c.pop || 0])));
+const legere = x => ({ id: x.id, commune: x.commune, cp: x.cp, dep: x.dep, lat: x.lat, lon: x.lon, zone: x.zone, vu1: x.vu1, decouverte: x.decouverte, nouveau: x.nouveau, photos: x.photos.slice(0, ['pepite', 'etudier'].includes(x.avis) ? 5 : 1), route: x.vuPhotos?.route ? 1 : undefined, liens: x.liens.map(l => ({ url: l.url })), faits: x.faits, note: x.note, avis: x.avis, redhibitoires: x.redhibitoires, criteres: x.criteres.map(c => ({ id: c.id, etat: c.etat, ...(['pepite', 'etudier'].includes(x.avis) ? { val: Math.round(c.val * 100) / 100 } : {}) })), travaux: { niveau: x.travaux.niveau, nom: x.travaux.nom, bas: x.travaux.bas, haut: x.travaux.haut }, couts: x.couts && { prix: x.couts.prix }, nego: x.nego && { haut: x.nego.haut }, age: x.age, histo: x.histo.length > 1 ? [x.histo[0], x.histo.at(-1)] : [], trajets: x.trajets, extrait: x.extrait.slice(0, 110), mots: x.avis === 'ecartee' ? undefined : motsDe(x), titre: x.titre.slice(0, 80), leger: 1 });
 sortie.sort((p, q) => (p.avis === 'ecartee') - (q.avis === 'ecartee') || q.note - p.note);
 if (!sortie.length) { console.error('ARRÊT : aucune annonce à publier, le site garde les données précédentes.'); process.exit(1); }
 console.log(`Registre officiel des DPE : ${enquetes} recherches, ${trouves} maisons identifiées, ${ratees} échecs`);
-const N = k => sortie.filter(x => x.avis === k).length, resume = { suivies: Object.values(A).filter(a => !a.retiree).length, analysees: vivantes.length, uniques: groupes.length, pepites: N('pepite'), etudier: N('etudier'), moyennes: N('moyenne'), raisonsEcart: ecart };
+const N = k => sortie.filter(x => x.avis === k).length, resume = { suivies: Object.values(A).filter(a => !a.retiree).length, analysees: vivantes.length, uniques: groupes.length, pepites: N('pepite'), etudier: N('etudier'), moyennes: N('moyenne'), raisonsEcart: ecart, controle: { verifiees: sortie.length, corrigees: Object.values(ctl.detail).reduce((p, q) => p + q, 0), retirees: ctl.retirees }, photosVues: sortie.reduce((p, x) => p + (x.vuPhotos?.n || 0), 0) };
 fs.writeFileSync('site/data/annonces.json', JSON.stringify({ maj: new Date().toISOString(), foyers: cfg.foyers.map(f => f.nom), criteres: cfg.criteres, zone: Z, departements: cfg.departements, resume, sante: Object.values(B.sante), annonces: sortie.map(legere) }));
 // Le détail de chaque maison est rangé à part, en 256 petits fichiers : le téléphone ne charge que ce qu'il ouvre.
 const R256 = {}; for (const x of sortie) (R256[x.id.slice(0, 2)] ??= {})[x.id] = x;
 fs.rmSync('site/data/f', { recursive: true, force: true }); fs.mkdirSync('site/data/f', { recursive: true }); for (const k in R256) fs.writeFileSync(`site/data/f/${k}.json`, JSON.stringify(R256[k]));
-console.log(resume);
+console.log(resume); for (const x of sortie) if (x.avis !== 'ecartee') B.montrees[x.id] = 1; const ids1 = new Set(sortie.map(x => x.id)); for (const id in B.montrees) if (!ids1.has(id) && !Object.values(A).some(a => a.id === id && !a.retiree)) delete B.montrees[id];
+// Ce que le téléphone lit quand il est réveillé : les maisons vraiment nouvelles et les baisses, pour nos critères seulement.
+const DF = 'site/data/dernieres.json', bonnes = new Map(sortie.filter(x => ['pepite', 'etudier'].includes(x.avis) && x.couts).map(x => [x.id, x])), debut = !B.publies, t0 = Date.now(), carte = (x, plus) => ({ id: x.id, t: t0, commune: x.commune, prix: x.couts.prix, surface: x.faits.surface || null, terrain: x.faits.terrain || null, note: x.note, photo: x.photos[0], ...plus });
+const der = lire(DF, { maisons: [] }).maisons.filter(m => bonnes.has(m.id) && t0 - m.t < 7 * 864e5).map(m => ({ ...m, note: bonnes.get(m.id).note, prix: bonnes.get(m.id).couts.prix }));
+B.publies ??= {}; for (const [id, x] of bonnes) { const p = B.publies[id], n = x.couts.prix; if (p == null) { if (!debut && x.nouveau) der.push(carte(x)); } else if (n < p - 400) { const i = der.findIndex(m => m.id === id); if (i >= 0) der.splice(i, 1); der.push(carte(x, { baisse: p - n })); } B.publies[id] = n; }
+fs.writeFileSync(DF, JSON.stringify({ maj: t0, maisons: der.sort((p, q) => q.t - p.t).slice(0, 40) })); console.log('À annoncer :', der.filter(m => m.t === t0).length);
 if (!arg('hors-ligne') || arg('alertes')) await alerter(sortie, B, premier, jour);
 sauver();

@@ -20,37 +20,58 @@ export async function chargerCommunes(deps) {
   } };
 }
 
+// Ventes publiées par l'État (DVF). Une ligne : latitude, longitude, prix, surface, terrain, date, commune, pièces. Ni rue ni numéro : la vie privée des acheteurs est respectée.
+export function lireVentes(csv) {
+  const L = csv.split('\n'), H = L[0].trim().split(','), I = n => H.indexOf(n), M = new Map(), out = [];
+  const [iM, iN, iV, iT, iS, iTe, iLo, iLa, iPa, iD, iC, iP] = ['id_mutation', 'nature_mutation', 'valeur_fonciere', 'type_local', 'surface_reelle_bati', 'surface_terrain', 'longitude', 'latitude', 'id_parcelle', 'date_mutation', 'code_commune', 'nombre_pieces_principales'].map(I);
+  for (const l of L.slice(1)) { const c = l.split(','); if (c[iN] !== 'Vente') continue; let m = M.get(c[iM]); if (!m) M.set(c[iM], m = { p: +c[iV], mai: new Set(), autre: false, s: 0, pi: 0, t: new Map(), lo: 0, la: 0, d: c[iD], c: c[iC] }); if (c[iT] === 'Maison') { m.mai.add(c[iPa] + '|' + c[iS]); m.s = +c[iS]; m.pi = +c[iP] || 0; m.c = c[iC]; if (+c[iLa]) { m.la = +c[iLa]; m.lo = +c[iLo]; } } else if (c[iT] && c[iT] !== 'Dépendance') m.autre = true; if (c[iTe]) m.t.set(c[iPa] + c[iTe], +c[iTe]); }
+  for (const m of M.values()) if (m.mai.size === 1 && !m.autre && m.p > 5000 && m.p < 6e5 && m.s >= 40 && m.la) out.push([+m.la.toFixed(3), +m.lo.toFixed(3), Math.round(m.p), m.s, [...m.t.values()].reduce((a, b) => a + b, 0), m.d, m.c, m.pi]);
+  return out;
+}
 export async function chargerVentes(deps) {
   const an = new Date().getFullYear(), out = [];
   for (const d of deps) {
-    const f = `donnees/ventes-${d}.json`; let v = lire(f, null);
-    if (!v || age(f) > 90) {
-      const neuf = [];
-      for (const y of [an, an - 1, an - 2, an - 3]) {
-        try {
-          const r = await fetch(`https://files.data.gouv.fr/geo-dvf/latest/csv/${y}/departements/${d}.csv.gz`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(120000) }); if (!r.ok) continue;
-          const L = zlib.gunzipSync(Buffer.from(await r.arrayBuffer())).toString('utf8').split('\n'), H = L[0].split(','), I = n => H.indexOf(n), M = new Map();
-          const [iM, iN, iV, iT, iS, iTe, iLo, iLa, iPa] = ['id_mutation', 'nature_mutation', 'valeur_fonciere', 'type_local', 'surface_reelle_bati', 'surface_terrain', 'longitude', 'latitude', 'id_parcelle'].map(I);
-          for (const l of L.slice(1)) { const c = l.split(','); if (c[iN] !== 'Vente') continue; let m = M.get(c[iM]); if (!m) M.set(c[iM], m = { p: +c[iV], mai: new Set(), autre: false, s: 0, t: new Map(), lo: +c[iLo], la: +c[iLa] }); if (c[iT] === 'Maison') { m.mai.add(c[iPa] + '|' + c[iS]); m.s = +c[iS]; } else if (c[iT] && c[iT] !== 'Dépendance') m.autre = true; if (c[iTe]) m.t.set(c[iPa] + c[iTe], +c[iTe]); }
-          for (const m of M.values()) if (m.mai.size === 1 && !m.autre && m.p > 5000 && m.p < 6e5 && m.s >= 40 && m.la) neuf.push([+m.la.toFixed(3), +m.lo.toFixed(3), Math.round(m.p), m.s, [...m.t.values()].reduce((a, b) => a + b, 0), y]);
-        } catch (e) { console.log('Ventes', d, y, e.message); }
+    const f = `donnees/marche-${d}.json`; let v = lire(f, null);
+    if (!v || age(f) > 45) {
+      const neuf = []; let ratees = 0;
+      for (let y = an; y >= an - 5; y--) {
+        try { const r = await fetch(`https://files.data.gouv.fr/geo-dvf/latest/csv/${y}/departements/${d}.csv.gz`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(120000) }); if (r.status === 404) continue; if (!r.ok) throw new Error('réponse ' + r.status); neuf.push(...lireVentes(zlib.gunzipSync(Buffer.from(await r.arrayBuffer())).toString('utf8'))); }
+        catch (e) { ratees++; console.log('Ventes', d, y, e.message); }
       }
-      if (neuf.length) { v = neuf; fs.writeFileSync(f, JSON.stringify(v)); }
+      if (neuf.length && (!ratees || !v)) { v = neuf; if (!ratees) fs.writeFileSync(f, JSON.stringify(v)); } // une année manquante n'efface jamais une liste complète
     }
-    if (v) out.push(...v);
+    if (v) for (const x of v) out.push(x);
   }
   return out;
 }
-export function comparables(ventes, c, f) {
-  if (!c || !f.surface) return null; let l = [];
-  for (const r of [8, 15, 25]) { l = ventes.filter(v => Math.abs(v[0] - c.lat) < .3 && km(c.lat, c.lon, v[0], v[1]) <= r && v[3] >= f.surface * .7 && v[3] <= f.surface * 1.35 && (!f.terrain || f.terrain < 800 || v[4] >= 800)); if (l.length >= 8 || r === 25) { if (l.length < 5) return null; const p = l.map(v => v[2]).sort((a, b) => a - b), q = x => p[Math.floor((p.length - 1) * x)]; return { n: p.length, rayon: r, bas: q(.25), mediane: q(.5), haut: q(.75) }; } }
+const quart = (T, x) => T.length ? T[Math.round((T.length - 1) * x)] : null, milieu = T => { const L = [...T].sort((a, b) => a - b), n = L.length; return n ? n % 2 ? L[n >> 1] : (L[n / 2 - 1] + L[n / 2]) / 2 : null; };
+// Le repère : prix au m² du milieu des maisons semblables vendues autour, multiplié par la surface de celle-ci.
+export function comparables(ventes, c, f, nom = () => '') {
+  if (!c || !f.surface || !ventes.length) return null;
+  const P = ventes.filter(v => Math.abs(v[0] - c.lat) < .3 && Math.abs(v[1] - c.lon) < .4).map(v => [km(c.lat, c.lon, v[0], v[1]), v]).filter(x => x[0] <= 25), grand = f.terrain >= 800;
+  const pareilles = P.filter(([, v]) => v[3] >= f.surface * .7 && v[3] <= f.surface * 1.35 && (!grand || v[4] >= 800));
+  let L = [], rayon = 0; for (const r of [5, 8, 12, 18, 25]) { L = pareilles.filter(x => x[0] <= r); rayon = r; if (L.length >= 10) break; }
+  if (L.length < 5) return null;
+  const M = L.map(([, v]) => v[2] / v[3]).sort((a, b) => a - b), a5 = x => Math.round(x * f.surface / 500) * 500, m2 = Math.round(milieu(M)), D = P.map(x => x[1][5]).sort();
+  const proche = ([d, v]) => d / rayon + Math.abs(Math.log(v[3] / f.surface)) * 2 + (f.terrain && v[4] ? Math.min(1.5, Math.abs(Math.log(v[4] / f.terrain))) * .35 : .3) + (Date.parse(D.at(-1)) - Date.parse(v[5])) / 31557600000 * .12;
+  const ici = P.filter(([, v]) => v[6] === c.insee).map(x => x[1]);
+  return { n: L.length, rayon, m2, mediane: a5(milieu(M)), bas: a5(quart(M, .25)), haut: a5(quart(M, .75)), du: D[0].slice(0, 4), au: D.at(-1).slice(0, 7), centre: [c.lat, c.lon],
+    ville: { insee: c.insee, n: ici.length, ...(ici.length ? { prix: Math.round(milieu(ici.map(v => v[2])) / 500) * 500, m2: Math.round(milieu(ici.map(v => v[2] / v[3]))), min: Math.min(...ici.map(v => v[2])), max: Math.max(...ici.map(v => v[2])) } : {}) },
+    ventes: [...L].sort((x, y) => proche(x) - proche(y)).slice(0, 6).map(([d, v]) => ({ c: nom(v[6]), km: Math.round(d * 10) / 10, p: v[2], s: v[3], t: v[4], d: v[5].slice(0, 7), pi: v[7], la: v[0], lo: v[1] })),
+    pts: [...L].sort((x, y) => x[0] - y[0]).slice(0, 60).map(([, v]) => [v[0], v[1], v[2]]) };
 }
 
-export async function trajets(communes, foyers, insees) {
-  const f = 'donnees/trajets.json', T = lire(f, {}), cle = foyers.map(x => x.lat + ',' + x.lon).join('|'); if (T.cle !== cle) { T.cle = cle; T.v = {}; }
-  let n = 0; for (const i of insees) { if (T.v[i]) continue; const c = communes.parInsee.get(i); if (!c) continue;
-    try { const r = []; for (const h of foyers) { const j = await json(`https://data.geopf.fr/navigation/itineraire?resource=bdtopo-osrm&start=${h.lon},${h.lat}&end=${c.lon},${c.lat}&profile=car&optimization=fastest&getSteps=false&geometryFormat=polyline`); r.push(Math.round(j.duration / 60)); await attendre(220); } T.v[i] = r; if (++n % 40 === 0) fs.writeFileSync(f, JSON.stringify(T)); } catch (e) { console.log('Trajet', c.nom, e.message); } }
-  fs.writeFileSync(f, JSON.stringify(T)); return T.v;
+// Un temps par foyer et par commune, calculé par OSRM (cartes OpenStreetMap), 80 communes par appel.
+// RECALAGE : comparé à Google Maps le 29/12/2026 sur des trajets réels, OSRM est 7 % trop lent. L'IGN, utilisé avant, se trompait jusqu'à 30 minutes.
+export const RECALAGE = .93;
+export async function trajets(communes, foyers, insees, { aller = json, dormir = attendre, fichier = 'donnees/trajets.json' } = {}) {
+  let T = lire(fichier, {}); if (T.source !== 'osrm') T = { source: 'osrm', p: {} };
+  const K = foyers.map(h => h.lat + ',' + h.lon); for (const k of Object.keys(T.p)) if (!K.includes(k)) delete T.p[k]; for (const k of K) T.p[k] ??= {};
+  const L = [...insees].map(i => communes.parInsee.get(i) && [i, communes.parInsee.get(i)]).filter(x => x && K.some(k => !T.p[k][x[0]])); let rates = 0;
+  for (let z = 0; z < L.length && rates < 4; z += 80) { const G = L.slice(z, z + 80), pts = [...foyers, ...G.map(x => x[1])].map(p => p.lon + ',' + p.lat).join(';');
+    try { const j = await aller(`https://router.project-osrm.org/table/v1/driving/${pts}?sources=${foyers.map((_, n) => n).join(';')}&destinations=${G.map((_, n) => n + foyers.length).join(';')}&annotations=duration`); if (j.code !== 'Ok') throw new Error(j.code || 'réponse vide');
+      j.durations.forEach((l, f) => l.forEach((s, n) => { if (s > 0) T.p[K[f]][G[n][0]] = Math.round(s / 60 * RECALAGE); })); await dormir(1300); } catch (e) { rates++; console.log('Trajets', e.message); await dormir(4000); z -= 80; } }
+  fs.writeFileSync(fichier, JSON.stringify(T)); const V = {}; for (const i of insees) { const r = K.map(k => T.p[k][i]); if (r.every(Boolean)) V[i] = r; } return V; // jamais un trajet à moitié calculé
 }
 export async function risques(insees) {
   const f = 'donnees/risques.json', R = lire(f, {});

@@ -1,6 +1,8 @@
 // Lecture générique des pages : évite d'écrire un programme fragile par site.
-import { norme, extraireFaits, sansAccent } from '../site/analyse.mjs';
+import { norme, extraireFaits, sansAccent, creux } from '../site/analyse.mjs';
+import { relever, description } from './releves.mjs';
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', euro: '€', eacute: 'é', egrave: 'è', ecirc: 'ê', agrave: 'à', acirc: 'â', ccedil: 'ç', ocirc: 'ô', icirc: 'î', ugrave: 'ù', ucirc: 'û', sup2: '²', rsquo: '’', laquo: '«', raquo: '»', hellip: '…', ndash: '–', mdash: '—', oelig: 'œ', deg: '°', iuml: 'ï', euml: 'ë', Eacute: 'É', Agrave: 'À', bull: '•', thinsp: ' ', ensp: ' ', emsp: ' ' };
+const MAXP = 14; // photos gardées par annonce
 export const decode = s => s.replace(/&(amp|quot);(?=#?\w+;)/g, '&').replace(/&#x([\da-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&(\w+);/g, (m, n) => ENT[n] ?? m);
 const nettoyer = h => h.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|svg|noscript|template|head)\b[\s\S]*?<\/\1>/gi, ' ');
 export const texteDe = h => decode(nettoyer(h).replace(/<sup>\s*2\s*<\/sup>/gi, '²').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -45,7 +47,8 @@ export function lireFiche(html, url) {
   const blocs = corps.replace(/<br\s*\/?>/gi, ' ').replace(/<\/?(?:p|b|i|strong|em|span|u|font|a|sup)\b[^>]*>/gi, ' ').split(/<[^>]+>/).map(b => decode(b).replace(/\s+/g, ' ').trim()).filter(b => b.length > 80);
   cand.push(...blocs);
   let texte = '', best = 0;
-  for (const c of cand) { const n = new Set(sansAccent(c).match(MOTS) || []).size, s = Math.min(c.length, 4000) * (n + .2); if (s > best && !/cookies|politique de confidentialite|mentions legales/.test(sansAccent(c).slice(0, 300))) { best = s; texte = c; } }
+  for (const c of cand) { const n = new Set(sansAccent(c).match(MOTS) || []).size, s = Math.min(c.length, 4000) * (n + .2); if (s > best && !creux(c) && !/cookies|politique de confidentialite|mentions legales/.test(sansAccent(c).slice(0, 300))) { best = s; texte = c; } }
+  texte = description(html, texte); const rel = relever(html, url);
   const plein = texteDe(html), k = h1 ? Math.max(0, plein.indexOf(h1)) : 0, zone = norme(plein.slice(k, k + 9000)).replace(/^([^]{500,}?)(?:biens|annonces|proprietes|maisons) (?:similaires|susceptibles)[^]*$/, '$1');
   const f = extraireFaits(titrePage + ' ' + h1, texte), ff = {};
   const g = (re, min, max) => { const m = zone.match(re); const v = m && +(m[1]); return v >= min && v <= max ? v : null; };
@@ -62,9 +65,13 @@ export function lireFiche(html, url) {
   const ch = premiere ? new URL(premiere).pathname.split('/') : [], cles = [];
   if (ch.length) { const nom = ch.at(-1), dir = ch.at(-2) || ''; if (/^[a-f\d]{16,}$|^\d{4,}$/.test(dir)) cles.push('/' + dir + '/'); const pre = nom.match(/^(?:.{20,}?--|c21(?:_\d+){3}_|\d{3,}_(?=\d{8,}))/)?.[0]; if (pre) cles.push(pre); const ref = url.match(/(\d{5,})\/?$/)?.[1]; if (ref && premiere.includes('/' + ref + '/')) cles.push('/' + ref + '/'); }
   if (/immocentrefrance/.test(url)) cles.push('/Cello/2272/media/');
-  if (cles.length) for (const m of brut.matchAll(/(?:https?:)?\/\/[^\s"'<>()\\,]+/g)) {
-    if (photos.length >= 8) break; if (!cles.some(c => m[0].includes(c)) || /\.(?:js|css|json|html?|php)\b/.test(m[0]) || m[0].includes(new URL(url).pathname)) continue;
+  // Galeries propres à chaque site : seulement le carrousel de CETTE annonce, jamais les « annonces similaires ».
+  const site = new URL(url).host, gal = /fnaim/.test(site) ? /class="imageAnnonce"[^>]*href="([^"]+)"/g : /paruvendu/.test(site) ? /pic_main'\)\.attr\('src','([^']+)'/g : /century21/.test(site) ? /(\/imagesBien\/[^\s"'<>)\\,]+\.jpe?g)/gi : /iadfrance/.test(site) ? /(https:\/\/images\.iadfrance\.fr\/property\/broadcast\/[^\s"'<>)\\,?]+)/g : null;
+  if (gal && premiere) { const nomP = premiere.split('?')[0].split('/').pop(), c21 = nomP.match(/^c21(?:_\d+){3}_/)?.[0], v7 = parseInt(nomP.slice(0, 8), 16);
+    for (const m of brut.matchAll(gal)) { const n = m[1].split('?')[0].split('/').pop(); if (photos.length >= MAXP) break; if (c21 && !n.startsWith(c21) || /iadfrance/.test(site) && !(Math.abs(parseInt(n.slice(0, 8), 16) - v7) <= 1)) continue; const cle = /century21/.test(site) ? n.match(/[\dA-F-]{36}/i)?.[0] || n : /paruvendu/.test(site) ? m[1].split('?')[0] : n; if (!photos.some(p => p.includes(cle))) im(/iadfrance/.test(site) ? m[1] + '?format=jpeg&width=1200' : m[1]); } }
+  if (cles.length && !gal) for (const m of brut.matchAll(/(?:https?:)?\/\/[^\s"'<>()\\,]+/g)) {
+    if (photos.length >= MAXP) break; if (/\/Cello\/2272\/.*\.(?:png|webp)$|image_name_(?!910n)/.test(m[0]) || !cles.some(c => m[0].includes(c)) || /\.(?:js|css|json|html?|php)\b/.test(m[0]) || m[0].includes(new URL(url).pathname)) continue;
     const n = m[0].split('?')[0].split('/').pop().replace(/\.\w+$/, ''); if (n && !photos.some(p => p.includes(n))) im(m[0].replace(/^\/\//, 'https://'));
   }
-  return { titre: (h1.length > 12 && h1.length < 160 ? h1 : meta('og:title') || titrePage).slice(0, 160), titrePage, texte: texte.slice(0, 5000), page: plein.slice(k, k + 14000), faits: { ...f, ...Object.fromEntries(Object.entries(ff).filter(([, v]) => v)) }, dpe: dpe?.[1] || f.dpe || null, photos: photos.slice(0, 8), ...prixFiche(html, [h1, meta('og:title'), titrePage, meta('description')], h1), cp: zone.match(/code postal ?:? ?(\d{5})\b/)?.[1] || null, retiree: /annonce (?:n'est plus|a ete supprimee|expiree|indisponible)|bien (?:n'est plus|vendu|indisponible)|n'est plus (?:disponible|en ligne)/.test(sansAccent(plein.slice(k, k + 2500) + titrePage)) };
+  return { titre: (h1.length > 12 && h1.length < 160 ? h1 : meta('og:title') || titrePage).slice(0, 160), titrePage, texte: texte.slice(0, 9000), rel, page: plein.slice(k, k + 14000), faits: { ...f, ...Object.fromEntries(Object.entries(ff).filter(([, v]) => v)) }, dpe: dpe?.[1] || f.dpe || null, photos: photos.slice(0, MAXP), ...prixFiche(html, [h1, meta('og:title'), titrePage, meta('description')], h1), cp: zone.match(/code postal ?:? ?(\d{5})\b/)?.[1] || null, retiree: /annonce (?:n'est plus|a ete supprimee|expiree|indisponible)|bien (?:n'est plus|vendu|indisponible)|n'est plus (?:disponible|en ligne)/.test(sansAccent(plein.slice(k, k + 2500) + titrePage)) };
 }

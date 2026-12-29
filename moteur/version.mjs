@@ -1,0 +1,5 @@
+// node moteur/version.mjs <numéro> : même numéro de version sur la page et sur tous ses fichiers. Sans lui, un téléphone peut mélanger ancien et nouveau.
+import fs from 'node:fs';
+const n = process.argv[2]; if (!/^\d+$/.test(n || '')) throw new Error('numéro attendu');
+for (const f of fs.readdirSync('site').filter(f => /\.m?js$/.test(f) && f !== 'sw.js')) { const p = 'site/' + f, s = fs.readFileSync(p, 'utf8'), r = s.replace(/(from '\.\/[\w-]+\.m?js)(?:\?v=\d+)?'/g, `$1?v=${n}'`); if (r !== s) fs.writeFileSync(p, r); }
+fs.writeFileSync('site/index.html', fs.readFileSync('site/index.html', 'utf8').replace(/((?:style\.css|app\.js)\?v=)\d+/g, '$1' + n)); console.log('version', n);

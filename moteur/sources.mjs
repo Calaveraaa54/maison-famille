@@ -1,7 +1,8 @@
 // Répertoire des sources. « pages(n) » donne l'adresse de la page n ; « re » reconnaît le lien d'une annonce.
 const DEP = {
   '03': { s: 'allier', c21: 'd-03_allier' }, '63': { s: 'puy-de-dome', c21: 'd-63_puy_de_dome' },
-  '23': { s: 'creuse', c21: 'd-23_creuse' }, '15': { s: 'cantal', c21: 'd-15_cantal' }
+  '23': { s: 'creuse', c21: 'd-23_creuse' }, '15': { s: 'cantal', c21: 'd-15_cantal' },
+  '19': { s: 'correze', c21: 'd-19_correze' }, '87': { s: 'haute-vienne', c21: 'd-87_haute_vienne' }
 };
 const seo = (id, nom, base, re, plus = {}) => ({ id, nom, type: 'agence', pages: n => n === 1 ? base : `${base}?page=${n}`, re, ...plus });
 const lbi = (id, nom, site, ville) => ({ id, nom, ville, type: 'agence', pages: n => `${site}/vente/${n}`, re: /^(?:https?:\/\/[^/]+)?\/vente\/\d+-[^/]+\/(?!appartement|duplex|terrain|garage|parking|commerce|local|bureau|fonds|studio)[^/]+\/(?:t\d+\/)?\d+-/, maxPages: 15, prixListe: false, commune: /\/vente\/\d+-([a-z-]+)\// });

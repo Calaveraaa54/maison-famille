@@ -7,15 +7,16 @@
     "budgetTotalMax": 150000,
     "terrainMin": 1500,
     "terrainElimine": 800,
-    "chambresMin": 6,
+    "chambresMin": 4,
     "seuilPepite": 80,
     "seuilEtudier": 65
   },
   "foyers": [
-    { "id": "A", "nom": "Essonne (91)", "lat": 48.629, "lon": 2.441 },
-    { "id": "B", "nom": "Paulhan (34)", "lat": 43.538, "lon": 3.457 }
+    { "id": "A", "nom": "Ris-Orangis (91)", "lat": 48.6537, "lon": 2.4161 },
+    { "id": "B", "nom": "Paulhan (34)", "lat": 43.538, "lon": 3.457 },
+    { "id": "C", "nom": "Lombers (81)", "lat": 43.817, "lon": 2.1457 }
   ],
   "zoneFavorite": { "nord": 46.60, "sud": 46.08, "ouest": 2.58, "est": 3.50 },
-  "departements": ["03", "63", "23", "15"],
-  "departementsVoisins": ["18", "36", "42", "43", "48", "58", "71", "87", "19"]
+  "departements": ["03", "63", "23", "15", "19", "87"],
+  "departementsVoisins": ["18", "36", "42", "43", "48", "58", "71", "46", "16", "24", "86"]
 }
