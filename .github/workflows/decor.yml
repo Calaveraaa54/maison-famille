@@ -1,0 +1,17 @@
+name: Photos (essai)
+on:
+  push: { branches: [nouvelle-version], paths: ['.github/workflows/decor.yml'] }
+permissions: { contents: write }
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/im; cd /tmp/im
+          for p in 1526815170550-79f226886ef3 1667385703635-11e293ac22f4 1636222145322-4818553599d8 1763228536835-82be5b1b229a 1596178067639-5c6e68aea6dc 1651376589881-0e5a7eb15ae4 1690652781455-1e6cfe4eeaeb 1664008546045-a85ca0b2e869 1776696123568-62920d34fe7c 1790276319705-915c2b5585c9 1680004278245-731a1787bbb0 1543060057-4fa68d60502f 1689147888211-6a0d01b38e7e; do
+            curl -fsSL "https://images.unsplash.com/photo-$p?w=1500&q=80&fm=jpg" -o "$p.jpg" || echo "manque $p"
+          done
+          cd "$GITHUB_WORKSPACE"; git config user.name atelier; git config user.email atelier@example.invalid
+          git checkout --orphan atelier-image; git rm -rfq . ; cp /tmp/im/*.jpg .; git add *.jpg; git commit -qm "Photos 2"; git push -qf origin atelier-image
