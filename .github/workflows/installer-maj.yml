@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: |
-          cat envoi/partie-00 envoi/partie-01 > app.tar.xz
-          echo "0ffc43c668e85111fc3ac1eb12352db270cfd78b9db5f45a147082620bea3029  app.tar.xz" | sha256sum -c
+          cat envoi/partie-* > app.tar.xz
+          echo "8038e9e0b76084b00dcb70ee90a5e4097fcb066e968761bda41e793e68cb6ef9  app.tar.xz" | sha256sum -c
           mkdir neuf; tar -xJf app.tar.xz -C neuf
           (cd neuf && node --test moteur/essais.test.mjs)
           cd site-en-ligne
