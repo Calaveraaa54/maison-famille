@@ -1,7 +1,7 @@
 // Cerveau commun : utilisé par le robot (Node) ET par le site (navigateur).
 // Règle de conduite : ce que l'annonce ne dit pas reste « à vérifier », jamais inventé.
-import { decider } from './chiffres.js?v=10';
-import { honorairesDe, questionFrais } from './frais.js?v=10';
+import { decider } from './chiffres.js?v=11';
+import { honorairesDe, questionFrais } from './frais.js?v=11';
 export const sansAccent = (t = '') => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/œ/g, 'oe').replace(/[’‘`´]/g, "'").replace(/[\u00a0\u202f\u2009]/g, ' ');
 // Texte prêt pour les règles : accents retirés, « m2 » et milliers unifiés.
@@ -162,9 +162,11 @@ export function analyser(a, cfg, ctx = {}) {
   } else cr.push(crit('budget', 'Budget achat + travaux', 13, .4, INC, 'Prix non affiché.', '', 'Quel est le prix, honoraires compris ?'));
 
   // 2. Terrain
-  const te = faits.terrain, N = n => n.toLocaleString('fr-FR');
-  if (te) { const v = te >= C.terrainMin * .9 ? 1 : te >= 1100 ? .6 : te >= C.terrainElimine ? .25 : 0; if (te < C.terrainElimine) red.push(`Terrain trop petit (${te.toLocaleString('fr-FR')} m²)`);
-    cr.push(crit('terrain', 'Grand terrain', 14, v, v === 1 ? OUI : v >= .5 ? PART : NON, `${te.toLocaleString('fr-FR')} m² (souhaité : environ ${C.terrainMin.toLocaleString("fr-FR")} m² ou plus).`)); }
+  // Le site et le texte ne donnent pas le même terrain : on compte le plus petit et on montre les deux.
+  if (a.terrains?.length && faits.terrain) { const lo = Math.min(faits.terrain, ...a.terrains), hi = Math.max(faits.terrain, ...a.terrains); if (lo >= 30 && hi > lo * 1.1) { faits.terrain = lo; if (!/possibilites? d.(?:acquerir|acheter|acquisition)/.test(t)) faits.terrainHaut = hi; } }
+  const te = faits.terrain, teH = faits.terrainHaut || te, N = n => n.toLocaleString('fr-FR');
+  if (te) { const v = te >= C.terrainMin * .9 ? 1 : te >= 1100 ? .6 : te >= C.terrainElimine ? .25 : 0; if (teH < C.terrainElimine) red.push(`Terrain trop petit (${te.toLocaleString('fr-FR')} m²)`);
+    cr.push(crit('terrain', 'Grand terrain', 14, v, v === 1 ? OUI : v >= .5 || teH > te ? PART : NON, `${teH > te ? `Deux chiffres dans les annonces : ${N(te)} ou ${N(teH)}` : N(te)} m² (souhaité : environ ${C.terrainMin.toLocaleString("fr-FR")} m² ou plus).`)); }
   else cr.push(crit('terrain', 'Grand terrain', 14, .35, INC, /\b(?:terrain|jardin|parc|verger|cour)\b/.test(t) ? 'Un terrain ou un jardin est cité, sans sa surface.' : 'L\'annonce ne donne pas le terrain.', '', 'Quelle est la surface exacte du terrain, d\'un seul tenant ?'));
 
   // 3. Dépendance : on nomme ce que l'annonce cite. « Non » seulement si elle dit qu'il n'y en a pas.
