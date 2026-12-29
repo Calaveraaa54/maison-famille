@@ -1,0 +1,45 @@
+// Répertoire des sources. « pages(n) » donne l'adresse de la page n ; « re » reconnaît le lien d'une annonce.
+const DEP = {
+  '03': { s: 'allier', c21: 'd-03_allier' }, '63': { s: 'puy-de-dome', c21: 'd-63_puy_de_dome' },
+  '23': { s: 'creuse', c21: 'd-23_creuse' }, '15': { s: 'cantal', c21: 'd-15_cantal' }
+};
+const seo = (id, nom, base, re, plus = {}) => ({ id, nom, type: 'agence', pages: n => n === 1 ? base : `${base}?page=${n}`, re, ...plus });
+const lbi = (id, nom, site, ville) => ({ id, nom, ville, type: 'agence', pages: n => `${site}/vente/${n}`, re: /^(?:https?:\/\/[^/]+)?\/vente\/\d+-[^/]+\/(?!appartement|duplex|terrain|garage|parking|commerce|local|bureau|fonds|studio)[^/]+\/(?:t\d+\/)?\d+-/, maxPages: 15, prixListe: false, commune: /\/vente\/\d+-([a-z-]+)\// });
+
+export function sources(deps) {
+  const L = [];
+  for (const d of deps) {
+    const x = DEP[d]; if (!x) continue; const v = `${x.s}-${d}`;
+    L.push({ id: 'notaires-' + d, nom: 'Notaires de France', type: 'notaires', dep: d, api: n => `https://www.immobilier.notaires.fr/pub-services/inotr-www-annonces/v1/annonces?departements=${d}&typeTransactions=VENTE&typeBiens=MAI&page=${n}&parPage=20` });
+    L.push({ id: 'lesiteimmo-' + d, nom: 'LeSiteImmo', type: 'portail', dep: d, pages: n => `https://www.lesiteimmo.com/acheter/maison/${v}${n > 1 ? '?page=' + n : ''}`, re: /^\/acheter\/maison[^/]*\/[^/]+-\d{5}\/\d+$/, maxPages: 90 });
+    L.push({ id: 'paruvendu-' + d, nom: 'ParuVendu', type: 'portail', dep: d, pages: n => `https://www.paruvendu.fr/immobilier/vente/maison/${v}/${n > 1 ? '?p=' + n : ''}`, re: /^\/immobilier\/vente\/(?:maison|villa|ferme|propriete|pavillon|longere)[^/]*\/\d{8,}[A-Z]\w+$/, maxPages: 5, communes: new RegExp(`^/immobilier/vente/maison/[a-z-]+-${d}\\d{3}/$`) });
+    L.push({ id: 'iad-' + d, nom: 'iad France', type: 'réseau', dep: d, pages: n => `https://www.iadfrance.fr/annonces/${v}/vente/maison${n > 1 ? '?page=' + n : ''}`, re: /^\/annonce\/maison-vente-/, prixAvant: true, maxPages: 40 });
+    L.push({ id: 'safti-' + d, nom: 'SAFTI', type: 'réseau', dep: d, pages: n => `https://www.safti.fr/annonces/achat/maison/${v}${n > 1 ? '?page=' + n : ''}`, re: /^\/annonces\/achat\/maison\/[^/]+-\d{5}\/\d+$/, maxPages: 30 });
+    L.push({ id: 'century21-' + d, nom: 'Century 21', type: 'réseau', dep: d, pages: n => `https://www.century21.fr/annonces/achat-maison/${x.c21}/${n > 1 ? `page-${n}/` : ''}`, re: /^\/trouver_logement\/detail\/\d+\/$/, maxPages: 30 });
+    L.push({ id: 'fnaim-' + d, nom: 'FNAIM (agences adhérentes)', type: 'portail', dep: d, depart: `https://www.fnaim.fr/liste-annonces-immobilieres/17-acheter-maison-${v}.htm`, fnaim: true, re: /^\/annonce-immobiliere\/\d+\/17-acheter-/, maxPages: 45 });
+    L.push({ id: 'transaxia-' + d, nom: 'Transaxia', type: 'réseau', dep: d, pages: n => `https://transaxia.fr/recherche?type_offre=2&code_postal=${d}&prix2=150000&page=${n}`, re: /transaxia\.fr\/immobilier-[^/]+\/(?:maison|fermette|propriete|chateau|grange)/, maxPages: 15 });
+  }
+  if (deps.includes('03')) L.push(
+    { ...seo('jouan', 'Jouan Immobilier (Gannat, Varennes, Cosne…)', 'https://immocentrefrance.fr/fr/ventes', /^\/fr\/propriete\/vente\+(?:maison|ferme|propriete|villa|batiment)/), commune: /vente\+[^+]+\+([^+]+)\+/, ville: 'Gannat', maxPages: 40 },
+    { ...seo('laforet-moulins', 'Laforêt Moulins', 'https://www.laforet.com/agence-immobiliere/moulins/acheter', /\/acheter\/[^/]+\/maison-/), ville: 'Moulins', maxPages: 8 },
+    { ...seo('orpi-montmarault', 'Orpi Montmarault', 'https://www.orpi.com/montmarault/acheter/biens-en-vente', /annonce-vente-maison/), ville: 'Montmarault', maxPages: 8, prixListe: false, commune: /-t\d+-(.+-\d{5})-/ },
+    { ...seo('orpi-promissimo', 'Orpi Promissimo', 'https://www.orpi.com/promissimo/acheter/biens-en-vente', /annonce-vente-maison/), ville: 'Montluçon', maxPages: 8, prixListe: false, commune: /-t\d+-(.+-\d{5})-/ },
+    { ...seo('orpi-vallon', 'Orpi Vallon-en-Sully', 'https://www.orpi.com/allinimmobiliervallon/acheter/biens-en-vente', /annonce-vente-maison/), ville: 'Vallon-en-Sully', maxPages: 8, prixListe: false, commune: /-t\d+-(.+-\d{5})-/ },
+    { ...seo('orpi-steloy', 'Orpi Combrailles', 'https://www.orpi.com/steloy/acheter/biens-en-vente', /annonce-vente-maison/), ville: 'Saint-Éloy-les-Mines', maxPages: 8, prixListe: false, commune: /-t\d+-(.+-\d{5})-/ },
+    { ...seo('nagep', 'Nagep Immobilier', 'https://www.nagepimmobilier.com/vente-maison.html', /^\/?vente-(?:maison|ferme|propriete)[^/]*-\d-\d+v\d+m\.html/), ville: 'Ébreuil', maxPages: 1 },
+    { ...seo('mamaison', 'Ma Maison en France', 'https://www.mamaisonenfrance.com/bien.php', /^detail_bien\.php\?id=\d+/), prixListe: false, ville: 'Allier', maxPages: 6 },
+    { ...seo('ducs', 'Agence des Ducs', 'https://www.agencedesducs.fr/ventes', /^\/(?=[^/]*(?:maison|pavillon|ferme|longere|propriete))[a-z0-9-]+$/), prixListe: false, ville: 'Moulins', maxPages: 1 },
+    { ...seo('mary', 'Agence Mary', 'https://agence-mary.fr/wp-json/wp/v2/annonce?per_page=100', /\/annonce\/vente-(?:maison|propriete|villa|ferme)/), ville: 'Vichy', maxPages: 1, plan: true },
+    { ...seo('rembert', 'Agence Rembert', 'https://www.agencerembert.com/ventes.asp', /^\/annonce\/vente-(?:maison|propriete|villa)-.+-V\w+\.asp/), ville: 'Vichy', maxPages: 1 },
+    { ...seo('lagrue', 'Agence Lagrue', 'https://www.lagrue-immobilier.com/', /^\/?vente-maison/), ville: 'Vichy', maxPages: 1 },
+    { ...seo('vichyssoise', 'Vichyssoise Immo', 'https://vichyssoise-immo.com/estate-sitemap.xml', /\/annonces\/(?:maison|propriete|villa)\/[^/]+\/[^/]+/), ville: 'Vichy', maxPages: 1, plan: true },
+    lbi('metenier', 'Agence Métenier', 'https://www.agence-metenier.com', 'Varennes-sur-Allier'),
+    lbi('falchetto', 'Falchetto Immobilier', 'https://www.falchetto-immobilier.com', 'Jaligny-sur-Besbre'),
+    lbi('vernet', 'Vernet Immo', 'https://www.vernetimmo.com', 'Le Vernet'),
+    lbi('bellerive', 'Bellerive Immo', 'https://www.belleriveimmo.fr', 'Bellerive-sur-Allier'),
+    lbi('residence', 'Agence Résidence', 'https://www.agence-residence.fr', 'Vichy'),
+    lbi('partenaires', 'Immo Partenaires', 'https://www.immopartenaires.fr', 'Vichy'),
+    { ...lbi('actice', 'Actice Immobilier', 'https://www.immobilier-vichy.fr', 'Vichy'), commune: /\/vente\/\d+-[^/]+\/\d+-([^/]+)\//, re: /\/vente\/\d+-[^/]+\/\d+-[^/]+\/[^/]+\/\d+-(?:maison|propriete|villa|ferme|longere)/ }
+  );
+  return L;
+}

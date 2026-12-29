@@ -1,0 +1,310 @@
+// Cerveau commun : utilisé par le robot (Node) ET par le site (navigateur).
+// Règle de conduite : ce que l'annonce ne dit pas reste « à vérifier », jamais inventé.
+export const sansAccent = (t = '') => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/œ/g, 'oe').replace(/[’‘`´]/g, "'").replace(/[\u00a0\u202f\u2009]/g, ' ');
+// Texte prêt pour les règles : accents retirés, « m2 » et milliers unifiés.
+export const norme = (t = '') => sansAccent(t).replace(/m\s?(?:2|²)(?![\d])/g, 'm²').replace(/metres? carres?/g, 'm²')
+  .replace(/(\d)[ .](?=\d{3}(?!\d))/g, '$1').replace(/(\d)[.,]\d{1,2}(?= ?m²)/g, '$1').replace(/[ \t]+/g, ' ');
+const MOTS = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10 };
+const nb = s => MOTS[s] ?? parseInt(s, 10);
+const tous = (t, re) => [...t.matchAll(new RegExp(re, 'g'))];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const arrondi = (x, p = 1000) => Math.round(x / p) * p;
+
+// Phrase autour d'un mot trouvé : sert de preuve affichée à la famille.
+function extrait(t, m, avant = 45, apres = 75) {
+  if (!m) return '';
+  let a = Math.max(0, m.index - avant), b = Math.min(t.length, m.index + m[0].length + apres);
+  while (a > 0 && /\S/.test(t[a - 1])) a--; while (b < t.length && /\S/.test(t[b])) b++;
+  return (a > 0 ? '…' : '') + t.slice(a, b).replace(/\s+/g, ' ').trim() + (b < t.length ? '…' : '');
+}
+// Première occurrence non précédée d'une négation.
+function trouve(t, re, sauf) {
+  for (const m of tous(t, re)) {
+    const av = t.slice(Math.max(0, m.index - 28), m.index);
+    if (/(sans|aucune?s?|pas de|pas d'|ni|non|absence de|loin (?:de|des|du)(?: la| l')?|hors)[\s-]+(?:toute?s? |la |les |l'|de )*$/.test(av)) continue;
+    if (sauf && sauf.test(av + m[0] + t.slice(m.index + m[0].length, m.index + m[0].length + 30))) continue;
+    return m;
+  }
+  return null;
+}
+
+export function extraireFaits(titre = '', texte = '') {
+  const t = norme(titre + ' . ' + texte), f = {};
+  const terrains = [];
+  for (const m of tous(t, /(?:terrain|parcelle|jardin|parc|cadastrale)[^.;\d]{0,45}(\d{3,6}) ?m²/)) terrains.push(+m[1]);
+  for (const m of tous(t, /(\d{3,6}) ?m² ?(?:environ |env\.? )?(?:de |d')?(?:beau |grand |joli )?(?:terrain|jardin|parc|parcelle|verdure)/)) terrains.push(+m[1]);
+  for (const m of tous(t, /(\d{1,3}(?:[.,]\d{1,4})?) ?(?:hectares?|ha)\b(?! de (?:foret|bois|lac|plan))/)) { const h = parseFloat(m[1].replace(',', '.')); if (h > 0 && h <= 80 && /terrain|parcelle|parc|pre|prairie|sur|jardin|propriete|bois/.test(t.slice(Math.max(0, m.index - 60), m.index + 45))) terrains.push(Math.round(h * 10000)); }
+  // Une parcelle vendue à part ne compte pas dans le terrain de la maison.
+  const enSus = m => { const d = t.lastIndexOf('. ', m) + 1, e = t.indexOf('. ', m), ph = t.slice(d, e < 0 ? m + 200 : e); return /en sus|en supplement|en option|(?:disponible|proposee?) a (?:l'acquisition|la vente|l'achat)|possibilite d'(?:acquerir|acheter|acquisition)|(?:peut|peuvent) etre (?:acquise?s?|achetee?s?)|non compris/.test(ph) ? ph : ''; };
+  const surEnSus = new Set(); for (const n of new Set(terrains)) { const lieux = [...t.matchAll(new RegExp('\\b' + n + ' ?m²', 'g'))].map(m => m.index); if (lieux.length && lieux.every(i => { const p = enSus(i); return p && !/maison[^.]{0,40}(?:sur|avec) [^.]{0,40}$/.test(p.slice(0, Math.max(0, p.indexOf(String(n))))); })) surEnSus.add(n); }
+  const vrais = terrains.filter(n => !surEnSus.has(n)); if (vrais.length) f.terrain = Math.max(...vrais); if (surEnSus.size) f.enSus = [...surEnSus];
+  const s = t.match(/surface habitable[^\d]{0,20}(\d{2,4}) ?m²/) || t.match(/(\d{2,4}) ?m² ?(?:environ )?(?:hab|de surface hab)/) || t.match(/(?:maison|ferme|longere|fermette|propriete|pavillon|corps de ferme|bourbonnaise)[^.\d]{0,45}(?:\d{1,2} pieces?[^.\d]{0,12})?(\d{2,3}) ?m²/);
+  if (s && +s[1] >= 20 && +s[1] <= 1500) f.surface = +s[1];
+  const ch = tous(t, /\b(\d{1,2}|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix) (?:tres |autres? |vastes? |grandes? |belles? |petites? |spacieuses? |jolies? )*chambres?\b/).map(m => nb(m[1])).filter(n => n > 0 && n < 20);
+  // Chambres réparties par niveau : on additionne, sauf si l'annonce donne un total.
+  const niv = {}, bouts = t.split(/((?:au |en )?(?:rez[- ]de[- ]chaussee|\brdc\b)|(?:premier|1 ?er|second|2 ?(?:e|eme|nd)|deuxieme) etages?|\betages?\b)/);
+  for (let i = 1; i < bouts.length; i += 2) { const c = /rez|rdc/.test(bouts[i]) ? 0 : /second|2|deux/.test(bouts[i]) ? 2 : 1, m = bouts[i + 1].slice(0, 400).match(/(?:\b(\d{1,2}|une|deux|trois|quatre|cinq|six) (?:tres |autres? |vastes? |grandes? |belles? |petites? |spacieuses? |jolies? )*)?\bchambres?\b/); if (m && !/^ *(?:a l'|a l’|au|en)? *$/.test(bouts[i + 1].slice(m.index + m[0].length))) { const n = m[1] ? nb(m[1]) : /chambre$/.test(m[0]) ? 1 : 0; if (n > 0 && n < 8) niv[c] = Math.max(niv[c] || 0, n); } }
+  const somme = Object.values(niv).reduce((x, y) => x + y, 0);
+  if (ch.length || somme) f.chambres = Math.max(0, ...ch, Object.keys(niv).length > 1 && !/chambres? (?:au total|en tout)|\b(?:soit|total de|comprenant|dispose de|offrant) (?:\d|deux|trois|quatre|cinq|six) (?:belles? |grandes? )?chambres/.test(t) ? somme : 0) || undefined;
+  const pi = t.match(/\b(\d{1,2}) pieces?\b/); if (pi) f.pieces = +pi[1];
+  const d = t.match(/(?:dpe|classe energ\w*|etiquette energ\w*|consommation energ\w*)[^a-z\d]{0,6}(?:classe )?\(?([a-g])\b(?!')/); if (d) f.dpe = d[1].toUpperCase();
+  const p = [...t.matchAll(/(?<!\d)(\d{4,7}) ?(?:€|euros?|eur\b)/g)].map(m => +m[1]).find(x => x >= 8000); if (p) f.prix = p;
+  return f;
+}
+
+// Retrouve la phrase d'origine, avec ses accents, à partir de la phrase simplifiée.
+export function citation(preuve, original) {
+  const mots = preuve.match(/[a-z]{3,}/g) || []; if (mots.length < 4) return preuve;
+  const o = original.normalize('NFC').replace(/œ/g, 'oe').replace(/\s+/g, ' '), t = sansAccent(o); if (t.length !== o.length) return preuve;
+  const m = t.match(new RegExp(mots.slice(0, 3).join('[^a-z]{1,8}(?:[a-z]{1,2}[^a-z]{1,6}){0,4}'))), f = mots.slice(-2).join('[^a-z]{1,8}(?:[a-z]{1,2}[^a-z]{1,6}){0,4}'); if (!m) return preuve;
+  const r = t.slice(m.index, m.index + preuve.length + 60), e = [...r.matchAll(new RegExp(f, 'g'))].at(-1); if (!e) return preuve;
+  return '…' + o.slice(m.index, m.index + e.index + e[0].length).trim() + '…';
+}
+const OUI = 'oui', PART = 'partiel', NON = 'non', INC = 'inconnu';
+const crit = (id, nom, poids, val, etat, detail, preuve = '', question = '') => ({ id, nom, poids, val, etat, detail, preuve, question });
+
+// ---- Travaux : ordre de grandeur (€/m²) d'après les guides de prix 2026 ; jamais un devis ----
+const ETATS = {
+  ruine: ['Gros œuvre à reprendre', 1500, 2500],
+  total: ['À rénover entièrement', 800, 1500],
+  partiel: ['Rénovation partielle à prévoir', 300, 750],
+  rafraichir: ['Rafraîchissement', 150, 300],
+  bon: ['Habitable / déjà rénovée', 0, 100],
+  inconnu: ['État non précisé dans l\'annonce', 150, 750]
+};
+export function estimerTravaux(t, a) {
+  const R = {
+    ruine: /\bruines?\b|a reconstruire|effondree?|toiture ecroulee/,
+    total: /a renover (?:entierement|totalement|completement|integralement|en totalite)|(?:entierement|totalement|completement|integralement) a (?:renover|restaurer|rehabiliter)|(?:renovation|rehabilitation|restauration) (?:complete|totale|integrale)|gros(?:se)?s? (?:travaux|oeuvre a|renovation)|tout (?:est )?a refaire|travaux (?:importants|consequents|d'envergure)|a restaurer|(?:non|pas) habitable|inhabitable|travaux[^.]{0,40}(?:consequents|importants)|tout est a (?:remettre|reprendre|revoir)|(?:etat de|stade|en) gros oeuvre|gros oeuvre (?:deja )?(?:realise|effectue|fait)|hors d'eau|(?:projet|travaux|programme) de renovation (?:complet|total|global)|plateaux? a amenager|(?:deux|trois|2|3) plateaux|(?:aucun|pas d'|sans) equipements? sanitaires?|importants travaux(?! (?:ont|deja|realises|effectues))|transform(?:er|ee|ation) en habitation/,
+    bon: /habitable (?:de suite|immediatement|tout de suite|en l'etat|sans travaux)|(?:entierement|totalement|recemment|completement|soigneusement|deja) (?:renovee?s?|restauree?s?)|(?<!(?:oeuvre|toiture|charpente|couverture|murs?|huisseries|facades?)(?: d[eu] (?:la |l')?\w{3,12})? (?:est |sont )?(?:en )?(?:tres )?)(?:tres |en )bon etat|parfait etat|excellent etat|aucuns? travaux|sans travaux|pas de travaux|bien entretenue?|maison renovee/,
+    rafraichir: /rafraichi|remet?tre au gout|mise? au gout|quelques travaux|petits travaux|travaux de (?:finition|decoration|confort|embellissement)|a personnaliser/,
+    partiel: /a renover|a moderniser|a rehabiliter|travaux a prevoir|prevoir (?:des |quelques )?travaux|a finir|a terminer|(?:terminer|finir|poursuivre|achever)[^.]{0,20}renovation|travaux de renovation|projet de renovation|avec travaux|(?:necessite|necessitant|prevoir) une (?:renovation|remise)|remis(?:e)? (?:en etat|aux normes)|en cours de renovation|en partie renovee?|renovation (?:partielle|a prevoir|a finir)|partiellement renovee?|a remettre/
+  };
+  const m = {}; for (const k in R) m[k] = trouve(t, R[k]);
+  // Si seule la dépendance est à rénover, la maison ne l'est pas forcément.
+  const surDep = x => x && /(grange|dependances?|combles?|grenier|etable|batiments?|hangar|annexes?)[^.]{0,40}$/.test(t.slice(Math.max(0, x.index - 60), x.index));
+  if (surDep(m.bon) && !/maison renovee|habitable/.test(m.bon[0])) m.bon = null;
+  const fort = trouve(t, /\ba (?:renover|rehabiliter|moderniser)\b/);
+  let n = 'inconnu';
+  if (m.ruine && !surDep(m.ruine)) n = 'ruine'; else if (m.total && !surDep(m.total)) n = 'total';
+  else if (m.bon && m.partiel && !surDep(m.partiel)) n = 'partiel'; else if (m.bon && !m.rafraichir) n = 'bon';
+  else if (m.rafraichir && !(fort && !surDep(fort))) n = 'rafraichir'; else if (m.partiel && !surDep(m.partiel)) n = 'partiel';
+  // Grange ou bâtiment nu : aucune pièce de vie décrite, tout est à créer.
+  const corps = t.slice(Math.max(0, t.indexOf(' . ')) ), piece = /cuisine|salle d'eau|salles? de bains?|sejour|salon|\bwc\b|piece de vie|chambres?\b|studio|appartement|habitable (?:de suite|immediatement|en l'etat|tout de suite)/;
+  const sansProjet = corps.replace(/(?:en|faire|creer|creation d'|devenir|future?|usage d') ?(?:une |la |votre |d')?(?:\w+ )?(?:maisons?|habitations?|residences?|logements?)(?: d'habitation)?/g, '');
+  const nue = /\b(?:granges?|etables?|hangar)\b/.test(corps) && !piece.test(corps) && (!/\bmaison|fermette|longere|corps de ferme|habitation|batisse/.test(sansProjet) || /^[^]{0,260}\b(?:cette|voici une?|belle|superbe|jolie|ancienne)(?: \w+)? granges?\b/.test(corps) && !/\bmaison|fermette|longere|corps de ferme/.test(sansProjet));
+  if (nue || (m.total && /^(?:etat de|stade|en) gros oeuvre/.test(m.total[0]))) n = n === 'ruine' ? n : 'total';
+  const [nom0, bas, haut] = ETATS[n], nom = nue ? 'Bâtiment nu : tout est à créer' : nom0, s = a.surface || 110;
+  let b = s * bas, h = s * haut; const postes = [];
+  const aj = (l, x, y, inclus) => { postes.push({ nom: l, bas: x, haut: y, inclus }); if (!inclus) { b += x; h += y; } };
+  const lourd = n === 'ruine' || n === 'total', moyen = lourd || n === 'partiel';
+  if (/assainissement[^.]{0,60}(?:non conforme|a refaire|a prevoir|a creer|a mettre|aux normes a)|(?:pas d'|sans |absence d')assainissement|assainissement ?: ?sans|fosse[^.]{0,40}(?:non conforme|a refaire|a revoir|a prevoir)/.test(t)) aj('Assainissement à créer ou refaire', 7000, 13000, false);
+  if (/toiture[^.]{0,30}(?:a refaire|a revoir|a prevoir|a reprendre|en mauvais)|refaire la toiture|toiture vetuste/.test(t)) aj('Toiture à reprendre', 10000, 25000, lourd);
+  if (/electricite[^.]{0,25}(?:a refaire|a revoir|a reprendre|aux normes a|vetuste)/.test(t)) aj('Électricité à refaire', 6000, 14000, moyen);
+  if (/simple vitrage/.test(t)) aj('Fenêtres en simple vitrage', 5000, 12000, moyen);
+  if (/fioul|fuel|mazout/.test(t)) aj('Chauffage au fioul à remplacer un jour', 8000, 18000, true);
+  if (/pas de chauffage|sans chauffage|chauffage a (?:prevoir|refaire|installer|creer)/.test(t)) aj('Chauffage à installer', 8000, 18000, lourd);
+  if ((a.dpe === 'F' || a.dpe === 'G') && n === 'bon') aj('Isolation (DPE ' + a.dpe + ')', 8000, 25000, false);
+  const preuve = m[n] ? extrait(t, m[n]) : '';
+  return { niveau: n, nue, nom, bas: arrondi(b), haut: arrondi(h), estime: arrondi(b + (h - b) * .35), postes, preuve, surfaceSupposee: !a.surface, habitable: n === 'bon' || n === 'rafraichir' || !!trouve(t, /habitable (?:de suite|immediatement|en l'etat|tout de suite)|partie (?:habitable|renovee)|habitable pendant/) };
+}
+
+export function analyser(a, cfg, ctx = {}) {
+  const C = cfg.criteres, t = norme((a.titre || '') + ' . ' + (a.texte || ''));
+  const f = extraireFaits(a.titre, a.texte), faits = {
+    prix: a.prix ?? f.prix ?? null, surface: a.surface || f.surface || null, terrain: Math.max(f.enSus?.includes(a.terrain) ? 0 : a.terrain || 0, f.terrain || 0) || null,
+    chambres: Math.max(a.chambres || 0, f.chambres || 0) || null, pieces: a.pieces || f.pieces || null, dpe: a.officiel?.classe || classeDpe(a.kwh, a.ges) || a.dpe || f.dpe || null
+  };
+  const red = [], cr = [], aDuTexte = (a.texte || '').length > 120;
+  const tv = estimerTravaux(t, faits), prix = faits.prix, total = prix ? prix + tv.estime : null, notaire = prix ? arrondi(prix * .085, 100) : null;
+
+  // 1. Budget
+  if (prix) {
+    const cap = prix <= C.petitPrix ? C.travauxMaxSiPetitPrix : C.travauxMax;
+    let v, d;
+    if (prix > C.prixMax) { v = 0; d = 'Prix au-dessus du maximum de la famille.'; red.push('Prix supérieur à 150 000 €'); }
+    else if (tv.estime <= cap && total <= C.budgetTotalMax) { v = 1; d = `Achat + travaux estimés : environ ${total.toLocaleString('fr-FR')} €, dans le budget.`; }
+    else if (tv.bas <= cap && prix + tv.bas <= C.budgetTotalMax) { v = .55; d = 'Tient dans le budget seulement si les travaux restent dans le bas de la fourchette.'; }
+    else { v = .1; d = 'Les travaux estimés font dépasser le budget.'; if (tv.niveau !== 'inconnu' && tv.bas > cap * 1.35) red.push('Trop de travaux par rapport au budget'); }
+    if (tv.niveau === 'inconnu' && v === 1) v = .8;
+    cr.push(crit('budget', 'Budget achat + travaux', 13, v, tv.niveau === 'inconnu' && v ? PART : v >= .9 ? OUI : v >= .4 ? PART : NON, d, tv.preuve, tv.niveau === 'inconnu' ? 'Quels travaux sont à prévoir (toiture, électricité, chauffage, assainissement) ? Y a-t-il des devis ?' : ''));
+  } else cr.push(crit('budget', 'Budget achat + travaux', 13, .4, INC, 'Prix non affiché.', '', 'Quel est le prix, honoraires compris ?'));
+
+  // 2. Terrain
+  const te = faits.terrain;
+  if (te) { const v = te >= C.terrainMin * .9 ? 1 : te >= 1100 ? .6 : te >= C.terrainElimine ? .25 : 0; if (te < C.terrainElimine) red.push(`Terrain trop petit (${te.toLocaleString('fr-FR')} m²)`);
+    cr.push(crit('terrain', 'Grand terrain', 14, v, v === 1 ? OUI : v >= .5 ? PART : NON, `${te.toLocaleString('fr-FR')} m² (souhaité : environ ${C.terrainMin.toLocaleString("fr-FR")} m² ou plus).`)); }
+  else cr.push(crit('terrain', 'Grand terrain', 14, .35, INC, 'Surface du terrain non indiquée.', '', 'Quelle est la surface exacte du terrain, d\'un seul tenant ?'));
+
+  // 3. Dépendance
+  const envie = /ideal|possib|projet|potentiel|pour (?:un|du|des|faire|creer)|transform|creer|amenager en|envisag|type/;
+  const depHab = trouve(t, /maison d'(?:amis?|hotes?)|\bgites?\b|(?:deuxieme|seconde|2eme|2nde) (?:maison|habitation|logement)|(?:deux|2) (?:maisons|habitations|logements)|maisonnette|dependances? (?:habitables?|amenagee?s?)|(?:studio|logement|appartement|maison) (?:independante?|attenante?|annexe)|maison secondaire|pool ?house amenage/, envie);
+  const depGr = trouve(t, /\bgranges?\b|\betables?\b|\becuries?\b|corps de ferme|\bdependances?\b|batiments? (?:agricoles?|annexes?|independants?|attenants?)|ancien(?:ne)? (?:four|bergerie|porcherie|forge|moulin|fournil)|\bbergerie\b|\bfournil\b|\batelier\b|\bhangars?\b/);
+  const depPt = trouve(t, /\bgarages?\b|cabanon|abri de jardin|\bremise\b|\bannexes?\b/);
+  if (depHab) cr.push(crit('dependance', 'Dépendance', 16, 1, OUI, 'Un second logement ou une dépendance aménagée semble exister.', extrait(t, depHab), 'La dépendance a-t-elle eau, électricité et assainissement ?'));
+  else if (depGr && /(?:granges?|dependances?|etables?|batiments?)[^.]{0,45}(?:a reconstruire|effondre|incendie|en ruine|ecroule)/.test(t)) cr.push(crit('dependance', 'Dépendance', 16, .45, PART, 'Dépendance très abîmée : à reconstruire en partie, coût à chiffrer.', extrait(t, t.match(/(?:granges?|dependances?|etables?|batiments?)[^.]{0,45}(?:a reconstruire|effondre|incendie|en ruine|ecroule)/)), 'Que reste-t-il du bâtiment (murs, toiture) et est-il encore constructible ?'));
+  else if (depGr) { const fort = /grange|corps de ferme|etable|batiment|ecurie|bergerie/.test(depGr[0]) || /\b(?:grange|corps de ferme|etable)/.test(t);
+    cr.push(crit('dependance', 'Dépendance', 16, fort ? .85 : .7, fort ? OUI : PART, fort ? 'Bâtiment convertible (grange, étable…) : transformation à chiffrer.' : 'Dépendances annoncées : taille et état à vérifier.', extrait(t, depGr), 'Quelle est la surface de la dépendance, son état, et est-elle constructible / transformable en logement ?')); }
+  else if (depPt) cr.push(crit('dependance', 'Dépendance', 16, .25, NON, 'Seulement un garage ou une petite annexe.', extrait(t, depPt), 'Existe-t-il une autre dépendance que celle citée ?'));
+  else cr.push(crit('dependance', 'Dépendance', 16, .2, aDuTexte ? NON : INC, 'Aucune dépendance mentionnée.', '', 'Y a-t-il une dépendance transformable en logement ?'));
+
+  // 4. Espace / 6 chambres
+  const conv = trouve(t, /(?:combles?|greniers?|grange|etage|dependances?)[^.]{0,30}(?:amenageables?|a amenager|convertibles?|transformables?)|grenier|combles/);
+  const ch = faits.chambres, su = faits.surface;
+  let ve, de, ee; const q4 = 'Combien de chambres peut-on créer, et les combles ou la grange sont-ils aménageables ?';
+  if (ch >= C.chambresMin) { ve = 1; ee = OUI; de = `${ch} chambres annoncées.`; }
+  else if (su >= 180) { ve = .9; ee = OUI; de = `${su} m² : assez grand pour 6 chambres${ch ? ` (${ch} aujourd'hui)` : ''}.`; }
+  else if (su >= 130 && (conv || depGr)) { ve = .75; ee = PART; de = `${su} m²${ch ? `, ${ch} chambres` : ''}, avec du volume à aménager.`; }
+  else if (su >= 100 && (conv || depGr)) { ve = .55; ee = PART; de = `${su} m²${ch ? `, ${ch} chambres` : ''} : 6 chambres possibles seulement en aménageant combles ou grange.`; }
+  else if (su >= 80 && ch >= 4 && conv) { ve = .55; ee = PART; de = `${su} m², ${ch} chambres et des combles ou une grange à aménager.`; }
+  else if (su >= 130) { ve = .45; ee = PART; de = `${su} m²${ch ? `, ${ch} chambres` : ''} : juste pour 6 chambres.`; }
+  else if (su) { ve = conv || depGr ? .3 : .05; ee = NON; de = `${su} m² : trop petit pour 6 chambres sans gros aménagement.`; if (su < 60 && !depGr) red.push(`Beaucoup trop petite (${su} m²)`); }
+  else { ve = .4; ee = INC; de = 'Surface non indiquée.'; }
+  cr.push(crit('espace', 'Espace pour 6 chambres', 24, ve, ee, de, conv ? extrait(t, conv) : '', ee === OUI && ch >= 6 ? '' : q4));
+
+  // 5. Vivre en bas : pas besoin d'une maison de plain-pied. Il faut pouvoir vivre au rez-de-chaussée sans monter, d'ici 10 à 15 ans.
+  const RB = 'Vivre au rez-de-chaussée', pp = trouve(t, /(?:maison|pavillon|longere|vie|entierement|habitation)[^.]{0,25}(?:de |en )?plain[- ]pied/, /possib/);
+  let rdc = ''; for (const m of tous(t, /(?:rez[- ]de[- ]chaussee|\brdc\b|\brez\b|de plain[- ]pied)/)) rdc += ' ' + t.slice(m.index, m.index + 420).split(/(?:a l'etage|l'etage |au (?:premier|1er)|1er etage|premier etage|etage ?:|sous[- ]sol|dependance|a l'exterieur|exterieurs?)/)[0];
+  const bas = { cuisine: /cuisine|kitchenette/, 'séjour': /sejour|salon|salle a manger|piece (?:de vie|principale)|living/, chambre: /chambre|suite parentale/, 'salle d\'eau': /salle d'eau|salles? de bains?|salle de douche|\bsdb\b|\bsde\b|douche/, WC: /\bwc\b|\bw\.c|toilettes?/ };
+  const ici = Object.keys(bas).filter(k => bas[k].test(rdc)), manque = Object.keys(bas).filter(k => !ici.includes(k)), mR = t.match(/(?:au |en |le )?(?:rez[- ]de[- ]chaussee|\brdc\b)/) || t.match(/de plain[- ]pied/), pe = ici.length && mR ? extrait(t, mR, 0, 190) : '';
+  const enHaut = rdc && !ici.includes('cuisine') && !ici.includes('séjour') && /garage|buanderie|chaufferie|cave|atelier/.test(rdc) && /etage[^.]{0,160}(?:cuisine|sejour|salon)/.test(t);
+  const q5 = manque.length && !pp ? `Peut-on vivre au rez-de-chaussée sans monter ? Pourrait-on y créer : ${manque.join(', ')} ?` : 'Y a-t-il des marches à l\'entrée ou entre les pièces du bas ?';
+  if (pp || !manque.length) cr.push(crit('rdc', RB, 5, 1, OUI, manque.length ? 'Maison de plain-pied : tout est au même niveau.' : 'Cuisine, séjour, chambre, salle d\'eau et WC en bas.', pp && manque.length ? extrait(t, pp) : pe, q5));
+  else if (enHaut) cr.push(crit('rdc', RB, 5, .2, NON, 'Les pièces de vie sont à l\'étage.', extrait(rdc, rdc.match(/garage|buanderie|chaufferie|cave|atelier/), 60, 80), q5));
+  else if (ici.length) cr.push(crit('rdc', RB, 5, manque.length === 1 ? .9 : manque.length === 2 ? .8 : .65, PART, `En bas : ${ici.join(', ')}. Pas cité${manque.length > 1 ? 's' : ''} : ${manque.join(', ')}. À vérifier, ou à créer d'ici 10 à 15 ans.`, pe, q5));
+  else cr.push(crit('rdc', RB, 5, .6, INC, 'L\'annonce ne précise pas ce qu\'il y a au rez-de-chaussée.', '', q5));
+
+  // 6. Calme
+  const calme = trouve(t, /\bcalme\b|\bhameau\b|au bout d'un chemin|fin de chemin|sans nuisances?|tranquill|en pleine (?:nature|campagne)|impasse|havre de paix|paisible|serenite/);
+  const bruit = trouve(t, /axe (?:passant|routier|principal|frequente)|route (?:passante|nationale|departementale|frequentee)|bord(?:ure)? (?:de |d'une )(?:la )?(?:route|nationale|departementale)|\b(?:rn|rd) ?\d{1,4}\b|passage routier|nuisances? sonores?|voie ferree|bord de voie/);
+  const q6 = 'À quelle distance passe la route la plus proche, et combien de voitures y passent ?';
+  if (bruit) { cr.push(crit('calme', 'Calme, loin des routes', 10, .05, NON, 'Une route ou une source de bruit est citée.', extrait(t, bruit), q6)); red.push('Route ou nuisance sonore signalée'); }
+  else if (calme) cr.push(crit('calme', 'Calme, loin des routes', 10, .85, OUI, 'Annoncé au calme : à confirmer sur la photo aérienne et sur place.', extrait(t, calme), q6));
+  else cr.push(crit('calme', 'Calme, loin des routes', 10, .4, INC, 'L\'annonce ne dit rien sur le bruit ou la route.', '', q6));
+
+  // 7. Isolement
+  const mit = trouve(t, /mitoyen(?:ne|nete)?s?|accolee? a (?:une|la) (?:autre |maison )|jumelee?/, /(?:mur|puits|chemin|cour) mitoyen|non[- ]mitoyen|sans mitoyen/);
+  const seul = trouve(t, /non[- ]mitoyen|sans mitoyen|sans (?:aucun )?vis[- ]a[- ]vis|sans voisin|isolee? (?:au|en|dans|a la|a l'ecart|sur|,|\.)|a l'ecart|en pleine (?:nature|campagne)|\bhameau\b|lieu[- ]dit|en campagne|a la campagne|au milieu (?:des|de la|de ses|d'un)/) || t.match(/non[- ]mitoyen|sans mitoyen|sans (?:aucun )?vis[- ]a[- ]vis|sans voisin/);
+  const ville = trouve(t, /maison de ville|(?:au|en plein|en|plein|hyper|dans le) (?:centre|coeur)[- ](?:de |du |de la )?(?:ville|bourg|village)|immeuble|quartier (?:residentiel|recherche)|lotissement|centre-ville a pied/, /(?:min|minutes|km|proche|pres|proximite)[^.]{0,25}(?:du|au|en|de) /);
+  const nomC = ctx.commune ? norme(ctx.commune).replace(/[^a-z]+/g, '[ -]').replace(/^saint/, '(?:st|saint)').replace(/^sainte/, '(?:ste|sainte)') : null;
+  const coeur = nomC ? trouve(t, new RegExp(`(?:au|en plein|plein) (?:coeur|centre) (?:de |d'|du bourg de |du village de )(?:la ville de )?${nomC}`)) : null;
+  const bourg = trouve(t, /maison de (?:bourg|village)|(?:au|en plein) (?:coeur|centre) d'un (?:bourg|village)|(?:au|en plein) (?:coeur|centre) (?:du|de) [a-z-]+,? (?:a proximite|proche|pres) (?:immediate )?d/) || trouve(t, /proximite immediate[ ,:]{1,3}(?:des|de|du|les) (?:ecoles?|commerces|commodites|toutes)|(?:toutes )?(?:commodites|commerces|ecoles?)[^.]{0,20}a pied|proche (?:de )?toutes (?:les )?commodites/);
+  const q7 = 'La maison touche-t-elle une autre maison ? À combien de mètres sont les voisins les plus proches ?';
+  if (mit) { cr.push(crit('isolement', 'Isolée, sans voisin collé', 12, 0, NON, 'Mitoyenneté signalée.', extrait(t, mit), q7)); red.push('Maison mitoyenne'); }
+  else if (ville || (coeur && (ctx.population || 0) > 1200)) { cr.push(crit('isolement', 'Isolée, sans voisin collé', 12, .05, NON, 'Située en ville, en centre-bourg ou en lotissement.', extrait(t, ville || coeur), q7)); red.push('En ville ou en centre-bourg'); }
+  else if (bourg || coeur) cr.push(crit('isolement', 'Isolée, sans voisin collé', 12, .2, NON, 'Probablement dans un bourg, avec des voisins proches.', extrait(t, bourg || coeur), q7));
+  else if (seul) cr.push(crit('isolement', 'Isolée, sans voisin collé', 12, .85, OUI, 'L\'annonce évoque un lieu isolé, un hameau ou l\'absence de vis-à-vis.', extrait(t, seul), q7));
+  else if (ctx.population > 6000) cr.push(crit('isolement', 'Isolée, sans voisin collé', 12, .15, NON, `Commune de ${ctx.population.toLocaleString('fr-FR')} habitants, rien n'indique qu'elle soit isolée.`, '', q7));
+  else cr.push(crit('isolement', 'Isolée, sans voisin collé', 12, te >= 5000 ? .6 : .4, INC, te >= 5000 ? 'Non précisé, mais le grand terrain est bon signe.' : 'L\'annonce ne parle pas des voisins.', '', q7));
+
+  // 8. Trajet équilibré
+  if (ctx.trajets) { const [x, y] = ctx.trajets, e = Math.abs(x - y), mx = Math.max(x, y); let v = e <= 45 ? 1 : e <= 75 ? .8 : e <= 105 ? .5 : e <= 150 ? .25 : 0; if (mx > 330) v *= .5;
+    cr.push(crit('trajet', 'Trajet équitable', 6, v, v >= .8 ? OUI : v >= .4 ? PART : NON, `Écart de ${e} min entre les deux foyers.`)); }
+  else cr.push(crit('trajet', 'Trajet équitable', 6, .5, INC, 'Commune non reconnue : trajet non calculé.'));
+
+  if (trouve(t, /\bviager\b/)) red.push('Vente en viager');
+  if (trouve(t, /sous (?:compromis|offre|promesse)|\bvendue?\b(?! (?:avec|en l'etat|meuble|louee?|libre|comme|en))/, /etre vendu/)) red.push('Déjà vendue ou sous compromis');
+  if (/^\s*(?:terrain|appartement|immeuble|local|garage|parking|duplex|studio|hangar)/.test(norme(a.titre || ''))) red.push('Ce n\'est pas une maison');
+
+  for (const c of cr) if (c.preuve) c.preuve = citation(c.preuve, (a.titre || '') + ' . ' + (a.texte || ''));
+  let note = Math.round(cr.reduce((s, c) => s + c.poids * c.val, 0) / cr.reduce((s, c) => s + c.poids, 0) * 100);
+  // Un « non » sur un point essentiel empêche d'être une pépite ; l'espace compte le plus.
+  const nonE = cr.filter(c => c.etat === NON && c.id !== 'trajet' && c.id !== 'rdc'); if (nonE.length || !faits.terrain || !faits.surface || tv.nue || cr[0].val <= .1) note = Math.min(note, 79); if (tv.nue) red.push('Grange ou bâtiment nu, pas une maison'); if (ee === NON) note = Math.min(note, ve <= .1 ? 60 : 74);
+  const fiab = Math.round(cr.filter(c => c.etat !== INC).reduce((s, c) => s + c.poids, 0));
+  const avis = red.length ? 'ecartee' : note >= C.seuilPepite ? 'pepite' : note >= C.seuilEtudier ? 'etudier' : 'moyenne';
+  return { faits, criteres: cr, redhibitoires: [...new Set(red)], note, fiabilite: fiab, avis, travaux: tv, betes: petitesBetes(t, a, faits, ctx).map(b => b.preuve ? { ...b, preuve: citation(b.preuve, (a.titre || '') + ' . ' + (a.texte || '')) } : b), couts: prix ? { prix, notaire, travaux: tv.estime, total: prix + notaire + tv.estime } : null, nego: negocier(a, faits, tv, ctx), conseils: conseils(a, faits, tv, t, cr, ctx) };
+}
+
+// Classe officielle à partir des deux mesures (seuils nationaux) : la plus mauvaise des deux compte.
+// Même maison décrite deux fois (mentions légales mises à part) : au moins trois passages sur six se retrouvent mot pour mot.
+export function memeTexte(x, y) { const n = s => sansAccent(s).replace(/’/g, "'").replace(/<[^>]+>/g, ' ').replace(/^([^]{150,}?)(?:honoraires|frais d'agence|ce bien (?:correspond|vous)|la presentation d'une piece|les? informations? sur les risques|(?:la presente|cette) annonce|mandataire independant|agent commercial)[^]*$/, '$1').replace(/[^a-z0-9]/g, ''), a = n(x), b = n(y), [c, l] = a.length < b.length ? [a, b] : [b, a]; if (c.length < 200) return false;
+  return [.05, .17, .29, .41, .53, .65].filter(p => l.includes(c.substr(Math.floor(c.length * p), 32))).length >= 3; }
+export function classeDpe(kwh, ges) { if (!kwh || ges == null) return null; const n = (v, s) => { const i = s.findIndex(x => v <= x); return i < 0 ? 6 : i; }; return 'ABCDEFG'[Math.max(n(kwh, [70, 110, 180, 250, 330, 420]), n(ges, [6, 11, 30, 50, 70, 100]))]; }
+
+// Ancienneté : une annonce qui dure cache parfois un défaut, et donne toujours de la marge.
+export function anciennete(jours, date, preuve) {
+  if (jours == null) return null; const n = jours >= 365 ? 4 : jours >= 180 ? 3 : jours >= 90 ? 2 : jours >= 30 ? 1 : 0;
+  return { jours, date, preuve, niveau: n, nom: ['Toute récente', 'Récente', 'Elle traîne un peu', 'Elle traîne : méfiance', 'En vente depuis plus d\'un an'][n] };
+}
+
+// Les petites bêtes : tout ce qu'un agent méfiant relèverait dans le texte.
+const BETES = [
+  ['juridique', 3, 'Locataire en place', /locataire en place|(?:vendue?|actuellement) louee?|bail en cours|loue depuis/, 'Vous ne pourrez peut-être pas l\'habiter tout de suite : demander le bail et sa date de fin.'],
+  ['juridique', 2, 'Indivision ou succession', /indivision|succession|heritiers/, 'Plusieurs vendeurs doivent signer : délais possibles, mais envie de vendre.'],
+  ['juridique', 2, 'Servitude ou passage', /servitude|droit de passage/, 'Lire l\'acte de propriété avant toute offre.'],
+  ['terrain', 2, 'Terrain non attenant', /non attenante?|parcelles? (?:separee?|detachee?|a proximite)|de l'autre cote de la (?:route|rue)/, 'Une partie du terrain n\'est pas autour de la maison.'],
+  ['terrain', 2, 'Terrain non constructible', /non constructible|zone (?:agricole|naturelle|n\b|a\b)/, 'Agrandir ou transformer la grange peut être refusé : appeler la mairie.'],
+  ['terrain', 2, 'Étang ou cours d\'eau', /\betang|\bmare\b|ruisseau|riviere|en bord de/, 'Vérifier le risque d\'inondation, la sécurité des enfants et le statut légal de l\'étang.'],
+  ['nuisance', 3, 'Voie ferrée proche', /voie ferree|ligne sncf|chemin de fer/, 'Écouter sur place aux heures de passage.'],
+  ['nuisance', 3, 'Éoliennes, ligne électrique ou antenne', /eolienne|haute tension|antenne relais/, 'Regarder la distance exacte sur place.'],
+  ['nuisance', 2, 'Exploitation agricole voisine', /(?:ferme|exploitation|elevage)[^.]{0,20}(?:voisin|en activite|a proximite)/, 'Odeurs, bruit et traitements possibles : interroger la mairie.'],
+  ['bati', 3, 'Humidité, fissures ou parasites cités', /humidite|fissur|merule|termite|capricorne|vrillette|salpetre|infiltration/, 'Faire venir un spécialiste avant toute offre.'],
+  ['bati', 2, 'Amiante ou fibrociment', /amiante|fibro-?ciment|everite/, 'Faire chiffrer le retrait.'],
+  ['bati', 2, 'Compteurs ou réseaux à créer', /pas d'eau|sans eau|a raccorder|compteurs? a (?:poser|remettre|ouvrir)|non raccorde|raccordements? a prevoir|non viabilise/, 'Demander les devis de raccordement (eau, électricité).'],
+  ['bati', 1, 'Escalier raide ou accès par l\'extérieur', /escalier exterieur|echelle|escalier (?:raide|de meunier)|accessible par l'exterieur/, 'Peu pratique au quotidien, surtout pour des personnes âgées.'],
+  ['bati', 1, 'Surface à recalculer', /surface (?:au sol|totale)|surface utile|combles compris/, 'La surface annoncée mélange peut-être habitable et annexes.'],
+  ['energie', 2, 'Chauffage au fioul', /fioul|fuel|mazout/, 'Âge de la chaudière, état de la cuve, coût du remplacement.'],
+  ['energie', 1, 'Simple vitrage', /simple vitrage/, 'Fenêtres à prévoir.'],
+  ['energie', 2, 'DPE vierge ou non réalisé', /dpe (?:vierge|non (?:requis|soumis|concerne|realise)|en cours)/, 'Souvent le signe d\'une maison sans chauffage ou non habitable.'],
+  ['langage', 2, '« Idéal investisseur / bricoleur »', /ideal(?:e)? (?:pour )?(?:investisseurs?|bricoleurs?|artisans?)|amoureux de (?:la )?(?:renovation|bricolage)|bricoleurs?/, 'Traduction : beaucoup de travaux.'],
+  ['langage', 1, '« Fort potentiel »', /(?:fort|beau|gros|enorme|reel|grand) potentiel|potentiel d'amenagement/, 'Traduction : tout n\'est pas fait. Chiffrer ce qui manque.'],
+  ['langage', 1, '« Proche de toutes commodités »', /(?:proche|proximite)[^.]{0,25}commodites/, 'Pratique, mais souvent synonyme de voisins et de passage.'],
+  ['langage', 1, '« Rare », « à saisir »', /a saisir|rare sur le secteur|opportunite (?:rare|unique)|a visiter (?:rapidement|sans tarder)/, 'Formule de vente : ne pas se presser pour autant.']
+];
+export function petitesBetes(t, a, f, ctx = {}) {
+  const L = []; const aj = (type, grave, titre, detail, preuve = '') => L.push({ type, grave, titre, detail, preuve });
+  for (const [type, g, titre, re, detail] of BETES) { const m = trouve(t, re); if (m) aj(type, g, titre, detail, extrait(t, m)); }
+  if (a.photos && a.photos.length <= 2 && (ctx.sourcesPhotos ?? true)) aj('annonce', 1, `Seulement ${a.photos.length} photo${a.photos.length > 1 ? 's' : ''} récupérée${a.photos.length > 1 ? 's' : ''}`, 'Regarder l\'annonce d\'origine et demander l\'intérieur, les combles et la toiture.');
+  if ((a.texte || '').length < 350) aj('annonce', 2, 'Annonce très courte', 'Peu d\'informations : tout est à demander.');
+  if (f.terrain && /terrain|jardin|parc/.test(t)) { const v = [...t.matchAll(/(?:terrain|parcelle|jardin)[^.;\d]{0,30}(\d{3,6}) ?m²/g)].map(m => +m[1]); if (v.length > 1 && Math.max(...v) > 1.5 * Math.min(...v)) aj('annonce', 1, 'Plusieurs surfaces de terrain citées', `${[...new Set(v)].slice(0, 4).map(x => x.toLocaleString('fr-FR') + ' m²').join(', ')} : demander le relevé cadastral.`); }
+  if (a.prixVus?.length > 1) aj('annonce', 2, 'Prix différents selon les sites', `${a.prixVus.map(x => x.toLocaleString('fr-FR') + ' €').join(' et ')} pour la même maison : partez du plus bas.`);
+  const o = a.officiel; if (o?.trouve) {
+    if (f.surface && Math.abs(o.surface - f.surface) > 5) aj('annonce', 2, 'Surface différente du DPE officiel', `${f.surface} m² dans l'annonce, ${o.surface} m² au registre officiel.`);
+    const mal = Object.entries(o.isolation).filter(([k, v]) => k !== 'ensemble' && v === 'insuffisante').map(([k]) => ({ murs: 'murs', fenetres: 'fenêtres', sol: 'sol', toit: 'toit' })[k]); if (mal.length) aj('energie', mal.length > 2 ? 3 : 2, 'Isolation insuffisante : ' + mal.join(', '), 'Relevé par le diagnostiqueur, registre officiel de l\'ADEME.');
+    if (o.cout >= 2500) aj('energie', 2, `Environ ${o.cout.toLocaleString('fr-FR')} € d'énergie par an`, 'Estimation du DPE officiel, pour un usage standard.');
+  }
+  const e = a.alentours; if (e) { if (e.route && e.route.m < 100) aj('nuisance', 3, `Route ${e.route.nom || 'principale'} à ${e.route.m} m`, 'Mesuré sur la carte IGN depuis l\'adresse du DPE.'); if (e.voisin != null && e.voisin < 15) aj('nuisance', 3, `Logement voisin à ${e.voisin} m`, 'Mesuré sur la carte IGN depuis l\'adresse du DPE.'); if (e.train != null && e.train < 500) aj('nuisance', 3, `Voie ferrée à ${e.train} m`, 'Mesuré sur la carte IGN.'); }
+  return L.sort((x, y) => y.grave - x.grave);
+}
+
+export function negocier(a, f, tv, ctx) {
+  if (!f.prix) return null;
+  let bas = 3, haut = 6; const arg = [], j = ctx.joursEnLigne || 0;
+  if (j >= 365) { bas += 6; haut += 13; arg.push(`En vente depuis au moins ${j} jours. Personne n'en a voulu à ce prix : cherchez le défaut, puis négociez fermement.`); }
+  else if (j >= 180) { bas += 4; haut += 8; arg.push(`En ligne depuis au moins ${j} jours : demandez pourquoi elle ne part pas, la marge est réelle.`); }
+  else if (j >= 90) { bas += 2; haut += 4; arg.push(`En ligne depuis au moins ${j} jours.`); }
+  else if (j < 21 && ctx.dateSure) { haut -= 1; arg.push('Annonce récente : peu de marge, mieux vaut visiter vite si elle vous plaît.'); }
+  const h = a.histo || []; if (h.length > 1 && h.at(-1)[1] < h[0][1]) { arg.push(`Prix déjà baissé de ${(h[0][1] - h.at(-1)[1]).toLocaleString('fr-FR')} € : le vendeur est prêt à bouger.`); haut += 2; if (h.length > 3) { bas += 1; haut += 1; } }
+  if (a.officiel?.isolation?.ensemble === 'insuffisante') { haut += 2; arg.push('Isolation jugée insuffisante par le DPE officiel : faites-la chiffrer.'); }
+  if (f.dpe === 'F' || f.dpe === 'G') { bas += 1; haut += 4; arg.push(`DPE ${f.dpe} : audit énergétique obligatoire à la vente, demandez-le et chiffrez les travaux.`); }
+  if (f.dpe === 'E') arg.push('DPE E : le vendeur doit fournir un audit énergétique, demandez-le et chiffrez les travaux.');
+  if (tv.niveau === 'total' || tv.niveau === 'ruine') { haut += 3; arg.push('Gros travaux : venez avec deux devis d\'artisans, c\'est l\'argument le plus solide.'); }
+  if (tv.postes.length) arg.push('Points à chiffrer cités dans l\'annonce : ' + tv.postes.map(p => p.nom.toLowerCase()).join(', ') + '.');
+  const c = ctx.comparables; let marche = null;
+  if (c && c.n >= 5) { const e = Math.round((f.prix / c.mediane - 1) * 100); marche = { ...c, ecart: e };
+    if (e > 15) { bas += 2; haut += 5; arg.push(`Affichée ${e} % au-dessus du prix médian de ${c.n} ventes comparables autour.`); }
+    else if (e < -20) { bas = Math.max(0, bas - 3); haut = Math.max(4, haut - 3); arg.push(`Affichée ${-e} % sous le prix médian des ventes comparables : soit une affaire, soit un défaut caché à trouver.`); } }
+  if (!arg.length) arg.push('Aucun levier particulier dans l\'annonce : demandez depuis quand elle est en vente et pourquoi.');
+  bas = clamp(bas, 0, 14); haut = clamp(haut, bas + 2, 25);
+  return { bas, haut, prixVise: arrondi(f.prix * (1 - (bas + haut) / 200), 500), premiereOffre: arrondi(f.prix * (1 - haut / 100), 500), arguments: arg, marche };
+}
+
+function conseils(a, f, tv, t, cr, ctx) {
+  const v = [], plus = [], moins = [];
+  for (const c of cr) { if (c.etat === OUI) plus.push(c.detail); if (c.etat === NON) moins.push(c.detail); }
+  if (tv.habitable) plus.push('Une partie semble habitable pendant les travaux.');
+  if (['A', 'B', 'C', 'D'].includes(f.dpe)) plus.push(`Diagnostic énergétique ${f.dpe === 'D' ? 'correct' : 'bon'} (${f.dpe}).`);
+  if (['F', 'G'].includes(f.dpe)) moins.push(`Passoire thermique (DPE ${f.dpe}).`);
+  if (!f.dpe) v.push('Demander le DPE : il est absent de l\'annonce.');
+  if (/fosse|assainissement (?:individuel|autonome)|non collectif/.test(t) || !/tout[- ]a[- ]l'egout|assainissement collectif/.test(t)) v.push('Demander le rapport du SPANC (assainissement individuel) : s\'il est non conforme, la remise aux normes incombe à l\'acheteur dans l\'année suivant la vente.');
+  if (/fioul|fuel/.test(t)) v.push('Chauffage au fioul : vérifier l\'âge de la chaudière et l\'état de la cuve.');
+  if (/puits|forage/.test(t)) v.push('Puits ou forage : demander s\'il est déclaré et s\'il ne tarit pas l\'été.');
+  if (/servitude|droit de passage|passage/.test(t)) v.push('Servitude ou droit de passage évoqué : lire l\'acte de propriété.');
+  if (/amiante|fibro/.test(t)) v.push('Fibrociment ou amiante : faire chiffrer le retrait.');
+  if (cr.find(c => c.id === 'dependance').val >= .7) v.push('Appeler la mairie : la dépendance peut-elle devenir un logement (certificat d\'urbanisme opérationnel, gratuit) ?');
+  v.push('Regarder la vue aérienne puis se rendre sur place un jour de semaine, matin et soir, pour écouter la route.');
+  v.push('Toiture, charpente, humidité, fissures : visiter avec un artisan avant toute offre.');
+  if (ctx.risques?.length) v.push('Risques recensés sur la commune : ' + ctx.risques.join(', ') + '. Lire l\'état des risques remis par le vendeur.');
+  return { plus, moins, verifier: v, questions: cr.map(c => c.question).filter(Boolean) };
+}
