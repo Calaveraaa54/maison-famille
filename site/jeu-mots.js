@@ -1,16 +1,227 @@
-// Les mots du Faux Cousin : très connus, clairs, pour tous les âges. m : le mot ; i : l'indice éloigné, donné seulement à l'imposteur quand il parle en premier ; a : autres façons de l'écrire.
-const T = {
-  Personnage: 'Mickey|Il a des gants;Astérix|Il est petit mais costaud;Obélix|Il a bon appétit;Tintin|Il voyage beaucoup;Batman|Il sort surtout la nuit;Superman|Il change souvent de tenue;Spider-Man|Il aime la hauteur|spiderman;Harry Potter|Il va à l\'école;Dark Vador|On le reconnaît au bruit|vador;Shrek|Il préfère vivre seul;Le Père Noël|Il travaille peu de jours|pere noel;Dracula|Il n\'aime pas le matin;Cendrillon|Elle doit surveiller l\'heure;Blanche-Neige|Elle n\'est pas seule chez elle;Le Petit Chaperon rouge|Un trajet qui tourne mal|chaperon rouge;Barbie|Elle a fait tous les métiers;Mario|Il porte une casquette;Pikachu|Il est petit et jaune;Les Schtroumpfs|Ils sont nombreux|schtroumpf;Lucky Luke|Il est rapide;Zorro|Il laisse sa signature;Tarzan|Il fait du sport dehors;James Bond|Il est toujours bien habillé;Sherlock Holmes|Il est très observateur|sherlock;King Kong|Il ne passe pas inaperçu;Le Roi lion|Une histoire de famille|simba;La Reine des neiges|Une histoire de sœurs|elsa;Le Petit Prince|Il pose des questions;Peter Pan|Il ne fait pas son âge;Robin des Bois|Il partage;E.T.|Il est loin de chez lui|et;Bob l\'éponge|Il vit dans l\'eau;Dora|Elle a un sac;Titeuf|Il a une drôle de coiffure;Gaston Lagaffe|Il n\'aime pas trop le bureau|gaston;Casper|Il est très pâle;Nemo|On le cherche;Scooby-Doo|Il a souvent peur',
-  Célébrité: 'Napoléon|Il a beaucoup voyagé;Cléopâtre|Elle avait du nez;Zidane|Il est connu pour ses pieds|zinedine zidane;Mbappé|Il court vite|kylian mbappe;Michael Jackson|On connaît ses pas;Charlie Chaplin|Il se passe de mots|charlot;Louis de Funès|Il s\'énerve bien;Johnny Hallyday|Une grosse voix|johnny;Céline Dion|Elle vient de loin;Mozart|Il a commencé très jeune;Picasso|Il aimait les formes;Einstein|Il avait une drôle de coiffure;Jeanne d\'Arc|Elle a mal fini;Louis XIV|Il aimait briller;Christophe Colomb|Il s\'est trompé de route;Édith Piaf|Petite mais puissante;Marilyn Monroe|Elle avait un souci de vent;Elvis Presley|Il bougeait beaucoup|elvis',
-  Lieu: 'La tour Eiffel|C\'est très haut|eiffel;Le Louvre|Il y a la queue;Disneyland|On y marche beaucoup|disney;Le Mont-Saint-Michel|L\'eau n\'est pas loin;Versailles|C\'est grand à nettoyer|chateau de versailles;La plage|C\'est mieux l\'été;La montagne|Il y fait plus frais;Le désert|Prévoyez à boire;La Lune|Peu de gens y sont allés;Le supermarché|On y va avec une liste;L\'école|On y passe des années;L\'hôpital|On préfère en sortir;Le cinéma|C\'est mieux dans le noir;Le zoo|On n\'y touche à rien;La piscine|Ça sent quelque chose de spécial;L\'aéroport|On y attend;La gare|On y court parfois;La boulangerie|On y va le matin;Le restaurant|On y va à plusieurs;Le camping|On y dort moins bien;La ferme|On s\'y lève tôt;La bibliothèque|On y parle doucement;Le stade|C\'est bruyant;Le cimetière|C\'est très calme;La prison|On n\'y va pas exprès;Le marché|C\'est plutôt le matin;Le métro|On y est serré;Les pyramides|C\'est très vieux|pyramide;La statue de la Liberté|Elle est debout depuis longtemps',
-  Ville: 'Paris|On en parle dans les chansons;Marseille|Il y fait bon;Lyon|On y mange bien;Nice|C\'est dans le sud;Londres|Il faut un parapluie;New York|Tout y est grand;Rome|C\'est rempli d\'histoire;Venise|On n\'y va pas en voiture;Barcelone|On y sort tard;Marrakech|Ça sent les épices;Dubaï|Il y fait très chaud;Tokyo|Il y a du monde;Las Vegas|On y perd de l\'argent;Lourdes|On y vient de loin;Strasbourg|C\'est joli en hiver;Bordeaux|C\'est aussi une couleur',
-  Pays: 'L\'Italie|On y parle avec les mains;L\'Espagne|On y mange tard;Le Japon|Ils sont très polis;Le Brésil|Il y a de l\'ambiance;L\'Égypte|Il y a du sable;L\'Australie|C\'est loin;Le Canada|Il y fait froid;La Chine|C\'est immense;Le Mexique|Ça pique;L\'Inde|C\'est plein de couleurs;La Suisse|C\'est propre;La Belgique|C\'est tout près;La Russie|L\'hiver y est long;Le Maroc|On y boit chaud',
-  Nourriture: 'La pizza|On partage souvent;La raclette|C\'est mieux l\'hiver;Le couscous|On en fait toujours trop;Les crêpes|Il faut un coup de main|crepe;Le croissant|C\'est meilleur chaud;La baguette|On en casse un bout;Le fromage|Ça peut sentir fort;Le chocolat|On en cache parfois;La glace|Il faut faire vite;Les frites|On en vole aux autres|frite;Le hamburger|On s\'en met partout|burger;Les pâtes|Ça dépanne|spaghetti;Le sushi|C\'est petit|sushis;La tarte aux pommes|Ça rappelle grand-mère;Le miel|C\'est collant;La moutarde|Ça surprend;Le poulet rôti|C\'est le dimanche|poulet;La fondue|On tourne autour;La soupe|On n\'aimait pas ça petit;Le gâteau d\'anniversaire|C\'est une fois par an|gateau;Le pop-corn|Ça fait du bruit;La banane|C\'est pratique à emporter;La fraise|On attend la saison;La pastèque|C\'est lourd;Le citron|Ça fait grimacer;L\'ananas|C\'est piquant dehors;L\'oignon|Attention aux yeux;L\'ail|On s\'en souvient longtemps;L\'avocat|C\'est aussi un métier;Le melon|On le sent avant d\'acheter;Le café|Il en faut un pour démarrer;Le champagne|On fait attention au plafond;Le coca|Ça pétille|coca cola;Le Nutella|On y met le doigt;La barbe à papa|C\'est plus gros que ça en a l\'air;Le kebab|C\'est souvent tard;La galette des rois|Quelqu\'un va gagner|galette;L\'huître|Certains n\'osent pas|huitres;L\'œuf|C\'est fragile;Le saucisson|C\'est pour l\'apéro',
-  Animal: 'Le chat|Il fait ce qu\'il veut;Le chien|Il est content de vous voir;Le cheval|C\'est un sport;La vache|Elle regarde passer;Le cochon|On le dit de certains;La poule|Elle se couche tôt;L\'éléphant|Il n\'oublie rien;La girafe|Elle voit loin;Le lion|Il dort beaucoup;Le singe|Il fait des bêtises;Le requin|On pense à une musique;Le dauphin|Il a l\'air de sourire;Le serpent|On en a peur;L\'araignée|On crie souvent;Le moustique|C\'est surtout la nuit;L\'abeille|Elle travaille beaucoup;L\'escargot|Il n\'est pas pressé;La tortue|Elle vit longtemps;Le lapin|Il est rapide;Le hérisson|On le croise la nuit;Le pingouin|Il marche drôlement|manchot;L\'ours|Il disparaît l\'hiver;Le loup|Il est dans les contes;Le perroquet|Il répète;Le papillon|Il a changé;Le pigeon|Il y en a trop;La grenouille|Elle saute;Le chameau|Il tient longtemps|dromadaire;Le hibou|Il veille tard|chouette;Le crocodile|Il a l\'air immobile',
-  'Film ou série': 'Titanic|Ça finit mal;Star Wars|Il y en a beaucoup|la guerre des etoiles;Jurassic Park|Une mauvaise idée;Les dents de la mer|On n\'ose plus après;Harry Potter à l\'école|Il y a de la magie|poudlard;Friends|Une bande;Les Simpson|Ils ne vieillissent pas|simpson;Kaamelott|C\'est autour d\'une table;Plus belle la vie|Ça dure depuis longtemps;Koh-Lanta|On y a faim;Fort Boyard|Il faut du courage;Bienvenue chez les Ch\'tis|C\'est dans le nord|les ch\'tis;Le Père Noël est une ordure|C\'est en fin d\'année;Les Bronzés|Des vacances;Intouchables|Une belle amitié;La Grande Vadrouille|Ils fuient;Le Dîner de cons|Une invitation;Game of Thrones|On s\'attache pour rien;La Casa de Papel|Ils sont déguisés;Squid Game|On y perd gros;Stranger Things|Des enfants à vélo;Avatar|C\'est tout bleu;Retour vers le futur|Une histoire d\'heure;Rocky|Il se relève;Camping|C\'est l\'été;Les Visiteurs|Ils ne sont pas d\'ici;Dragon Ball|Ça crie beaucoup;Toy Story|Ça bouge quand on part;Ratatouille|Ça se passe en cuisine;Questions pour un champion|Il faut être rapide',
-  Objet: 'Le téléphone|On le cherche souvent;La télévision|On se dispute pour ça|tele;Le parapluie|On l\'oublie partout;Les lunettes|On les perd sur la tête;La montre|On la regarde vite;Le réveil|On ne l\'aime pas;Le canapé|On s\'y endort;L\'aspirateur|C\'est bruyant;La brosse à dents|C\'est personnel;Le savon|Ça glisse;Le miroir|On s\'y arrête;L\'échelle|C\'est une affaire de famille;Le marteau|Attention aux doigts;Le vélo|Ça ne s\'oublie pas;La voiture|On cherche une place;L\'avion|Certains ont peur;Le ballon|On le perd chez le voisin;La valise|Elle est trop lourde;Le sapin de Noël|Ça reste trop longtemps|sapin;La bougie|C\'est romantique;Le frigo|On l\'ouvre pour rien|refrigerateur;Le lave-vaisselle|Personne ne veut s\'en occuper;Le barbecue|C\'est un travail de chef;La tondeuse|C\'est pour le week-end;La tente|On se bat avec;La guitare|C\'est pour les soirées;Le piano|C\'est lourd à déménager;Le masque|Ça cache;La couronne|C\'est lourd à porter;Le doudou|On n\'en parle plus après;Le biberon|C\'est aussi la nuit;Le trésor|On le cherche;Le robot|Il ne se plaint pas;La clé|On la cherche au fond du sac|cle',
-  'Fête ou métier': 'Noël|On mange trop;Halloween|On sonne aux portes;Un mariage|On danse mal|mariage;Un anniversaire|On fait semblant d\'être surpris|anniversaire;Pâques|On cherche;Le Nouvel An|On prend des résolutions|jour de l an;Les vacances|C\'est trop court;Le pompier|On est content de le voir;Le policier|On ralentit;Le médecin|On attend son tour|docteur;Le dentiste|On repousse;Le facteur|Il connaît tout le monde;Le boulanger|Il se lève tôt;Le coiffeur|On dit que c\'est très bien;Le maçon|Il monte;Le clown|Il fait rire ou peur;Le magicien|Il distrait;L\'astronaute|Il part loin;Le pirate|Il lui manque quelque chose;Le roi|Il est souvent assis;Le notaire|On y va pour signer;Le professeur|Il a les vacances|prof;Le plombier|On l\'attend;Le jardinier|Il est patient',
-  'Sport ou jeu': 'Le football|Ça crie le soir|foot;Le tennis|On tourne la tête;Le rugby|Ça fait mal;Le judo|On finit par terre;La natation|On sort fatigué;Le ski|C\'est cher;La pétanque|C\'est après manger|boules;Le Monopoly|Ça finit en dispute;Les échecs|C\'est long;Le Scrabble|On vérifie dans le dictionnaire;La belote|C\'est pour les anciens;Le cache-cache|Il faut du silence;Le loto|On rêve un peu;La marelle|C\'est dans la cour;Le bowling|On met des chaussures bizarres;Le golf|On marche;La boxe|Ça cogne;Le Tour de France|On regarde passer;Les Jeux olympiques|Il faut être patient|jo',
-  Nature: 'La pluie|On rentre vite;La neige|Les enfants adorent;L\'orage|On compte;L\'arc-en-ciel|On le montre du doigt;Le soleil|On en veut toujours plus;Le volcan|Il dort parfois;La rose|Attention aux doigts;Le tournesol|Il suit;Le champignon|Il faut s\'y connaître;Le cactus|On oublie de s\'en occuper;Le feu|On le regarde longtemps;La cascade|C\'est bruyant;Le vent|On ne le voit pas'
-};
-export const MOTS = Object.entries(T).flatMap(([c, L]) => L.split(';').map(x => { const [m, i, ...a] = x.split('|'); return { m, i, c, a }; })).filter(x => x.m !== 'Harry Potter à l\'école');
+// Les duos du Faux Cousin : deux mots très connus qui partagent trois ou quatre indices évidents, et se séparent sur un autre. Trop proches (abeille et guêpe), la manche est injouable. Un joueur reçoit l'un, tous les autres reçoivent l'autre. « Mot#sens » : même mot, ou même son, mais pas le même sens. Le troisième morceau est la blague du verdict.
+// On ajoute toujours à la fin, pour ne pas décaler les parties en cours.
+const D = `
+La baleine~Le requin~Un seul des deux mérite une musique qui fait peur.
+Batman~Zorro~Deux hommes masqués qui sortent la nuit. Leurs mères s'inquiètent.
+Batman~Dracula~Une cape, la nuit, et aucune vie sociale.
+Superman~Le Père Noël~Les deux volent en rouge. Un seul vous juge toute l'année.
+Astérix~Napoléon~Petits, mais il ne faut pas le leur dire.
+Obélix~Le sanglier~L'un a mangé l'autre. Affaire classée.
+Tintin~Sherlock Holmes
+Harry Potter~Dark Vador~Un bâton qui brille et de gros problèmes avec papa.
+Harry Potter~Le magicien~Un seul des deux a fait des études.
+Voldemort~Le serpent~Même absence de nez.
+Mickey~La souris#animal~L'un a son château. L'autre a votre placard.
+Mario~Le plombier~Un seul des deux vient quand on l'appelle.
+Mario~Le champignon
+Sonic~Le hérisson~Le même, mais bien dans ses baskets.
+Zorro~Le pirate
+James Bond~Le notaire~Même costume. Pas les mêmes week-ends.
+Dracula~Le moustique~Les deux vous sucent le sang, un seul est poli.
+Dracula~L'ail~Ils ont un passif.
+King Kong~Le gorille
+King Kong~La tour Eiffel
+Godzilla~Le lézard~Une simple question d'échelle.
+Le Père Noël~Le facteur~Les deux passent chez tout le monde. Un seul a droit au petit verre.
+Le Père Noël~Le pompier~Tout en rouge, et ils passent par la fenêtre.
+Tarzan~Le singe~L'un des deux porte un slip.
+Messi~Cristiano Ronaldo~Le débat a gâché plus de repas que la politique.
+Mbappé~Zidane~Un sprint contre un coup de tête.
+Mbappé~Sonic~On n'a pas eu le temps de voir lequel était l'imposteur.
+Neymar~Titanic~Les deux sont tombés, et on en parle encore.
+Michael Jackson~L'astronaute~Ils ont tous les deux marché sur la Lune.
+Elvis Presley~Johnny Hallyday
+Céline Dion~Titanic~On n'en entend jamais un sans l'autre.
+Édith Piaf~L'accordéon
+Louis XIV~Le roi~L'État, c'est l'imposteur.
+Louis XIV~Le soleil
+Mozart~Beethoven
+Van Gogh~Le tournesol
+Picasso~Le clown
+Charlie Chaplin~Louis de Funès~L'un ne parlait pas. L'autre, on aurait bien aimé.
+Jeanne d'Arc~Le barbecue~On va dire que c'est historique.
+L'OM~Le PSG~On ne dira pas lequel est l'imposteur. Mais on a tous une idée.
+Le coca~Le café~Les deux empêchent de dormir. Surtout l'addition.
+Le coca~Le Pepsi~« Vous avez du Coca ? » « Pepsi, ça ira ? » Non. Ça n'ira pas.
+McDonald's~L'hôpital~L'un mène parfois à l'autre.
+McDonald's~Le restaurant~On va dire que ça compte.
+Burger King~Le roi~Un seul des deux fait des menus.
+Ikea~Les Lego~Dans les deux cas, il manque une pièce.
+Ikea~Un mariage~Beaucoup de couples n'ont pas survécu au premier.
+Lamborghini~Le vélo~Une seule des deux fait transpirer. Au moment de payer aussi.
+Le dauphin~Le chien~Les deux sourient. Un seul vole le rôti.
+Le chat~Le chien~L'un t'aime. L'autre te tolère.
+Le chat~Le roi~Ils pensent tous les deux que la maison est à eux.
+Le loup~Le chien~Même famille. Comme vous.
+Le cheval~La moto
+La vache~Le hamburger~On préfère ne pas faire le lien.
+Le mouton~Le lit~On compte sur l'un pour finir dans l'autre.
+La poule~L'œuf~Lequel était là en premier ? L'imposteur.
+Le canard#animal~Le canard#journal
+La girafe~La tour Eiffel~Vues d'en bas, c'est exactement pareil.
+L'éléphant~L'ordinateur~Une grosse mémoire, et ça prend de la place.
+Le zèbre~La prison~C'est surtout la tenue.
+L'araignée~Le dentiste~Personne ne crie aussi fort pour autre chose.
+Le moustique~Le réveil~Même bruit, même heure, même envie de l'écraser.
+L'escargot~La caravane~Lent, avec la maison sur le dos.
+La tortue~Le métro
+La tortue~Le lapin~Le plus lent a quand même été accusé.
+Le hérisson~Le cactus~Ça pique, mais on les aime.
+Le cactus~La brosse à dents~On espère que personne ne s'est trompé ce matin.
+L'ours~Le canapé~L'hiver, on ne voit plus la différence.
+Le panda~Le doudou
+Le perroquet~Le professeur~L'un répète. L'autre aussi.
+Le pingouin~Le notaire~Même costume. Même démarche.
+Le hibou~Le réveil~Aucun des deux ne vous laisse dormir.
+La chauve-souris~Le parapluie~Même mécanisme.
+Le crocodile~Le sac à dos
+Le cochon~Le saucisson~L'avant et l'après. Paix à son âme.
+La raclette~Le barbecue~Une question de saison. Et de cholestérol.
+Le couscous~La paella~Aucune des deux grands-mères ne pardonnera la comparaison.
+Les crêpes~La pizza~Rond, plat, et il en reste toujours une ratée.
+Le croissant~La Lune~Un seul se trempe dans le café.
+Le kebab~L'hôpital~Deux heures du matin, dans les deux cas.
+Les pâtes~Le riz~Il reste toujours trop de l'un, et jamais assez de l'autre.
+Le miel~La moutarde~On ne se trompe qu'une fois.
+La fraise~Le dentiste~Surtout quand elle tourne.
+La pastèque~Le ballon~Ne jamais tirer sur les deux.
+L'ananas~La pizza~Le sujet qui a séparé plus de couples qu'Ikea.
+L'oignon~Titanic~On pleure à la fin, alors qu'on était prévenus.
+L'ail~La brosse à dents
+Le café~Le réveil~Un seul des deux se fait pardonner.
+Le champagne~Le vin~Tout dépend de qui paie.
+La barbe à papa~Le Père Noël~Il y en a un des deux qui colle aux doigts.
+Le pop-corn~Le feu
+La soupe~La piscine~Dans les deux, quelqu'un a laissé un truc flotter.
+La purée~La neige
+La tour Eiffel~La statue de la Liberté
+Versailles~Ikea~On se perd dans les deux, mais un seul a des bougies à 2 €.
+Disneyland~L'aéroport~Trois heures de queue pour dix minutes en l'air.
+Disneyland~La gare
+La plage~La piscine~Dans les deux, quelqu'un a fait pipi.
+Le désert~La plage~C'est une plage, mais avec une très longue marche.
+Le volcan~La raclette~Ça coule, c'est chaud, et on en redemande.
+La Lune~Le fromage~Aucune preuve du contraire.
+Le supermarché~Disneyland~Avec des enfants, l'addition est la même.
+La pharmacie~Le bar#boire~On en ressort toujours avec une solution.
+L'école~La prison~Certains ont mis du temps à voir la différence.
+L'hôpital~L'hôtel~Dans l'un, on vous réveille à 6 h. Dans l'autre aussi.
+Le zoo~L'école
+Le camping~La prison~Lit dur, douche commune, et on compte les jours.
+Le camping~L'hôtel~Une seule de ces options abîme un couple.
+Le cimetière~La bibliothèque~On y chuchote, et personne ne répond.
+L'église~Le cinéma~On s'assoit, on se tait, quelqu'un ronfle.
+Paris~Marseille~Débat clos. Non, il n'est pas clos.
+New York~Las Vegas
+Las Vegas~Le loto~On sait comment ça finit.
+L'Italie~Les pâtes
+Le Japon~Le sushi
+La Belgique~Les frites~Résumé un peu rapide, mais pas faux.
+La Suisse~La montre
+Koh-Lanta~Le camping~La même chose, mais on vous paie.
+Koh-Lanta~Fort Boyard~Dans l'un on a faim, dans l'autre on crie.
+Fort Boyard~La prison~Au milieu de l'eau, avec un vieux monsieur qui pose des questions.
+La Casa de Papel~Le loto~Deux façons de devenir riche. Une seule est légale.
+Kaamelott~Game of Thrones~C'est pas faux.
+Jurassic Park~Le zoo~L'un des deux respecte à peine les normes.
+Les dents de la mer~La piscine~Depuis ce film, on vérifie quand même.
+Star Wars~La Lune
+Ratatouille~La souris#animal~L'un cuisine, l'autre se sert.
+Retour vers le futur~La montre
+Le téléphone~Le doudou~Les deux dorment sous l'oreiller. À tout âge.
+La télévision~La cheminée~Toute la famille la regarde sans parler.
+Le parapluie~Le parasol~Même objet. Tout dépend de la région.
+Les lunettes~Le téléphone~On les cherche partout, et on les a sur soi.
+Le canapé~La plage~Même activité : ne rien faire, mais allongé.
+Le canapé~Le lit~Après le repas, plus aucune différence.
+L'aspirateur~Le chien~L'un ramasse les miettes, l'autre a peur de lui.
+Le balai~L'avion~Ça dépend de qui conduit.
+La brosse à dents~Le balai~Même métier, pas la même pièce.
+Le marteau~Le dentiste~On n'ose pas demander.
+Le vélo~La moto
+L'avion~Le moustique~Ils passent près de l'oreille toujours au mauvais moment.
+La bougie~L'ampoule~L'une sent la vanille, l'autre sent la facture.
+Le frigo~La télévision~On l'ouvre, on regarde, on referme, on recommence.
+Le frigo~Le trésor~À deux heures du matin, c'est la même émotion.
+La tente~Ikea~Dans les deux cas, la notice n'a servi à rien.
+Le piano~Le frigo~On n'en parle qu'au moment du déménagement.
+Le violon~Le chat~Même son, quand on débute.
+Le biberon~La bière~Une seule question d'âge.
+Le doudou~Le chien
+Les ciseaux~Le coiffeur
+Noël~Le loto~On déballe, on espère, on fait semblant d'être content.
+Un mariage~Un enterrement~Même famille, mêmes disputes, meilleur buffet.
+Un mariage~Le loto
+Un anniversaire~Le Nouvel An~On vieillit dans les deux cas.
+Le dentiste~Le plombier~Même phrase dans les deux cas : « ça va coûter un peu cher. »
+Le coiffeur~Le jardinier~« On coupe un peu, juste les pointes. » Et puis plus rien.
+L'électricien~Le Père Noël~On attend les deux toute la journée. Un seul finit par passer.
+Le viking~Le pompier
+Le football~Le théâtre~Surtout quand un joueur tombe.
+Le judo~Le lit~On finit au tapis, mais pas dans le même état.
+La pétanque~Le bowling~Dans les deux cas, il faut un verre dans l'autre main.
+Le ski~Le patinage
+Le Scrabble~Le professeur~« Ce mot n'existe pas. » « Si. »
+La marelle~La Lune
+La pluie~Le vent
+La rose~Le cactus~Les deux piquent. Une seule se fait pardonner.
+Le feu~La télévision
+L'avocat#fruit~L'avocat#métier~L'un s'ouvre en deux. L'autre vous ouvre le portefeuille.
+La glace#dessert~La glace#miroir~L'un des deux ne ment jamais sur le résultat de l'autre.
+La souris#animal~La souris#ordinateur~Le chat s'intéresse aux deux.
+La baguette#pain~La baguette#magie~« Une tradition bien cuite, s'il vous plaît. » « Accio. »
+L'éclair#gâteau~L'éclair#orage~Celui au café disparaît plus vite.
+La mousse#chocolat~La mousse#barbe~Ne pas confondre au dessert.
+La grenade#fruit~La grenade#arme~Dans les deux cas, la cuisine est à refaire.
+La moule#fruit de mer~Le moule#gâteau~Tout est dans le petit mot devant.
+La pêche#fruit~La pêche#poisson~L'une a un noyau, l'autre a surtout des excuses.
+La grue#chantier~La grue#oiseau
+Le bouchon#bouteille~Le bouchon#voitures~Un des deux annonce une bonne soirée.
+La religieuse#gâteau~La religieuse#couvent~Mange-la avec respect.
+L'opéra#gâteau~L'opéra#musique
+La bûche#gâteau~La bûche#bois~Ne pas mettre la mauvaise au four.
+La batterie#musique~La batterie#voiture~Les voisins ne se plaignent que d'une seule.
+La carte#jeu~La carte#pays~Papa ne sait lire aucune des deux.
+La feuille#arbre~La feuille#papier
+La pièce#monnaie~La pièce#théâtre
+La mer#eau~La mère#famille~Elles sont calmes. Jusqu'au moment où elles ne le sont plus.
+Le verre#boire~Le ver#terre~Ne jamais trinquer avec le mauvais.
+Le pain#boulangerie~Le pin#arbre
+Le cygne#oiseau~Le signe#panneau
+Le seau#eau~Le saut#sport
+Le porc#animal~Le port#bateaux
+Le chêne#arbre~La chaîne#métal
+Le bar#poisson~Le bar#boire~Tonton n'a hésité qu'une seconde.
+Les lentilles#manger~Les lentilles#yeux~Trente ans que quelqu'un pose cette question à table.
+Courir#sport~Courir#magasin~L'un fait perdre du poids. L'autre, de l'argent.
+Le carrefour#route~Carrefour#magasin~Dans les deux, on tourne en rond et on s'énerve.
+La pomme#fruit~La pomme#téléphone~Une seule coûte mille euros et se casse en tombant.
+Le puma#animal~Puma#baskets~Les deux courent vite. Une seule est en promotion.
+Le jaguar#animal~La Jaguar#voiture~Les deux boivent beaucoup.
+Mars#planète~Le Mars#chocolat~Un seul des deux est habitable par tonton.
+Au champ#agriculture~Auchan#magasin~Dans les deux cas, on revient avec des poireaux.
+Blanche-Neige~La pomme#fruit~Aucune des deux n'a passé une bonne journée.
+Cendrillon~Courir#magasin~Tout ça pour une chaussure.
+L'escargot~La tortue
+La vache~Le lion~Les deux dorment vingt heures. Un seul fait peur.
+Le pigeon~L'avion~Les deux visent la voiture propre.
+La valise~Le frigo~On ne sait jamais comment ça ferme.
+Le football~L'église~On chante, on prie, et le dimanche est pris.
+La boxe~Le Monopoly~Un seul des deux se joue avec des gants. C'est une erreur.
+Le poker~La belote~Un seul se joue en silence.
+Le rugby~Le supermarché~Surtout un samedi de soldes.
+Halloween~Le dentiste~Trop de bonbons d'un côté, l'addition de l'autre.
+Le clown~L'avocat#métier~L'un des deux porte une perruque.
+Le magicien~L'avocat#métier~Avec les deux, votre argent disparaît.
+La clé~Les lunettes~On les cherche partout, et on les a à la main.
+Le barbecue~Le pompier~L'un finit parfois par appeler l'autre.
+La raclette~Le métro~Même odeur, à l'heure de pointe.
+L'écureuil~Le frigo~Des réserves pour tout l'hiver.
+La guitare~Le feu~Il en faut un pour supporter l'autre.
+`;
+// Autres façons d'écrire un mot, acceptées quand on le devine.
+const A = {"Dark Vador":["vador"],"Le Père Noël":["pere noel"],"Sherlock Holmes":["sherlock"],"La Reine des neiges":["elsa"],"Gaston Lagaffe":["gaston"],"Zidane":["zinedine zidane"],"Mbappé":["kylian mbappe"],"Charlie Chaplin":["charlot"],"Johnny Hallyday":["johnny"],"Elvis Presley":["elvis"],"La tour Eiffel":["eiffel"],"Disneyland":["disney"],"Versailles":["chateau de versailles"],"Les crêpes":["crepe"],"Les frites":["frite"],"Le hamburger":["burger"],"Les pâtes":["spaghetti"],"Le coca":["coca cola"],"L'huître":["huitres"],"Le hibou":["chouette"],"Star Wars":["la guerre des etoiles"],"La télévision":["tele"],"Le frigo":["refrigerateur"],"La clé":["cle"],"Un mariage":["mariage"],"Un anniversaire":["anniversaire"],"Le Nouvel An":["jour de l an"],"Le médecin":["docteur"],"Le professeur":["prof"],"Le football":["foot"],"La pétanque":["boules"],"McDonald's":["mcdo","mac do","macdonald"],"L'OM":["olympique de marseille","marseille"],"Le PSG":["paris saint germain","paris"],"Cristiano Ronaldo":["cr7","ronaldo"],"Messi":["lionel messi"],"Neymar":["neymar jr"],"Le Pepsi":["pepsi cola"],"L'ordinateur":["ordi","pc","ordinateur portable"],"Les Lego":["lego"],"Le shampoing":["shampooing"],"Un enterrement":["obseques","funerailles"],"Le ping-pong":["tennis de table","ping pong"],"Le patinage":["patin","patins a glace","patinoire"],"La pharmacie":["pharmacien"],"Le pain au chocolat":["chocolatine"],"Les pantoufles":["chaussons","charentaises"],"Le sac à dos":["sac"],"L'ampoule":["lampe"],"Le lapin de Pâques":["lapin"],"Frankenstein":["le monstre de frankenstein"],"Van Gogh":["vincent van gogh"]};
+// Comment désigner un sens, quand les deux mots s'écrivent pareil.
+const S = {"fruit de mer":"mer coquillage crustace","sport":"sport course jogging footing marathon athletisme","magasin":"magasin boutique chaussures supermarche courses marque","opérateur":"operateur telephone internet forfait marque","téléphone":"telephone iphone apple marque","route":"route croisement rond voiture","baskets":"baskets chaussures marque","planète":"planete espace ciel","agriculture":"agriculture ferme ble tracteur","football":"football foot sport","meubles":"meubles magasin canape","électroménager":"electromenager magasin marque","supermarché":"supermarche magasin courses","jeux":"jeux argent poker roulette","fruit":"fruit legume manger","métier":"metier justice tribunal droit loi juge","dessert":"dessert creme cornet manger","miroir":"miroir reflet","animal":"animal bete rongeur","ordinateur":"ordinateur informatique ordi clic","pain":"pain boulangerie","magie":"magie magique magicien sorcier","gâteau":"gateau patisserie dessert cuisine","orage":"orage foudre meteo ciel","chocolat":"chocolat dessert","barbe":"barbe raser rasage","arme":"arme guerre bombe explosif","poisson":"poisson peche canne","chantier":"chantier travaux construction engin","oiseau":"oiseau animal","bouteille":"bouteille vin liege","voitures":"voitures voiture route circulation embouteillage","couvent":"couvent soeur nonne eglise","musique":"musique instrument chant tambour","bois":"bois cheminee feu","voiture":"voiture auto pile","jeu":"jeu jouer cartes","pays":"pays geographie route plan","journal":"journal presse","arbre":"arbre foret automne","papier":"papier cahier ecrire","monnaie":"monnaie argent euro","théâtre":"theatre spectacle acteur","boire":"boire bistrot cafe comptoir","manger":"manger nourriture legume","yeux":"yeux oeil vue contact"};
+const mot = x => { const [m, s = ''] = x.split('#'); return { x, m, s, a: A[x] || [], z: s ? [s, ...(S[s] || '').split(' ')].filter(Boolean) : [] }; };
+export const PAIRES = D.trim().split('\n').map(l => { const [a, b, j = ''] = l.split('~'); return { a: mot(a), b: mot(b), j }; });

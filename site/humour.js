@@ -15,14 +15,16 @@ const B = {
   idee: ['C\'est noté. Pas sur un post-it, promis.', 'Bonne idée. On va faire comme si elle était de nous.'],
   prix: ['Le vendeur a cligné des yeux le premier.'],
   reponse: ['Réponse du tac au tac. {p} ne laisse rien passer.', 'Bien répondu. On sort le pop-corn.', 'Et toc.'],
+  jeuTuto: ['{a} jure que ce n\'est pas lui. Comme d\'habitude.', 'Comme par hasard, {a}.', '{a} n\'a rien fait. Pour une fois.', 'Toute ressemblance avec {a} est parfaitement volontaire.'],
   jeuPret: ['Installe-toi. Prends un air innocent, ça peut servir.', 'Rappel : on reste une famille, même après la manche.', 'Le vaincu met la table. C\'est la règle, on vient de l\'inventer.', 'Entraîne ton visage de marbre devant la glace.'],
-  jeuEcrit: ['Trop précis, tu nous trahis. Trop vague, tu te trahis.', 'Respire. Ce n\'est qu\'un mot. Enfin, LE mot.', 'Pense à un mot. Non, pas celui-là.', 'Écris vite, ils te regardent.'],
-  jeuAttente: ['Il réfléchit. Ou il fait semblant.', 'Silence suspect dans la salle.', 'Il tape, il efface, il retape. Bizarre, non ?', 'C\'est long. Un innocent aurait déjà répondu.', 'Profites-en pour dévisager tout le monde.', 'Quelqu\'un ment. Ce n\'est pas toi, au moins ?'],
-  jeuAvis: ['Accuse sans preuve, c\'est tout le charme.', 'Celui qui sourit cache quelque chose.', 'Fais confiance à ton instinct. Il s\'est trompé la dernière fois, mais quand même.', 'On règle les comptes de Noël ici.'],
-  jeuVote: ['Voter contre sa mère reste légal.', 'Choisis bien. Tu le reverras dimanche.', 'Un nom, une rancune.'],
-  jeuDuel: ['Deux suspects, une seule chaise.', 'Le plus nerveux a perdu d\'avance.', 'Regarde-les transpirer.'],
-  jeuFamille: ['Il fera la vaisselle jusqu\'au printemps.', 'On l\'a toujours su. Enfin, depuis deux minutes.', 'Rayé de l\'album photo.', 'Même le chien avait un doute.'],
-  jeuCousin: ['Il a mangé votre dessert et il est parti.', 'Vous l\'avez même resservi.', 'Il a pris les restes en partant.', 'Changez les serrures.'],
+  jeuCarte: ['Si quelqu\'un regarde par-dessus ton épaule, c\'est déjà un suspect.', 'Retiens ton mot. Et ta tête quand tu le lis.', 'Aucune réaction, s\'il te plaît. On t\'observe.', 'Tout va bien se passer. Enfin, pas pour tout le monde.'],
+  jeuEcrit: ['Écris comme si ton héritage en dépendait.', 'Fais simple. Tonton va encore tout comprendre de travers.', 'Et si c\'était toi, l\'intrus ? Bonne chance pour dormir.', 'Trop précis, tu nous trahis. Trop vague, tu te trahis.', 'Respire. Ce n\'est qu\'un mot. Enfin, LE mot.', 'Pense à un mot. Non, pas celui-là.', 'Écris vite, ils te regardent.'],
+  jeuAttente: ['Pendant ce temps, le plat refroidit.', 'Il a dit « deux minutes ». On connaît ses deux minutes.', 'Il cherche dans le dictionnaire. Ou dans sa conscience.', 'Tu as relu ton mot ? Toujours sûr de toi ?', 'Il réfléchit. Ou il fait semblant.', 'Silence suspect dans la salle.', 'Il tape, il efface, il retape. Bizarre, non ?', 'C\'est long. Un innocent aurait déjà répondu.', 'Profites-en pour dévisager tout le monde.', 'Quelqu\'un ment. Ce n\'est pas toi, au moins ?'],
+  jeuAvis: ['Si tous les mots te semblent louches, le problème, c\'est peut-être le tien.', 'Un innocent ne transpire pas autant.', 'Ce n\'est pas de la délation, c\'est un jeu. Vas-y.', 'Accuse sans preuve, c\'est tout le charme.', 'Celui qui sourit cache quelque chose.', 'Fais confiance à ton instinct. Il s\'est trompé la dernière fois, mais quand même.', 'On règle les comptes de Noël ici.'],
+  jeuVote: ['Vote avec ta tête, pas avec tes vieilles rancunes. Ou l\'inverse.', 'Aucun recours possible. Même en pleurant.', 'Voter contre sa mère reste légal.', 'Choisis bien. Tu le reverras dimanche.', 'Un nom, une rancune.'],
+  jeuDuel: ['Le perdant paie les pizzas.', 'Deux suspects, une seule chaise.', 'Le plus nerveux a perdu d\'avance.', 'Regarde-les transpirer.'],
+  jeuFamille: ['Et il ne le savait même pas. C\'est presque triste.', 'La famille a parlé. Elle a surtout crié.', 'Il fera la vaisselle jusqu\'au printemps.', 'On l\'a toujours su. Enfin, depuis deux minutes.', 'Rayé de l\'album photo.', 'Même le chien avait un doute.'],
+  jeuCousin: ['Le crime parfait. Même lui n\'était pas au courant.', 'Bravo à tous pour cette enquête lamentable.', 'Il a mangé votre dessert et il est parti.', 'Vous l\'avez même resservi.', 'Il a pris les restes en partant.', 'Changez les serrures.'],
   essai: ['Si vous lisez ceci, c\'est que ça marche. Si vous ne lisez rien, on a un souci.']
 };
 export const VIDE = { cherche: ['Rien. Même pas une cabane.', 'Avec ces filtres, il reste la tente.', 'Le château à 12 € n\'est pas encore en vente.'], coeurs: ['Personne n\'a encore craqué. Soyez la première âme sensible.'], discussion: ['Silence de cathédrale. Quelqu\'un ose ?', 'On entend les mouches voler. Elles n\'ont pas d\'avis non plus.'] };
@@ -35,12 +37,17 @@ export function famille(s) { try { const x = typeof s === 'string' ? JSON.parse(
 export const nombre = () => [PRIVE.tous, ...PRIVE.pour.map(z => z?.m)].flatMap(m => Object.values(m || {})).flat().length;
 const bon = L => Array.isArray(L) ? L.filter(t => typeof t === 'string' && t.length < 220) : [];
 export const privees = (k, p) => { const n = plat(p); return [bon(PRIVE.pour.find(z => n && bon(z.n).some(m => n === m || n.startsWith(m + ' ') || n.startsWith(m + '-')))?.m?.[k]), bon(PRIVE.tous[k])]; };
+// Les blagues ajoutées depuis un profil : utilisées tout de suite, là où leur auteur l'a voulu, et plus souvent les premiers jours.
+export const LIEUX = { partout: 'Un peu partout', jeu: 'Dans le jeu', coeur: 'Sur un coup de cœur', message: 'Dans les messages' };
+const OU = { jeuCarte: ['jeu'], jeuEcrit: ['jeu'], jeuDuel: ['jeu'], jeuTuto: ['jeu'], accueil: ['partout'], coeur: ['partout', 'coeur'], commun: ['partout', 'coeur'], message: ['partout', 'message'], reponse: ['partout', 'message'], idee: ['partout'], jeuPret: ['jeu'], jeuAttente: ['partout', 'jeu'], jeuAvis: ['jeu'], jeuVote: ['partout', 'jeu'], jeuFamille: ['jeu'], jeuCousin: ['jeu'] };
+let AJOUTS = []; export function ajouts(L) { AJOUTS = L.filter(x => typeof x?.t === 'string' && x.t.trim() && x.t.length < 260); }
+const ajoutees = (k, p) => { const o = OU[k] || [], n = plat(p); return AJOUTS.filter(x => o.includes(x.ou || 'partout')).flatMap(x => x.q && plat(x.nom) === n ? [x.t, x.t] : [x.t]); };
 const remplir = (t, x) => t.replace(/\{(\w)\}/g, (_, k) => x[k] || '');
 // Tirage sans répétition : la liste entière passe avant qu'une phrase revienne.
-export function tirer(k, x = {}) { const [mi, tt] = privees(k, x.p), z = Math.random(), S = mi.length && z < .5 ? mi : tt.length && z < .75 ? tt : B[k] || [...mi, ...tt]; if (!S.length) return ''; const L = S.map((t, n) => [S === B[k] ? n : t.slice(0, 40), t]).filter(([, t]) => [...t.matchAll(/\{(\w)\}/g)].every(m => x[m[1]])); let vu = lu('h-' + k, []), R = L.filter(z => !vu.includes(z[0])); if (!R.length) { const d = vu.at(-1); vu = []; R = L.filter(z => z[0] !== d); if (!R.length) R = L; } const [n, t] = R[Math.floor(Math.random() * R.length)]; poser('h-' + k, [...vu, n]); return remplir(t, x); }
+export function tirer(k, x = {}) { const [mi, tt] = privees(k, x.p), aj = ajoutees(k, x.p), z = Math.random(), S = aj.length && Math.random() < (AJOUTS.some(y => Date.now() - y.quand < 7 * 864e5) ? .5 : .25) ? aj : mi.length && z < .5 ? mi : tt.length && z < .75 ? tt : B[k] || [...mi, ...tt]; if (!S.length) return ''; const L = S.map((t, n) => [S === B[k] ? n : t.slice(0, 40), t]).filter(([, t]) => [...t.matchAll(/\{(\w)\}/g)].every(m => x[m[1]])); let vu = lu('h-' + k, []), R = L.filter(z => !vu.includes(z[0])); if (!R.length) { const d = vu.at(-1); vu = []; R = L.filter(z => z[0] !== d); if (!R.length) R = L; } const [n, t] = R[Math.floor(Math.random() * R.length)]; poser('h-' + k, [...vu, n]); return remplir(t, x); }
 export const moment = (h = new Date().getHours()) => h < 5 || h >= 23 ? 'nuit' : h < 11 ? 'matin' : h < 18 ? 'jour' : 'soir';
 // La phrase d'accueil change chaque jour, pas à chaque clic.
-export function accueil(p) { const [mi, tt] = privees('accueil', p), L = [...ACC[moment()], ...mi, ...mi, ...tt], j = Math.floor(Date.now() / 864e5); return remplir(L[j % L.length], { p }).replace(/, \./, '.'); }
+export function accueil(p) { const [mi, tt] = privees('accueil', p), L = [...ACC[moment()], ...mi, ...mi, ...tt, ...ajoutees('accueil', p)], j = Math.floor(Date.now() / 864e5); return remplir(L[j % L.length], { p }).replace(/, \./, '.'); }
 export const vide = k => { const L = VIDE[k]; return actif() ? L[Math.floor(Date.now() / 36e5) % L.length] : ''; };
 // Le petit nuage : il monte depuis l'endroit touché, reste le temps d'être lu, puis s'efface. Il ne bloque aucun bouton.
 let nuage, dernier = 0;
