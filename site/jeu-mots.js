@@ -4,7 +4,6 @@ const D = `
 La baleine~Le requin~Un seul des deux mérite une musique qui fait peur.
 Batman~Zorro~Deux hommes masqués qui sortent la nuit. Leurs mères s'inquiètent.
 Batman~Dracula~Une cape, la nuit, et aucune vie sociale.
-Superman~Le Père Noël~Les deux volent en rouge. Un seul vous juge toute l'année.
 Tintin~Sherlock Holmes
 Harry Potter~Le magicien~Un seul des deux a fait des études.
 Voldemort~Le serpent~Même absence de nez.
@@ -12,7 +11,6 @@ Mickey~La souris#animal~L'un a son château. L'autre a votre placard.
 Mario~Le plombier~Un seul des deux vient quand on l'appelle.
 Sonic~Le hérisson~Le même, mais bien dans ses baskets.
 Zorro~Le pirate
-James Bond~Le notaire~Même costume. Pas les mêmes week-ends.
 King Kong~Le gorille
 Godzilla~Le lézard~Une simple question d'échelle.
 Le Père Noël~Le facteur~Les deux passent chez tout le monde. Un seul a droit au petit verre.
@@ -34,22 +32,17 @@ Le cheval~La moto
 La poule~L'œuf~Lequel était là en premier ? L'imposteur.
 Le canard#animal~Le canard#journal
 La girafe~La tour Eiffel~Vues d'en bas, c'est exactement pareil.
-Le moustique~Le réveil~Même bruit, même heure, même envie de l'écraser.
 L'escargot~La caravane~Lent, avec la maison sur le dos.
 La tortue~Le lapin~Le plus lent a quand même été accusé.
 Le hérisson~Le cactus~Ça pique, mais on les aime.
 Le pingouin~Le notaire~Même costume. Même démarche.
-Le hibou~Le réveil~Aucun des deux ne vous laisse dormir.
 La raclette~Le barbecue~Une question de saison. Et de cholestérol.
 Le couscous~La paella~Aucune des deux grands-mères ne pardonnera la comparaison.
 Les crêpes~La pizza~Rond, plat, et il en reste toujours une ratée.
 Les pâtes~Le riz~Il reste toujours trop de l'un, et jamais assez de l'autre.
 Le miel~La moutarde~On ne se trompe qu'une fois.
-L'ananas~La pizza~Le sujet qui a séparé plus de couples qu'Ikea.
-Le café~Le réveil~Un seul des deux se fait pardonner.
 Le champagne~Le vin~Tout dépend de qui paie.
 La tour Eiffel~La statue de la Liberté
-Disneyland~L'aéroport~Trois heures de queue pour dix minutes en l'air.
 La plage~La piscine~Dans les deux, quelqu'un a fait pipi.
 Le désert~La plage~C'est une plage, mais avec une très longue marche.
 L'école~La prison~Certains ont mis du temps à voir la différence.
@@ -57,7 +50,6 @@ L'hôpital~L'hôtel~Dans l'un, on vous réveille à 6 h. Dans l'autre aussi.
 Le camping~La prison~Lit dur, douche commune, et on compte les jours.
 Le camping~L'hôtel~Une seule de ces options abîme un couple.
 Le cimetière~La bibliothèque~On y chuchote, et personne ne répond.
-L'église~Le cinéma~On s'assoit, on se tait, quelqu'un ronfle.
 Paris~Marseille~Débat clos. Non, il n'est pas clos.
 New York~Las Vegas
 Las Vegas~Le loto~On sait comment ça finit.
@@ -117,7 +109,6 @@ Le jaguar#animal~La Jaguar#voiture~Les deux boivent beaucoup.
 Mars#planète~Le Mars#chocolat~Un seul des deux est habitable par tonton.
 Au champ#agriculture~Auchan#magasin~Dans les deux cas, on revient avec des poireaux.
 L'escargot~La tortue
-Le football~L'église~On chante, on prie, et le dimanche est pris.
 Le poker~La belote~Un seul se joue en silence.
 Batman~Superman~Une cape chacun. Un seul met son slip par-dessus.
 Astérix~Obélix~Il n'est pas gros, il est juste imposteur.
@@ -192,6 +183,88 @@ Le judo~La boxe
 Le Monopoly~Le Scrabble~Un seul a déjà provoqué un divorce.
 Les échecs~Les dames
 La pluie~La neige
+Spider-Man~Batman~L'un a les murs, l'autre a les moyens.
+Superman~Spider-Man~Tous les deux en collants. Et personne ne dit rien.
+Peter Pan~Robin des Bois~Même chapeau vert, même fournisseur.
+Tarzan~Mowgli~Un slip pour deux.
+Blanche-Neige~Cendrillon~Dans les deux cas, c'est elle qui fait le ménage.
+Harry Potter~Gandalf~Un bâton, une barbe. Ou une cicatrice.
+Gandalf~Le Père Noël~Barbe blanche, arrive quand il veut, repart sans dire au revoir.
+Dark Vador~Voldemort~Aucun des deux n'est invité à Noël.
+Mario~Sonic
+Pikachu~Mario
+Les Schtroumpfs~Avatar~Bleus tous les deux. Une question de taille.
+Les Simpson~Bob l'éponge~Jaunes tous les deux. Un seul est carré.
+Titeuf~Tintin~Tout se joue dans la mèche.
+Titeuf~Gaston Lagaffe
+Lucky Luke~Zorro
+Lucky Luke~Astérix
+Nemo~Les dents de la mer~Deux films avec un poisson. Un seul se regarde avec les petits.
+Titanic~Les dents de la mer~Morale : restez sur la plage.
+Le Petit Chaperon rouge~Blanche-Neige~Leçon commune : n'acceptez rien des inconnus.
+Toy Story~Les Playmobil
+Rocky~La boxe
+Star Wars~Avatar
+E.T.~Avatar
+Stranger Things~E.T.~Des enfants à vélo et des parents qui ne voient rien.
+Retour vers le futur~Star Wars
+Intouchables~Bienvenue chez les Ch'tis
+Le Dîner de cons~Les Visiteurs~Okay ! Enfin, on se comprend.
+Les Bronzés~Camping
+Le Père Noël est une ordure~Les Bronzés~La même bande. C'est cela, oui.
+Questions pour un champion~Fort Boyard~Dans les deux, papi répond avant le candidat.
+Friends~Plus belle la vie
+Céline Dion~Édith Piaf~Une seule a coulé avec le bateau. Enfin, sa chanson.
+Édith Piaf~Johnny Hallyday
+Marilyn Monroe~Elvis Presley
+Cléopâtre~Jeanne d'Arc
+Napoléon~Christophe Colomb~L'un s'est trompé de continent, l'autre de saison.
+Picasso~Van Gogh~À eux deux, il manque une oreille et tout est de travers.
+Mbappé~Neymar
+Messi~Neymar
+Barbie~Cendrillon~Une chaussure perdue, dans les deux cas.
+Lyon~Marseille
+Nice~Barcelone
+Le Louvre~Versailles
+Le Louvre~Les pyramides~Une des deux a un vestiaire.
+Lourdes~Le Mont-Saint-Michel
+Le Canada~La Russie
+Le Maroc~L'Égypte
+Renault~Peugeot~La vraie politique, en famille, c'est ça.
+Lamborghini~Ferrari
+La quiche~La pizza
+La quiche~La tarte aux pommes
+Le citron~L'orange
+Le melon~La pastèque
+Le Nutella~La confiture
+La mayonnaise~La moutarde
+Le beurre~Le fromage
+Les chips~Les frites
+L'huître~La moule#fruit de mer
+Le chameau~Le cheval
+La mouche~Le moustique
+Le papillon~La mouche
+La limace~L'escargot~Une des deux n'a pas fini de payer la maison.
+Le zèbre~Le cheval~L'un des deux est resté en pyjama.
+Le rhinocéros~L'éléphant
+Le tigre~Le chat
+Le cochon~Le sanglier~Le même, avec moins de bonnes manières.
+Le perroquet~Le pigeon
+Le marteau~Le tournevis
+La fourchette~Le couteau
+La clé~Le cadenas
+Le camion~Le bus
+Pâques~Noël
+La galette des rois~La bûche#gâteau
+Le Tour de France~Les Jeux olympiques
+Le golf~La pétanque~Même sport. Pas le même apéritif.
+Le piano~La guitare
+Le cache-cache~La marelle
+L'électricien~Le plombier~Ils passent tous les deux entre 8 h et 18 h.
+Le maçon~Le plombier
+La tulipe~La rose
+L'orage~Le volcan
+La tente~La caravane
 `;
 // Autres façons d'écrire un mot, acceptées quand on le devine.
 const A = {"Dark Vador":["vador"],"Le Père Noël":["pere noel"],"Sherlock Holmes":["sherlock"],"La Reine des neiges":["elsa"],"Gaston Lagaffe":["gaston"],"Zidane":["zinedine zidane"],"Mbappé":["kylian mbappe"],"Charlie Chaplin":["charlot"],"Johnny Hallyday":["johnny"],"Elvis Presley":["elvis"],"La tour Eiffel":["eiffel"],"Disneyland":["disney"],"Versailles":["chateau de versailles"],"Les crêpes":["crepe"],"Les frites":["frite"],"Le hamburger":["burger"],"Les pâtes":["spaghetti"],"Le coca":["coca cola"],"L'huître":["huitres"],"Le hibou":["chouette"],"Star Wars":["la guerre des etoiles"],"La télévision":["tele"],"Le frigo":["refrigerateur"],"La clé":["cle"],"Un mariage":["mariage"],"Un anniversaire":["anniversaire"],"Le Nouvel An":["jour de l an"],"Le médecin":["docteur"],"Le professeur":["prof"],"Le football":["foot"],"La pétanque":["boules"],"McDonald's":["mcdo","mac do","macdonald"],"L'OM":["olympique de marseille","marseille"],"Le PSG":["paris saint germain","paris"],"Cristiano Ronaldo":["cr7","ronaldo"],"Messi":["lionel messi"],"Neymar":["neymar jr"],"Le Pepsi":["pepsi cola"],"L'ordinateur":["ordi","pc","ordinateur portable"],"Les Lego":["lego"],"Le shampoing":["shampooing"],"Un enterrement":["obseques","funerailles"],"Le ping-pong":["tennis de table","ping pong"],"Le patinage":["patin","patins a glace","patinoire"],"La pharmacie":["pharmacien"],"Le pain au chocolat":["chocolatine"],"Les pantoufles":["chaussons","charentaises"],"Le sac à dos":["sac"],"L'ampoule":["lampe"],"Le lapin de Pâques":["lapin"],"Frankenstein":["le monstre de frankenstein"],"Van Gogh":["vincent van gogh"]};

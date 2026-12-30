@@ -1,6 +1,6 @@
 // Notifications sur le téléphone : gratuites, sans compte ni application à installer.
 // Le navigateur s'abonne auprès de ntfy.sh, qui ne transporte que des messages chiffrés : seule la famille a la clé.
-import { famille as F, ecrire } from './famille.js?v=27';
+import { famille as F, ecrire } from './famille.js?v=28';
 const NTFY = 'https://ntfy.sh', CLE_PUB = 'BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';
 export const NOUVELLES = 'mf-nouvelles-calaveraaa54-7k2q9x';
 export const CAT = { nouvelles: ['Nouvelles maisons', 'Une annonce qui répond à nos critères'], messages: ['Messages', 'Quelqu\'un écrit, répond ou aime votre message'], commun: ['Coups de cœur communs', 'Vous êtes plusieurs à aimer la même maison'], coeurs: ['Coups de cœur de chacun', 'Quelqu\'un aime une maison'], offres: ['Maisons proposées', 'Une annonce ajoutée par la famille'], jeux: ['Les jeux', 'Quand c\'est à toi de jouer, et où en est la partie'] };
