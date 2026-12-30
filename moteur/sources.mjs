@@ -62,6 +62,9 @@ export function sources(deps) {
   local('87', lbi('reactive', 'Réactive Immo', 'https://www.reactive-immo.fr', 'Le Dorat'), { ...seo('manon', 'Les Clefs de Manon', 'https://www.lesclefsdemanon.com/achat', /\/bien\/\d+-/), prixListe: false, ville: 'Bessines-sur-Gartempe', maxPages: 1 }, cello('aln', 'ALN Immobilier', 'https://alnimmobilier.fr', 'ventes', 'Saint-Yrieix-la-Perche'));
   local('23', { ...lbi('cendrillon', 'Cendrillon Immobilier', 'https://www.cendrillonimmobilier.com', 'Bourganeuf'), maxPages: 20 }, lbi('naudon', 'Agence Naudon', 'https://www.naudon-immobilier.fr', 'La Souterraine'));
   local('03', { ...lbi('fch', 'FCH Immobilier', 'https://www.fchimmobilier.com', 'Bellerive-sur-Allier'), pages: n => `https://www.fchimmobilier.com/vente/maisons/${n}`, re: /\/vente\/03-allier\/[^/]+\/1-maison\/(?:t\d+\/)?\d+-/, commune: /\/vente\/03-allier\/\d+-([^/]+)\// });
+  // La liste de cette agence associe parfois un prix à la mauvaise maison : seul le prix de la fiche compte.
+  local('63', { id: 'faure', nom: "L'Agence Christophe Faure", type: 'agence', ville: 'Thiers', pages: n => `https://www.lagence-christophe-faure.com/vente/${n}`, re: /\/vente\/\d+-[^/]+\/(?:maison|villa|propriete|ferme|longere)\/\d+-/, commune: /\/vente\/\d+-([^/]+)\//, prixListe: false, maxPages: 12 });
+  for (const d of ['03', '63', '23', '19']) local(d, { id: 'expertimo-' + d, nom: 'Expertimo', type: 'réseau', pages: n => `https://www.expertimo.com/achat-immobilier/${DEP[d].s}${n > 1 ? '/page/' + n : ''}`, re: /\/achat-immobilier\/annonce\/\d+-(?:maison|villa|propriete|ferme|longere)/, commune: /-pieces?-(.+)$/, prixListe: false, maxPages: 8 });
   local('19', { ...seo('laforet-brive', 'Laforêt Brive', 'https://www.laforet.com/agence-immobiliere/brive/acheter', /\/acheter\/[^/]+\/maison-/), ville: 'Brive-la-Gaillarde', maxPages: 8 });
   return L;
 }
