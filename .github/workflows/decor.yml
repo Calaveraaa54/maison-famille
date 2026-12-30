@@ -13,65 +13,22 @@ jobs:
         with: { node-version: 24 }
       - run: |
           cat > essai0.mjs <<'FINESSAI'
-          import { page } from './moteur/reseau.mjs';
-          const U = `https://nestenn.com/correze
-          https://nestenn.com/puy-de-dome
-          https://nestenn.com/creuse
-          https://www.leggett-immo.com/
-          https://www.leggett-immo.com/acheter-vendre-une-maison/limousin
-          https://www.green-acres.fr/immobilier/puy-de-dome
-          https://www.green-acres.fr/property-for-sale/puy-de-dome
-          https://www.squarehabitat.fr/
-          https://www.squarehabitat.fr/annonces/achat/maison/puy-de-dome-63
-          https://www.immonot.com/immobilier/achat/maison/departement-puy-de-dome.html
-          https://www.immonot.com/achat-maison-puy-de-dome.html
-          https://www.immonot.com/
-          https://www.arthurimmo.com/immobilier/pays/achat/bien-maison/france.htm
-          https://www.arthurimmo.com/immobilier/departement/achat/bien-maison/puy-de-dome-63.htm
-          https://www.megagence.com/
-          https://www.megagence.com/maison-a-vendre/puy-de-dome
-          https://www.weiss-immobilier.fr/
-          https://www.weiss-immo.com/
-          https://www.weissimmo.fr/
-          https://www.lagence-christophe-faure.com/
-          https://www.advenier-immobilier.com/
-          https://www.advenier-immobilier.fr/
-          https://www.3gimmobilier.com/
-          https://www.proprietes-privees.com/
-          https://www.proprietes-privees.com/achat/maison/puy-de-dome
-          https://www.2aimmo.fr/
-          https://www.contactimmo63.fr/
-          https://www.contact-immo63.fr/
-          https://www.iv-immobilier.com/
-          https://www.auvergne-properties.com/
-          https://www.immoboulevard.com/fr
-          https://www.bskimmobilier.com/
-          https://www.dr-house-immo.com/
-          https://www.kellerwilliams.fr/
-          https://www.expertimo.com/
-          https://www.noovimo.fr/
-          https://www.lafourmi-immo.com/
-          https://www.sextantfrance.fr/
-          https://www.sextantproperties.com/
-          https://www.ma-propriete.fr/
-          https://www.maison-a-vendre.com/
-          https://www.annonces-immobilieres-gratuites.fr/
-          https://www.immobilier-sans-frais.fr/
-          https://www.vivastreet.com/immobilier-maison-vente/puy-de-dome-63
-          https://www.zimo.fr/annonces/immobilier/vente/maison/pontgibaud-63230
-          https://www.immo-diffusion.fr/fr/france/vente/maison
-          https://www.immo-diffusion.fr/
-          https://www.safer.fr/
-          https://www.proprietes-rurales.com/
-          https://www.stephanegoutaudier.com/
-          https://www.lapalissimmo.fr/
-          https://www.massifimmobilier.fr/
-          https://www.massif-immobilier.fr/`.split('\n');
-          const un = async u => { let r; try { r = await page(u, 300); } catch (e) { return console.log('ERR', u, String(e.message || e).slice(0, 70)); } const h = r?.html ?? r?.texte ?? r?.corps ?? (typeof r === 'string' ? r : ''); const G = new Map(); for (const m of h.matchAll(/href="([^"#]+)"/g)) { const k = m[1].replace(/^https?:\/\/[^/]+/, '').replace(/[?&].*/, q => q.slice(0, 40)).replace(/\d+/g, 'N').split('/').map(x => x.length > 34 ? x.slice(0, 14) + '~' : x).join('/'); const g = G.get(k) || [0, m[1]]; g[0]++; G.set(k, g); }
-            const I = [...G].filter(([k]) => /maison|vente|vendre|achat|annonce|bien|immobilier|property|propri/i.test(k)).sort((a, b) => b[1][0] - a[1][0]).slice(0, 9); console.log('\nOK', u, r?.statut ?? '', h.length, (h.match(/<title[^>]*>([^<]{0,90})/) || [])[1]?.trim(), '€:' + (h.match(/\d[\d\s\u00a0\u202f.]{3,}(?:€|&euro;)/g) || []).length); for (const [, g] of I) console.log('   ', g[0], g[1].slice(0, 150)); };
-          for (let i = 0; i < U.length; i += 9) await Promise.all(U.slice(i, i + 9).map(un));
+          import { page } from './moteur/reseau.mjs'; import { lireFiche, lireListe } from './moteur/lecture.mjs';
+          const T = [
+           ['mav', ['https://www.maison-a-vendre.com/achat-maison-ancienne/puy-de-dome-63', 'https://www.maison-a-vendre.com/achat-maison-ancienne/puy-de-dome-63?page=2', 'https://www.maison-a-vendre.com/achat-maison-ancienne/puy-de-dome-63/2', 'https://www.maison-a-vendre.com/achat-maison-ancienne/puy-de-dome-63/thiers-63300'], /achat-maison-ancienne\/[^/]+\/[^/]+-\d{5}\/\d+$/],
+           ['faure', ['https://www.lagence-christophe-faure.com/vente/1', 'https://www.lagence-christophe-faure.com/vente/2'], /\/vente\/\d+-[^/]+\/maison\/\d+/],
+           ['nest', ['https://nestenn.com/correze', 'https://nestenn.com/vente/maison/puy-de-dome-63', 'https://nestenn.com/vente/maison/la-courtine-23100', 'https://nestenn.com/vente/maison/clermont-ferrand-63000', 'https://nestenn.com/vente/maison/ussel-19200'], /maison-.*-ref-\d+/],
+           ['ga', ['https://www.green-acres.fr/immobilier/puy-de-dome', 'https://www.green-acres.fr/immobilier/puy-de-dome?p_n=2'], /\/(?:fr\/)?(?:properties|propri[^/]*|annonce[^/]*|immobilier)\/[^"]*\d+[a-z0-9]*\.htm/],
+           ['mega', ['https://www.megagence.com/acheter/maison-appartement-terrain-immeuble-commerce-stationnement/auvergne-rhone-alpes/', 'https://www.megagence.com/acheter/maison/auvergne-rhone-alpes/puy-de-dome/'], /annonces\/achat\/maison\/[^/]+-\d{5}\/\d+/],
+           ['sq', ['https://www.squarehabitat.fr/achat/maison', 'https://www.squarehabitat.fr/achat/maison/puy-de-dome-63', 'https://www.squarehabitat.fr/achat/maison/puy-de-dome'], /\/achat\/maison\/.*\d/],
+           ['bvd', ['https://www.immoboulevard.com/fr/recherche?search_property_region=15'], /\/fr\/propriete\/\d+/],
+           ['exp', ['https://www.expertimo.com/achat-immobilier/puy-de-dome', 'https://www.expertimo.com/achat-immobilier/maison/puy-de-dome'], /achat-immobilier\/.*\d{3,}/],
+           ['imn', ['https://www.immonot.com/immobilier-notaire/annonces/Cdep_63/achat-maison-a-vendre-puy-de-dome.html', 'https://www.immonot.com/achat-maison-puy-de-dome-63.html'], /detail\/.*achat-maison.*-(63|23|03)\d{3}-/],
+          ];
+          await Promise.all(T.map(async ([k, P, re]) => { let u0; const o = []; for (const u of P) { let r; try { r = await page(u, 1200); } catch (e) { o.push('ERR ' + u + ' ' + e.message); continue; } const L = [...new Set([...r.texte.matchAll(/href="([^"#]+)"/g)].map(m => { try { return new URL(m[1].replace(/&amp;/g, '&'), r.url || u).href; } catch { return ''; } }))], A = L.filter(x => re.test(x)); o.push(`${u} ${r.statut} ${(r.texte.match(/<title[^>]*>([^<]{0,90})/) || [])[1]?.trim()} liens:${A.length} ex:${A.slice(0, 3).join(' ')}`); o.push('   suite: ' + L.filter(x => /page|p_n|\/\d+$|puy-de-dome|departement/i.test(x) && !re.test(x)).slice(0, 7).join(' ')); if (k === 'ga' && !A.length) o.push('   ' + [...new Set(r.texte.match(/data-[a-z-]*(?:url|href|id)="[^"]{5,120}"/g) || [])].slice(0, 6).join(' ')); if (A.length && !u0) { u0 = A[0]; try { const l = lireListe(r.texte, u, re); o.push('   liste ' + (Array.isArray(l) ? l.length : [...(l?.keys?.() || [])].length) + ' ' + JSON.stringify(Array.isArray(l) ? l[0] : [...l][0]).slice(0, 300)); } catch (e) { o.push('   liste ' + e.message); } } }
+           if (u0) try { const r = await page(u0, 1200), f = lireFiche(r.texte, u0); o.push('   FICHE ' + u0 + ' ' + r.statut + ' ' + JSON.stringify({ ...f, texte: (f.texte || '').slice(0, 260), photos: [f.photos?.length, f.photos?.[0]] }).slice(0, 1100)); } catch (e) { o.push('   FICHE ' + e.message); } console.log('\n== ' + k + '\n' + o.join('\n')); }));
           FINESSAI
           node essai0.mjs  2>&1 | tail -400 | tee /tmp/journal.txt || true
           mkdir -p /tmp/o; cp /tmp/journal.txt /tmp/o/
           git config user.name atelier; git config user.email atelier@example.invalid
-          git checkout -q --orphan atelier-sites; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "sites 2"; git push -qf origin atelier-sites
+          git checkout -q --orphan atelier-sites; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "sites 3"; git push -qf origin atelier-sites
