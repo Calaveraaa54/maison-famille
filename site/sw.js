@@ -14,8 +14,8 @@ async function nouvelles() {
 }
 self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', e => e.waitUntil((async () => {
-  let o = { t: 'Notre maison', c: 'Du nouveau dans l\'application.', u: '', s: 'maison' };
-  try { const j = e.data.json(); if (j.event === 'subscription_expiring') o = { t: 'Notre maison', c: 'Ouvrez l\'application pour continuer à recevoir les alertes.', u: '', s: 'renouveler' }; else o = j.message.topic === await lire('nouvelles') ? await nouvelles() : await dechiffrer(j.message.message); } catch { }
+  let o = { t: 'Projet en famille', c: 'Du nouveau dans l\'application.', u: '', s: 'maison' };
+  try { const j = e.data.json(); if (j.event === 'subscription_expiring') o = { t: 'Projet en famille', c: 'Ouvrez l\'application pour continuer à recevoir les alertes.', u: '', s: 'renouveler' }; else o = j.message.topic === await lire('nouvelles') ? await nouvelles() : await dechiffrer(j.message.message); } catch { }
   await self.registration.showNotification(o.t, { body: o.c, icon: 'icone-192.png', badge: 'icone-badge.png', tag: o.s, renotify: !o.muet, silent: !!o.muet, lang: 'fr', data: { u: o.u }, ...(o.img ? { image: o.img } : {}) }); try { await self.navigator.setAppBadge?.(); } catch { }
 })()));
 self.addEventListener('notificationclick', e => { e.notification.close(); const u = e.notification.data?.u || ''; e.waitUntil((async () => { const C = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), c = C.find(x => x.url.startsWith(self.registration.scope)); if (c) { await c.focus().catch(() => { }); c.postMessage({ u }); } else await self.clients.openWindow('./' + u); })()); });

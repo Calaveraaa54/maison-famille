@@ -1,9 +1,9 @@
 // Notifications sur le téléphone : gratuites, sans compte ni application à installer.
 // Le navigateur s'abonne auprès de ntfy.sh, qui ne transporte que des messages chiffrés : seule la famille a la clé.
-import { famille as F, ecrire } from './famille.js?v=21';
+import { famille as F, ecrire } from './famille.js?v=22';
 const NTFY = 'https://ntfy.sh', CLE_PUB = 'BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';
 export const NOUVELLES = 'mf-nouvelles-calaveraaa54-7k2q9x';
-export const CAT = { nouvelles: ['Nouvelles maisons', 'Une annonce qui répond à nos critères'], messages: ['Messages', 'Quelqu\'un écrit, répond ou aime votre message'], commun: ['Coups de cœur communs', 'Vous êtes plusieurs à aimer la même maison'], coeurs: ['Coups de cœur de chacun', 'Quelqu\'un aime une maison'], offres: ['Maisons proposées', 'Une annonce ajoutée par la famille'] };
+export const CAT = { nouvelles: ['Nouvelles maisons', 'Une annonce qui répond à nos critères'], messages: ['Messages', 'Quelqu\'un écrit, répond ou aime votre message'], commun: ['Coups de cœur communs', 'Vous êtes plusieurs à aimer la même maison'], coeurs: ['Coups de cœur de chacun', 'Quelqu\'un aime une maison'], offres: ['Maisons proposées', 'Une annonce ajoutée par la famille'], jeux: ['Les jeux', 'Quand c\'est à toi de jouer, et où en est la partie'] };
 const enc = new TextEncoder(), sha = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s))), hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join(''), b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
 const sujet = async k => 'mf' + hex(await sha(`${F.code}|alertes|${k}`)).slice(0, 44), cle = async () => await sha(`${F.code}|cle-alertes`);
 const bd = () => new Promise((ok, ko) => { const r = indexedDB.open('maison', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
@@ -28,7 +28,7 @@ export async function activer(moi) { const p = await Notification.requestPermiss
 export async function regler(moi, c, on) { ecrire(`cache/${moi}/al-${c}`, on ? Date.now() : null); if (etat() === 'oui' && c === 'nouvelles') await abonner(moi); }
 export async function couper() { const a = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription(); if (a) { await fetch(NTFY + '/v1/webpush', { method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: a.endpoint }) }).catch(() => { }); await a.unsubscribe(); } mettre('alertes', null); }
 // L'abonnement expire s'il n'est pas renouvelé : fait tout seul à l'ouverture, une fois par jour.
-export async function entretenir(moi) { try { if (etat() === 'oui' && (Date.now() - (+lu('alertesT') || 0) > 864e5 || lu('alertesQui') !== moi)) await abonner(moi); } catch { } }
+export async function entretenir(moi) { try { if (etat() === 'oui' && !lu('al-jeux')) { mettre('al-jeux', '1'); ecrire(`cache/${moi}/al-jeux`, Date.now()); } if (etat() === 'oui' && (Date.now() - (+lu('alertesT') || 0) > 864e5 || lu('alertesQui') !== moi)) await abonner(moi); } catch { } }
 async function chiffrer(o) { const iv = crypto.getRandomValues(new Uint8Array(12)), k = await crypto.subtle.importKey('raw', await cle(), 'AES-GCM', false, ['encrypt']), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, enc.encode(JSON.stringify(o)))); return b64(Uint8Array.from([...iv, ...c])); }
 async function poster(topic, o) { for (let n = 0; n < 2; n++) try { const r = await fetch(NTFY + '/', { method: 'POST', keepalive: true, body: JSON.stringify({ topic, message: await chiffrer(o) }) }); if (r.ok) return true; } catch { await new Promise(f => setTimeout(f, 2500)); } return false; }
 // À chaque personne qui a choisi cette sorte d'alerte, et à elle seulement.
