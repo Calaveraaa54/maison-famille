@@ -1,0 +1,47 @@
+base.json
+communes.json
+marche-08.json
+marche-12.json
+marche-16.json
+marche-22.json
+marche-24.json
+marche-29.json
+marche-32.json
+marche-36.json
+Cote calculée sur 3441 maisons
+Zones protégées : communes lues 1
+Contrôle avant publication : {"Budget rouge sans raison écrite":25,"Dépendance citée mais non reconnue":8,"Travaux chiffrés sans raison":31,"surface très loin du tableau du site":1,"Trop de chambres pour la surface":2} retirées 0
+Registre officiel des DPE : 0 recherches, 0 maisons identifiées, 0 échecs
+{
+  suivies: 22089,
+  analysees: 3694,
+  uniques: 3631,
+  pepites: 7,
+  etudier: 238,
+  moyennes: 928,
+  raisonsEcart: {
+    'Terrain trop petit': 1787,
+    'Maison mitoyenne': 419,
+    'En ville ou en centre-bourg': 408,
+    'Prix supérieur à 150 000 €': 57,
+    'Trop de travaux par rapport au budget': 273,
+    'Beaucoup trop petite': 302,
+    'Vente en viager': 18,
+    'Déjà vendue ou sous compromis': 15,
+    'Route ou nuisance sonore signalée': 18,
+    'Grange ou bâtiment nu, pas une maison': 63
+  },
+  controle: { verifiees: 1335, corrigees: 67, retirees: 0 },
+  photosVues: 0
+}
+À annoncer : 0
+{
+  'trop cher avec travaux': 598,
+  terrain: 309,
+  'prix, photos ou défaut bloquant': 177,
+  'autre critère': 94,
+  'dépendance': 75,
+  'commune incertaine': 33,
+  'trop de points inconnus': 26
+}
+Analysées 1335 retenues 23 Bouhy (58) 50000+21000 6/7 ; Villefranche-de-Panat (12) 80000+7000 5/7 ; La Celle-sur-Nièvre (58) 50000+6000 5/7 ; Lamarche (88) 65000+19000 5/7 ; Corbenay (70) 76000+23000 5/7 ; Hannappes (08) 80000+14000 5/7 ; Haute-Amance (52) 65000+22000 5/7 ; Moyon Villages (50) 29900+41000 5/7 ; Vijon (36) 45000+null 5/7 ; Allichamps (52) 53600+null 5/7 ; Paulnay (36) 79950+17000 4/7 ; La Croix-aux-Mines (88) 59900+21000 4/7 ; Charny Orée de Puisaye (89) 45000+43000 4/7 ; Feuillade (16) 49000+null 4/7 ; Bessac (16) 58000+null 4/7 ; Adriers (86) 39900+null 4/7 ; Cirières (79) 54000+null 4/7 ; Reynel (52) 78000+null 4/7 ; Villaines-la-Juhel (53) 53000+null 4/7 ; Compolibat (12) 64900+null 4/7 ; Riscle (32) 85000+null 4/7 ; Châtillon-sur-Indre (36) 77000+null 4/7 ; Lignières-Orgères (53) 47970+null 4/7
