@@ -15,9 +15,9 @@ jobs:
       - run: |
           rm -rf moteur site config.json; tar -xJf moteur.tar.xz
           node moteur/reve.mjs preparer
-          (cd reve && ls donnees | head; node ../moteur/veille.mjs --suite --minutes=90 --fiches=6000) 2>&1 | tee journal.txt | tail -5
+          (cd reve && ls donnees | head; node ../moteur/veille.mjs --hors-ligne) 2>&1 | tee journal.txt | tail -5
           node moteur/reve.mjs choisir | tee -a journal.txt
           mkdir -p /tmp/s; cp journal.txt /tmp/s/; cp site/reve.json /tmp/s/ || true
           git config user.name atelier; git config user.email atelier@example.invalid
           rm -rf moteur site reve/tmp; git checkout --orphan atelier-reve; git rm -rfq --cached .; cp /tmp/s/* .; git add journal.txt reve.json || git add journal.txt; git commit -qm "Essai"; git push -qf origin atelier-reve
-# suite 2
+# suite 3
