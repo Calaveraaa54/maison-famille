@@ -1,6 +1,6 @@
 // Tous les filtres au même endroit : une règle par filtre, la même pour la liste, la carte et les nombres affichés à côté de chaque choix.
 // Règle commune : une valeur que l'annonce ne donne pas ne passe jamais un filtre qui la demande. Deux valeurs annoncées (« 3 ou 4 chambres ») : la plus favorable suffit, la carte montre les deux.
-import { surLbc } from './melange.js?v=41';
+import { surLbc } from './melange.js?v=42';
 const n0 = v => +v || 0, haut = (f, k) => Math.max(f?.[k + 'Haut'] || 0, f?.[k] || 0), oui = (a, id) => (a.criteres || []).some(c => c.id === id && c.etat === 'oui');
 export const prixDe = a => a.couts?.prix ? a.couts.prix + (a.couts.agence && (a.couts.frais === 1 || a.couts.frais?.etat === 'ensus') ? a.couts.agence : 0) : null;
 export const travauxDe = a => a.travaux?.bas != null && a.travaux.haut != null ? (a.travaux.bas + a.travaux.haut) / 2 : null;
@@ -14,7 +14,9 @@ export function routeVoisine(a, L) { if (a.trajets?.length || !a.lat) return a; 
 const mitoyenne = a => (a.redhibitoires || []).includes('Maison mitoyenne') || a.ciel?.s && a.ciel.c === 'oui';
 export const joursDe = a => a.o?.t ? (Date.now() - a.o.t) / 864e5 : a.age && !a.age.inconnu ? a.age.jours : null;
 // Les cases à cocher : chacune dit exactement ce qu'elle vérifie.
+let dejaOuverte = () => false; export const reglerVues = f => { dejaOuverte = f; };
 export const CASES = {
+  jamais: a => !dejaOuverte(a.id),
   espace: a => oui(a, 'espace'), combles: a => !!a.faits?.combles, rdc: a => oui(a, 'rdc'),
   dependance: a => oui(a, 'dependance'), calme: a => oui(a, 'calme'), trajet: a => oui(a, 'trajet'),
   isolement: a => a.ciel?.s && a.ciel.v != null ? a.ciel.v >= 50 && (oui(a, 'isolement') || a.ciel.v >= 100) : oui(a, 'isolement') || !!a.ciel?.s && a.ciel.v == null,
