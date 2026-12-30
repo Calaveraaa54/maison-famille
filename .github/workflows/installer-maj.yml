@@ -16,9 +16,9 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp envoi/code.tar.xz app.tar.xz
-          echo "d4dba24116ab7595133b8834093fa6f8693706dabcbb347efd33d94aa94d5027  app.tar.xz" | sha256sum -c
+          echo "d06566eec25caf8370cac2821aac9522192931b7e62b897d76163f2aa92d2736  app.tar.xz" | sha256sum -c
           mkdir neuf; tar -xJf app.tar.xz -C neuf
-          mkdir -p neuf/site/jeu/mots; for t in envoi/photos-*.tar; do tar -xf "$t" -C neuf/site/jeu/mots; done
+          mkdir -p neuf/site/jeu/mots; for t in envoi/duos-*.tar; do tar -xf "$t" -C neuf/site/jeu/mots; done
           cd site-en-ligne; git rev-parse HEAD
           # Le code est remplacé, les annonces en ligne restent celles du robot.
           mkdir ../garde; cp -r site/data ../garde/data; [ -f site/reve.json ] && cp site/reve.json ../garde/ || true
