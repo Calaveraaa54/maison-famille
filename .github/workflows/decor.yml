@@ -13,14 +13,65 @@ jobs:
         with: { node-version: 24 }
       - run: |
           cat > essai0.mjs <<'FINESSAI'
-          import { page } from './moteur/reseau.mjs'; import fs from 'node:fs'; fs.mkdirSync('/tmp/o', { recursive: true });
-          const T0 = Date.now(), D = JSON.parse(fs.readFileSync('site/data/annonces.json')), L = D.annonces.filter(a => ['pepite', 'etudier', 'moyenne'].includes(a.avis)).flatMap(a => a.liens.map(l => ({ id: a.id, avis: a.avis, c: a.commune, u: l.url, n: l.nom, px: l.prix }))), R = [];
-          console.log(D.maj, D.annonces.length, L.length, Object.entries(Object.groupBy(D.annonces, a => a.avis)).map(([k, v]) => k + ' ' + v.length).join(', '));
-          const G = Map.groupBy(L, x => new URL(x.u).host), MOT = /(vendue?s?\b|sous[- ](?:offre|compromis|promesse|option)|compromis|r[ée]serv[ée]e?\b|n['’]est plus (?:disponible|en ligne)|plus disponible|indisponible|expir[ée]e?|d[ée]j[àa] vendu|soldout|OutOfStock|offre (?:en cours|accept[ée]e))/gi;
-          await Promise.all([...G.values()].map(async l => { for (const x of l) { if (Date.now() - T0 > 30 * 6e4) break; try { const r = await page(x.u, 1200), h = r.texte.replace(/<(script|style)(?![^>]*json)[\s\S]*?<\/\1>/gi, ' '), W = {}; for (const m of h.matchAll(MOT)) { const k = h.slice(Math.max(0, m.index - 70), m.index + 60).replace(/\s+/g, ' '); (W[m[0].toLowerCase()] ??= []).push(k); } R.push({ ...x, s: r.statut, f: r.url !== x.u ? r.url : undefined, t: h.match(/<title>([^<]*)/i)?.[1]?.trim().slice(0, 110), W: Object.fromEntries(Object.entries(W).map(([k, v]) => [k, [v.length, ...v.slice(0, 4)]])) }); } catch (e) { R.push({ ...x, e: String(e).slice(0, 100) }); } } }));
-          fs.writeFileSync('/tmp/o/verif.json', JSON.stringify(R)); console.log('lus', R.length, 'min', (Date.now() - T0) / 6e4);
+          import { page } from './moteur/reseau.mjs';
+          const U = `https://nestenn.com/correze
+          https://nestenn.com/puy-de-dome
+          https://nestenn.com/creuse
+          https://www.leggett-immo.com/
+          https://www.leggett-immo.com/acheter-vendre-une-maison/limousin
+          https://www.green-acres.fr/immobilier/puy-de-dome
+          https://www.green-acres.fr/property-for-sale/puy-de-dome
+          https://www.squarehabitat.fr/
+          https://www.squarehabitat.fr/annonces/achat/maison/puy-de-dome-63
+          https://www.immonot.com/immobilier/achat/maison/departement-puy-de-dome.html
+          https://www.immonot.com/achat-maison-puy-de-dome.html
+          https://www.immonot.com/
+          https://www.arthurimmo.com/immobilier/pays/achat/bien-maison/france.htm
+          https://www.arthurimmo.com/immobilier/departement/achat/bien-maison/puy-de-dome-63.htm
+          https://www.megagence.com/
+          https://www.megagence.com/maison-a-vendre/puy-de-dome
+          https://www.weiss-immobilier.fr/
+          https://www.weiss-immo.com/
+          https://www.weissimmo.fr/
+          https://www.lagence-christophe-faure.com/
+          https://www.advenier-immobilier.com/
+          https://www.advenier-immobilier.fr/
+          https://www.3gimmobilier.com/
+          https://www.proprietes-privees.com/
+          https://www.proprietes-privees.com/achat/maison/puy-de-dome
+          https://www.2aimmo.fr/
+          https://www.contactimmo63.fr/
+          https://www.contact-immo63.fr/
+          https://www.iv-immobilier.com/
+          https://www.auvergne-properties.com/
+          https://www.immoboulevard.com/fr
+          https://www.bskimmobilier.com/
+          https://www.dr-house-immo.com/
+          https://www.kellerwilliams.fr/
+          https://www.expertimo.com/
+          https://www.noovimo.fr/
+          https://www.lafourmi-immo.com/
+          https://www.sextantfrance.fr/
+          https://www.sextantproperties.com/
+          https://www.ma-propriete.fr/
+          https://www.maison-a-vendre.com/
+          https://www.annonces-immobilieres-gratuites.fr/
+          https://www.immobilier-sans-frais.fr/
+          https://www.vivastreet.com/immobilier-maison-vente/puy-de-dome-63
+          https://www.zimo.fr/annonces/immobilier/vente/maison/pontgibaud-63230
+          https://www.immo-diffusion.fr/fr/france/vente/maison
+          https://www.immo-diffusion.fr/
+          https://www.safer.fr/
+          https://www.proprietes-rurales.com/
+          https://www.stephanegoutaudier.com/
+          https://www.lapalissimmo.fr/
+          https://www.massifimmobilier.fr/
+          https://www.massif-immobilier.fr/`.split('\n');
+          const un = async u => { let r; try { r = await page(u, 300); } catch (e) { return console.log('ERR', u, String(e.message || e).slice(0, 70)); } const h = r?.html ?? r?.texte ?? r?.corps ?? (typeof r === 'string' ? r : ''); const G = new Map(); for (const m of h.matchAll(/href="([^"#]+)"/g)) { const k = m[1].replace(/^https?:\/\/[^/]+/, '').replace(/[?&].*/, q => q.slice(0, 40)).replace(/\d+/g, 'N').split('/').map(x => x.length > 34 ? x.slice(0, 14) + '~' : x).join('/'); const g = G.get(k) || [0, m[1]]; g[0]++; G.set(k, g); }
+            const I = [...G].filter(([k]) => /maison|vente|vendre|achat|annonce|bien|immobilier|property|propri/i.test(k)).sort((a, b) => b[1][0] - a[1][0]).slice(0, 9); console.log('\nOK', u, r?.statut ?? '', h.length, (h.match(/<title[^>]*>([^<]{0,90})/) || [])[1]?.trim(), '€:' + (h.match(/\d[\d\s\u00a0\u202f.]{3,}(?:€|&euro;)/g) || []).length); for (const [, g] of I) console.log('   ', g[0], g[1].slice(0, 150)); };
+          for (let i = 0; i < U.length; i += 9) await Promise.all(U.slice(i, i + 9).map(un));
           FINESSAI
           node essai0.mjs  2>&1 | tail -400 | tee /tmp/journal.txt || true
           mkdir -p /tmp/o; cp /tmp/journal.txt /tmp/o/
           git config user.name atelier; git config user.email atelier@example.invalid
-          git checkout -q --orphan atelier-sites; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "verif1"; git push -qf origin atelier-sites
+          git checkout -q --orphan atelier-sites; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "sites 2"; git push -qf origin atelier-sites
