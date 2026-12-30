@@ -2,4 +2,4 @@
 import fs from 'node:fs';
 const n = process.argv[2]; if (!/^\d+$/.test(n || '')) throw new Error('numéro attendu');
 for (const f of fs.readdirSync('site').filter(f => /\.m?js$/.test(f) && f !== 'sw.js')) { const p = 'site/' + f, s = fs.readFileSync(p, 'utf8'), r = s.replace(/(from '\.\/[\w-]+\.m?js)(?:\?v=\d+)?'/g, `$1?v=${n}'`); if (r !== s) fs.writeFileSync(p, r); }
-fs.writeFileSync('site/index.html', fs.readFileSync('site/index.html', 'utf8').replace(/((?:style\.css|jeu\.css|vite\.css|patate\.css|excuse\.css|courses\.css|app\.js)\?v=)\d+/g, '$1' + n)); console.log('version', n);
+fs.writeFileSync('site/index.html', fs.readFileSync('site/index.html', 'utf8').replace(/((?:style\.css|jeu\.css|vite\.css|patate\.css|excuse\.css|courses\.css|mondes\.css|app\.js)\?v=)\d+/g, '$1' + n)); console.log('version', n);
