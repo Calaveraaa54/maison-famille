@@ -15,10 +15,11 @@ const CR = {
 };
 const ligne = c => { const p = c.poids || POIDS[c.id]; return `<div class="il ${c.etat}"><span>${NOM[c.id]}</span><i><b style="width:${Math.round((c.val ?? 0) * 100)}%"></b></i><em>${pt(p * (c.val ?? 0))}/${p}</em></div>`; };
 const DEP = { A: 'très économe', B: 'économe', C: 'correcte', D: 'moyenne', E: 'gourmande', F: 'très gourmande', G: 'une passoire' };
-import { lignes } from './comparer.js?v=31';
+import { lignes } from './comparer.js?v=32';
 const LC = Object.fromEntries(lignes().map(l => [l.id, l]));
 const SUR = { confirme: 'Confirmé : écrit au même chiffre à deux endroits.', seul: 'Écrit à un seul endroit de l\'annonce. À faire confirmer.', contredit: 'La fiche de la maison montre où chaque chiffre est écrit.', brute: 'Surface habitable non précisée.' };
 const T = {
+  rang: () => ({ t: 'Son rang', d: 'La place de cette maison dans la liste affichée, avec vos filtres. 1 = la première.', c: 'Le rang suit le classement choisi. Quand l\'ordre est « Au hasard », il suit l\'indice sur 100.' }),
   cmp: (_, id) => LC[id] && { t: LC[id].id[0] === 'f' && LC[id].id.length === 2 ? 'Temps de route' : LC[id].n, d: LC[id].q, c: LC[id].c },
   note: a => { const S = a.criteres.reduce((s, c) => s + (c.poids || POIDS[c.id]), 0), v = a.criteres.every(c => c.val != null), b = v ? Math.round(a.criteres.reduce((s, c) => s + (c.poids || POIDS[c.id]) * c.val, 0) / S * 100) : null;
     return { t: `${a.note} sur 100`, d: `À quel point cette maison ressemble à ce que cherche la famille. ${a.note >= 80 ? 'À partir de 80, c\'est une pépite.' : a.note >= 65 ? 'Entre 65 et 79, elle mérite d\'être étudiée.' : 'En dessous de 65, il lui manque des choses importantes.'}`, x: v ? [...a.criteres].sort((p, q) => (POIDS[q.id] || 0) - (POIDS[p.id] || 0)).map(ligne).join('') : '', c: `On additionne les points des huit critères.${b != null && b > a.note ? ` Le total ferait ${b}, ramené à ${a.note} : un point essentiel manque ou reste à prouver.` : ''}` }; },

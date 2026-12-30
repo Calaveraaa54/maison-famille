@@ -58,3 +58,4 @@
 @media(max-width:350px){.jp0{gap:5px;padding:0 5px}.jp0 .jic{width:17px;height:17px}.jd1{gap:8px}.jb2 button{padding:0 8px;font-size:15px}.jbr em{min-width:80px;font-size:14px}}
 @media(min-width:760px){#jeu>:is(header,[class=jc],footer){padding-inline:22px}.jfo img{object-position:20% 70%}.jcg:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-height:520px) and (orientation:landscape){#jeu [class=jc]{overflow-y:auto}#jeu [class=jc]>*{flex:none;min-height:100%}.jca{height:300px;flex:none}.jev{display:none}.jrv{flex:none;min-height:150px}#jeu footer{padding-block:6px 8px}.jf2{overflow:visible}}
+@media(max-height:760px){#jeu .jfh h1{font-size:33px}#jeu .jf2{gap:9px;padding-block:8px 2px}}

@@ -1,4 +1,4 @@
-// L'imposteur : les règles, sans affichage. Chaque geste d'un joueur est un petit évènement partagé ; l'état de la partie se recalcule partout à l'identique, même si les évènements arrivent en retard ou dans le désordre.
+// La pièce rapportée : les règles, sans affichage. Chaque geste d'un joueur est un petit évènement partagé ; l'état de la partie se recalcule partout à l'identique, même si les évènements arrivent en retard ou dans le désordre.
 // Évènements : pret {m, v} · go {m, g, L} · mot {m, r, w} (r = 1, 2, ou 3 pour le mot de duel) · avis {m, r, v: {joueur: 'ok' | 'ko'}} · vote {m, n, s} · passe {m, e, q} · bilan {m, ...}
 // Tous les gestes portent le numéro du protocole. Un téléphone resté sur une ancienne version n'est jamais compté comme joueur : c'est ainsi que deux personnes recevaient des mots sans rapport.
 export const PROTO = 3;
@@ -8,7 +8,7 @@ const colle = s => net(s).replace(/ /g, '');
 // Générateur à graine : tirage équitable, identique sur tous les téléphones.
 export function graine(s) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } let a = h >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const melange = (L, r) => { const T = [...L]; for (let i = T.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [T[i], T[j]] = [T[j], T[i]]; } return T; };
-// L'imposteur est tiré au sort à chaque manche, sans mémoire : le même peut revenir. L'ordre de jeu est tiré à part, donc il peut parler à n'importe quelle place.
+// La pièce rapportée est tiré au sort à chaque manche, sans mémoire : le même peut revenir. L'ordre de jeu est tiré à part, donc il peut parler à n'importe quelle place.
 export function donne(g, L) { const J = [...L].sort(), a = graine(g + '|qui'), b = graine(g + '|ordre'); return { imp: J[Math.floor(a() * J.length)], ordre: melange(J, b) }; }
 // Le duo est tiré une seule fois, par la personne qui lance, puis écrit en toutes lettres dans la partie : tous les téléphones lisent exactement les mêmes mots.
 export function tirerDuo(P, vus = [], hasard = Math.random) { const cle = p => p.a.x + '~' + p.b.x; let L = P.filter(p => !vus.slice(-Math.floor(P.length * .8)).includes(cle(p))); if (!L.length) L = P; const p = L[Math.floor(hasard() * L.length)], z = hasard() < .5; return { c: cle(p), fam: z ? p.b : p.a, imp: z ? p.a : p.b, j: p.j }; }

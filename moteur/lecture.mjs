@@ -6,18 +6,36 @@ const MAXP = 14; // photos gardées par annonce
 export const decode = s => s.replace(/&(amp|quot);(?=#?\w+;)/g, '&').replace(/&#x([\da-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&(\w+);/g, (m, n) => ENT[n] ?? m);
 const nettoyer = h => h.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|svg|noscript|template|head)\b[\s\S]*?<\/\1>/gi, ' ');
 export const texteDe = h => decode(nettoyer(h).replace(/<sup>\s*2\s*<\/sup>/gi, '²').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-export const prixDans = t => { const m = norme(t).match(/(\d{4,7}) ?(?:€|euros?\b|eur\b)/g); if (!m) return null; const p = m.map(x => parseInt(x, 10)).filter(x => x >= 5000 && x < 9e6); return p[0] ?? null; };
+export const prixDans = t => montants(t).find(x => x.bon)?.v ?? null;
 
 // Prix lu dans un seul morceau de texte à la fois : « 1 salle d'eau » suivi de « 385 000 € » ne devient pas 1 385 000 €.
-const NUM = '(?<![\\d.,])(\\d{1,3}(?:[ .]\\d{3}){1,2}|\\d{4,7})(?:,\\d\\d)? ?(?:€|euros?\\b|eur\\b)';
+const NUM = '(?<![\\d.,])(\\d{1,3}(?:[ .]\\d{3}){1,2}|\\d{4,7})(?:[.,]\\d\\d(?!\\d))? ?(?:€|euros?\\b|eur\\b)';
 const val = m => { const v = m ? +m[1].replace(/[ .]/g, '') : 0; return v >= 5000 && v < 9e6 ? v : null; };
 const pl = s => s.replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/ +/g, ' ');
+// Un montant n'est pas un prix de vente s'il est précédé ou suivi de ces mots : loyer, rapport locatif, honoraires, prix net vendeur, taxe, énergie, mensualité…
+const AVANT = /(?:loyers?|locati(?:f|ve|on)s?|rapport|revenus?|rendement|rapporte|honoraires?(?: [a-z']+){0,4}|commission|frais(?: [a-z']+){0,3}|hors (?:honoraires?|frais)(?: [a-z']+){0,3}|net(?: au)? vendeur|taxe[^.]{0,30}|foncier\w*|charges(?: [a-z']+){0,3}|entre|mensualites?|mensuel\w*|capital|garantie|energi\w*|estimes?|ancien prix|prix (?:au|du|par) m²|depot|subvention\w*|facture\w*)(?: (?:ttc|ht|de|d'environ|d'|est|a|:|=|annuels?|environ|prix|soit|moyens?|au|du))*[ :=(–-]*$/;
+const AVANT0 = /(?:vendeur|copropriete|et|par mois|chauffage|travaux|budget|devis|apport|au lieu de|economie\w*|supplement|en sus|valeur|baisse(?: de prix)?(?: de)?|loue[es]*|estime[es]*)(?: (?:ttc|ht|de|d'environ|d'|est|a|:|=|annuels?|environ|prix|soit|moyens?|au|du))*[ :=(–-]*$/;
+const APRES = /^[ )]*(?:ttc|ht|hc|cc)?[ ,(]*(?:\/|par|le|du) ?(?:m²|m2|mois|an\b|an[ne]+|trimestre)|^[ )]*(?:ttc|ht)?[ ,(]*(?:hors (?:honoraires|frais)|net(?: au)? vendeur|d'honoraires|de (?:frais|commission|charges|loyer|taxe|travaux|foncier|capital)|mensuel|annuel|\/ ?an)/;
+// Tous les montants d'un morceau de page, dans l'ordre, chacun avec son verdict : prix de vente possible ou non.
+export function montants(html, max = 700) {
+  const N = nettoyer(html).split(/<[^>]+>/).map(x => pl(decode(x)).trim()).filter(Boolean).slice(0, max), S = [];
+  for (let k = 0; k < N.length; k++) { let n = N[k]; if (/^[\d .]{4,12}$/.test(n) && /^(?:€|euros?\b)/i.test(N[k + 1] || '')) n += ' €';
+    for (const m of n.matchAll(new RegExp(NUM, 'gi'))) { const v = val(m); if (!v) continue; const dedans = n.slice(0, m.index), av = norme((dedans.length < 45 ? [N[k - 2], N[k - 1]].filter(x => x && x.length < 90).join(' ') + ' ' : '') + dedans).slice(-90), ap = norme(n.slice(m.index + m[0].length) + (n.length - m.index - m[0].length < 25 ? ' ' + (N[k + 1] || '') : '')).trim().slice(0, 60);
+      S.push({ v, bon: !AVANT.test(av.trim()) && !AVANT0.test(norme(dedans).trim()) && !APRES.test(ap), dit: /(?:^|\W)prix(?: de vente| hai| fai| affiche)?(?: ttc)?[ :]*$/.test(av.trim()), seul: n.length < 40, k }); } }
+  return S;
+}
 export function prixFiche(html, entetes, h1) {
-  for (const e of entetes) { const v = val(pl(e).match(new RegExp(NUM, 'i'))); if (v) return { prix: v, sur: true }; }
-  const corps = nettoyer(html), i = h1 ? corps.search(/<h1\b/i) : 0, noeuds = corps.slice(Math.max(0, i - 3000)).split(/<[^>]+>/).map(x => pl(decode(x)).trim()).filter(Boolean).slice(0, 700);
-  for (let k = 0; k < noeuds.length; k++) if (/^(?:prix|prix de vente|prix hai|prix fai)\b(?!.*(?:m²|m2|net))/i.test(noeuds[k])) { const v = val(noeuds.slice(k, k + 3).join(' ').match(new RegExp(NUM, 'i'))); if (v) return { prix: v, sur: true }; }
-  for (let k = 0; k < noeuds.length; k++) { const n = /^(?:€|euros?)/i.test(noeuds[k + 1] || '') && noeuds[k].length < 14 ? noeuds[k] + ' €' : noeuds[k]; if (/m²|m2|net vendeur|hors honoraires|mensualit|capital|garantie|taxe|entre/i.test(n)) continue; const v = val(n.match(new RegExp(NUM, 'i'))); if (v) return { prix: v, sur: n.length < 40 }; }
-  return { prix: null, sur: false };
+  for (const e of entetes) { const v = val(pl(e).match(new RegExp(NUM, 'i'))); if (v && montants(e)[0]?.bon) return { prix: v, sur: true }; }
+  const corps = nettoyer(html), i = h1 ? corps.search(/<h1\b/i) : 0, M = montants(corps.slice(Math.max(0, i - 3000))).filter(x => x.bon), fois = x => M.filter(y => y.v === x.v).length;
+  const x = M.find(y => y.seul && y.dit) || M.find(y => y.seul) || M.find(y => y.dit) || M[0]; return x ? { prix: x.v, sur: x.dit || x.seul || fois(x) > 1 } : { prix: null, sur: false };
+}
+// Le prix écrit par le site lui-même dans ses données (celles que lisent les moteurs de recherche) : le plus fiable quand il existe.
+export function prixDonnees(html) { const S = new Set(); for (const m of html.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) { let o; try { o = JSON.parse(m[1]); } catch { continue; } const voir = (x, p) => { if (Array.isArray(x)) x.forEach(y => voir(y, p)); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) { if (k === 'price' && /^\d{4,7}(?:\.\d+)?$/.test(String(v)) && !/loc|rent/i.test(String(x.businessFunction || ''))) S.add(Math.round(+v)); else voir(v, k); } }; voir(o, ''); } return S.size === 1 ? [...S][0] : null; }
+// Trois témoins : la liste du site, la fiche lue, les données de la page. Deux d'accord suffisent. En désaccord, la liste l'emporte si son montant est bien écrit comme prix dans la fiche ; sinon le prix est douteux et la maison n'est pas montrée.
+export function trancherPrix({ liste = null, prix = null, sur = false, donnees = null, tous = [] }) {
+  if (donnees && (donnees === liste || donnees === prix)) return { prix: donnees, sur: true }; if (liste && liste === prix) return { prix, sur: true };
+  if (liste && tous.includes(liste)) return { prix: liste, sur: true }; if (donnees && !liste) return { prix: donnees, sur: true };
+  if (!liste && !donnees && prix) return { prix, sur }; return { prix: liste || donnees || prix, sur: false };
 }
 // Plan de site ou réponse WordPress : seulement des adresses, sans prix.
 export const lirePlan = (t, re) => [...new Set((t.replace(/\\\//g, '/').match(/https?:\/\/[^\s"'<>\\]+/g) || []).filter(u => re.test(u) && !/\.(?:jpe?g|png|webp)|\/feed|wp-json/.test(u)))].map(url => ({ url, texte: '', prix: null }));
@@ -30,7 +48,7 @@ export function lireListe(html, base, re, prixAvant = false) {
     const deb = prixAvant ? (i ? l[i - 1][1].b : Math.max(0, p.a - 6000)) : Math.max(0, h.lastIndexOf('<', p.a));
     const fin = prixAvant ? Math.min(h.length, p.b + 2500) : (l[i + 1] ? h.lastIndexOf('<', l[i + 1][1].a) : Math.min(h.length, p.b + 6000));
     const bloc = h.slice(deb, Math.max(fin, p.b)), t = texteDe(bloc);
-    out.push({ url, texte: t.slice(0, 1500), prix: prixDans(prixAvant ? texteDe(h.slice(deb, p.b)) : t) });
+    out.push({ url, texte: t.slice(0, 1500), prix: prixDans(prixAvant ? h.slice(deb, p.b) : bloc) });
   });
   return out;
 }
@@ -73,5 +91,5 @@ export function lireFiche(html, url) {
     if (photos.length >= MAXP) break; if (/\/Cello\/2272\/.*\.(?:png|webp)$|image_name_(?!910n)/.test(m[0]) || !cles.some(c => m[0].includes(c)) || /\.(?:js|css|json|html?|php)\b/.test(m[0]) || m[0].includes(new URL(url).pathname)) continue;
     const n = m[0].split('?')[0].split('/').pop().replace(/\.\w+$/, ''); if (n && !photos.some(p => p.includes(n))) im(m[0].replace(/^\/\//, 'https://'));
   }
-  return { titre: (h1.length > 12 && h1.length < 160 ? h1 : meta('og:title') || titrePage).slice(0, 160), titrePage, texte: texte.slice(0, 9000), rel, page: plein.slice(k, k + 14000), faits: { ...f, ...Object.fromEntries(Object.entries(ff).filter(([, v]) => v)) }, dpe: dpe?.[1] || f.dpe || null, photos: photos.slice(0, MAXP), ...prixFiche(html, [h1, meta('og:title'), titrePage, meta('description')], h1), cp: zone.match(/code postal ?:? ?(\d{5})\b/)?.[1] || null, retiree: /annonce (?:n'est plus|a ete supprimee|expiree|indisponible)|bien (?:n'est plus|vendu|indisponible)|n'est plus (?:disponible|en ligne)/.test(sansAccent(plein.slice(k, k + 2500) + titrePage)) };
+  return { titre: (h1.length > 12 && h1.length < 160 ? h1 : meta('og:title') || titrePage).slice(0, 160), titrePage, texte: texte.slice(0, 9000), rel, page: plein.slice(k, k + 14000), faits: { ...f, ...Object.fromEntries(Object.entries(ff).filter(([, v]) => v)) }, dpe: dpe?.[1] || f.dpe || null, photos: photos.slice(0, MAXP), ...prixFiche(html, [h1, meta('og:title'), titrePage], h1), donnees: prixDonnees(html), tous: [...new Set(montants(corps.slice(Math.max(0, corps.search(/<h1\b/i) - 3000))).filter(x => x.bon).map(x => x.v))], cp: zone.match(/code postal ?:? ?(\d{5})\b/)?.[1] || null, retiree: /annonce (?:n'est plus|a ete supprimee|expiree|indisponible)|bien (?:n'est plus|vendu|indisponible)|n'est plus (?:disponible|en ligne)/.test(sansAccent(plein.slice(k, k + 2500) + titrePage)) };
 }

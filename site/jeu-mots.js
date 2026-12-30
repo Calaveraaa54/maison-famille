@@ -1,4 +1,4 @@
-// Les duos de l'imposteur : deux mots très connus qui partagent trois ou quatre indices évidents, et se séparent sur un autre. Trop proches (abeille et guêpe), la manche est injouable. Un joueur reçoit l'un, tous les autres reçoivent l'autre. « Mot#sens » : même mot, ou même son, mais pas le même sens. Le troisième morceau est la blague du verdict.
+// Les duos de la pièce rapportée : deux mots très connus qui partagent trois ou quatre indices évidents, et se séparent sur un autre. Trop proches (abeille et guêpe), la manche est injouable. Un joueur reçoit l'un, tous les autres reçoivent l'autre. « Mot#sens » : même mot, ou même son, mais pas le même sens. Le troisième morceau est la blague du verdict.
 // Les deux mots d'une manche voyagent avec la partie : modifier cette liste ne change jamais une partie en cours.
 const D = `
 La baleine~Le requin~Un seul des deux mérite une musique qui fait peur.
@@ -18,10 +18,10 @@ Tarzan~Le singe~L'un des deux porte un slip.
 Messi~Cristiano Ronaldo~Le débat a gâché plus de repas que la politique.
 Mbappé~Zidane~Un sprint contre un coup de tête.
 Elvis Presley~Johnny Hallyday
-Louis XIV~Le roi~L'État, c'est l'imposteur.
+Louis XIV~Le roi~L'État, c'est l'autre.
 Mozart~Beethoven
 Charlie Chaplin~Louis de Funès~L'un ne parlait pas. L'autre, on aurait bien aimé.
-L'OM~Le PSG~On ne dira pas lequel est l'imposteur. Mais on a tous une idée.
+L'OM~Le PSG~On ne dira pas lequel est la pièce rapportée. Mais on a tous une idée.
 Le coca~Le café~Les deux empêchent de dormir. Surtout l'addition.
 Le coca~Le Pepsi~« Vous avez du Coca ? » « Pepsi, ça ira ? » Non. Ça n'ira pas.
 McDonald's~Le restaurant~On va dire que ça compte.
@@ -29,7 +29,7 @@ Ikea~Les Lego~Dans les deux cas, il manque une pièce.
 Le chat~Le chien~L'un t'aime. L'autre te tolère.
 Le loup~Le chien~Même famille. Comme vous.
 Le cheval~La moto
-La poule~L'œuf~Lequel était là en premier ? L'imposteur.
+La poule~L'œuf~Lequel était là en premier ? La pièce rapportée.
 Le canard#animal~Le canard#journal
 La girafe~La tour Eiffel~Vues d'en bas, c'est exactement pareil.
 L'escargot~La caravane~Lent, avec la maison sur le dos.
@@ -111,7 +111,7 @@ Au champ#agriculture~Auchan#magasin~Dans les deux cas, on revient avec des poire
 L'escargot~La tortue
 Le poker~La belote~Un seul se joue en silence.
 Batman~Superman~Une cape chacun. Un seul met son slip par-dessus.
-Astérix~Obélix~Il n'est pas gros, il est juste imposteur.
+Astérix~Obélix~Il n'est pas gros, il est juste mal entouré.
 Dracula~Frankenstein
 King Kong~Godzilla
 Napoléon~Louis XIV~Deux hommes modestes.
@@ -132,12 +132,12 @@ La poule~Le canard#animal
 L'ours~Le panda
 Le hérisson~L'écureuil~Dans les deux cas, on s'arrête en voiture.
 Le hibou~La chauve-souris
-Le moustique~L'araignée~Personne n'a voulu défendre l'imposteur.
+Le moustique~L'araignée~Personne n'a voulu défendre la pièce rapportée.
 La raclette~La fondue~Même odeur dans le salon pendant trois jours.
 Les crêpes~Les gaufres
 Le croissant~Le pain au chocolat~On ne dira pas chocolatine. On tient à la paix des ménages.
 Le fromage~Le saucisson~L'apéro tient debout grâce à eux.
-Le hamburger~Le kebab~Salade, tomate, imposteur.
+Le hamburger~Le kebab~Salade, tomate, pièce rapportée.
 Le hamburger~Le hot-dog
 Le café~Le thé
 La fraise~La cerise

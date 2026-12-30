@@ -7,7 +7,7 @@ const DEP = {
 // « Fais-moi rêver » : le même moteur, dans d'autres départements, avec les sources lisibles partout.
 const LOIN = { '08': 'ardennes', '12': 'aveyron', '16': 'charente', '22': 'cotes-d-armor', '24': 'dordogne', '29': 'finistere', '32': 'gers', '36': 'indre', '43': 'haute-loire', '50': 'manche', '52': 'haute-marne', '53': 'mayenne', '55': 'meuse', '56': 'morbihan', '58': 'nievre', '61': 'orne', '65': 'hautes-pyrenees', '70': 'haute-saone', '71': 'saone-et-loire', '72': 'sarthe', '79': 'deux-sevres', '86': 'vienne', '88': 'vosges', '89': 'yonne' };
 const seo = (id, nom, base, re, plus = {}) => ({ id, nom, type: 'agence', pages: n => n === 1 ? base : `${base}?page=${n}`, re, ...plus });
-const lbi = (id, nom, site, ville) => ({ id, nom, ville, type: 'agence', pages: n => `${site}/vente/${n}`, re: /^(?:https?:\/\/[^/]+)?\/vente\/\d+-[^/]+\/(?!appartement|duplex|terrain|garage|parking|commerce|local|bureau|fonds|studio)[^/]+\/(?:t\d+\/)?\d+-/, maxPages: 15, prixListe: false, commune: /\/vente\/\d+-([a-z-]+)\// });
+const lbi = (id, nom, site, ville) => ({ id, nom, ville, type: 'agence', pages: n => `${site}/vente/${n}`, re: /^(?:https?:\/\/[^/]+)?\/vente\/\d+-[^/]+\/(?!appartement|duplex|immeuble|loft|terrain|garage|parking|commerce|local|bureau|fonds|studio)[^/]+\/(?:t\d+\/)?\d+-/, maxPages: 15, prixListe: false, commune: /\/vente\/\d+-([a-z-]+)\// });
 
 export function sources(deps) {
   const L = [];
@@ -21,6 +21,7 @@ export function sources(deps) {
     if (loin) { L.splice(-5, 5, ...L.slice(-5).filter(y => /^(?:notaires|iad|safti)-/.test(y.id)).map(y => ({ ...y, maxPages: Math.min(y.maxPages || 40, 25) }))); continue; }
     L.push({ id: 'century21-' + d, nom: 'Century 21', type: 'réseau', dep: d, pages: n => `https://www.century21.fr/annonces/achat-maison/${x.c21}/${n > 1 ? `page-${n}/` : ''}`, re: /^\/trouver_logement\/detail\/\d+\/$/, maxPages: 30 });
     L.push({ id: 'fnaim-' + d, nom: 'FNAIM (agences adhérentes)', type: 'portail', dep: d, depart: `https://www.fnaim.fr/liste-annonces-immobilieres/17-acheter-maison-${v}.htm`, fnaim: true, re: /^\/annonce-immobiliere\/\d+\/17-acheter-/, maxPages: 45 });
+    L.push({ id: 'safer-' + d, nom: 'SAFER (Propriétés rurales)', type: 'rural', dep: d, pages: n => `https://www.proprietes-rurales.com/recherche?k%5B%5D=${d}`, re: /\/immobilier\/.*-fr_VN\d+\.htm/, maxPages: 1 });
     L.push({ id: 'transaxia-' + d, nom: 'Transaxia', type: 'réseau', dep: d, pages: n => `https://transaxia.fr/recherche?type_offre=2&code_postal=${d}&prix2=150000&page=${n}`, re: /transaxia\.fr\/immobilier-[^/]+\/(?:maison|fermette|propriete|chateau|grange)/, maxPages: 15 });
   }
   if (deps.includes('03')) L.push(
@@ -45,5 +46,12 @@ export function sources(deps) {
     lbi('partenaires', 'Immo Partenaires', 'https://www.immopartenaires.fr', 'Vichy'),
     { ...lbi('actice', 'Actice Immobilier', 'https://www.immobilier-vichy.fr', 'Vichy'), commune: /\/vente\/\d+-[^/]+\/\d+-([^/]+)\//, re: /\/vente\/\d+-[^/]+\/\d+-[^/]+\/[^/]+\/\d+-(?:maison|propriete|villa|ferme|longere)/ }
   );
+  // Petites agences de terrain, lues sur leur propre site.
+  const local = (d, ...S) => { if (deps.includes(d)) L.push(...S.map(s => ({ ...s, dep: d }))); }, cello = (id, nom, site, page, ville) => ({ ...seo(id, nom, `${site}/fr/${page}`, /\/fr\/propriete\/vente\+(?:maison|ferme|propriete|villa|batiment)/), commune: /vente\+[^+]+\+([^+]+)\+/, ville, maxPages: 40 });
+  local('03', lbi('landrieve', 'Cabinet Landrieve', 'https://www.cabinet-landrieve.com', 'Montluçon'), { ...seo('jfg', 'JFG Immobilier', 'https://www.jfg-immobilier.fr/a-vendre/maisons-villas/1', /\/\d+-[^/]+\.html$/), ville: 'Montluçon', maxPages: 1 });
+  local('63', { ...seo('auvergneimmo', 'Auvergne Immo', 'https://www.auvergne.immo/a-vendre/1', /\/\d+-auv-[^/]+\.html$/), ville: 'Pionsat', maxPages: 1 }, lbi('dordogne', 'Agence Haute Dordogne', 'https://www.agencehautedordogne.fr', 'La Bourboule'), lbi('vosagents', 'Vos agents', 'https://www.vosagents.fr', 'Clermont-Ferrand'), lbi('cebeillac', 'Cebeillac Immobilier', 'https://www.auvergneimmobilier.com', 'Clermont-Ferrand'), lbi('lalle', 'Lalle Immobilier', 'https://www.lalleimmobilier.fr', 'Riom'), { ...seo('au16immo', 'AU16IMMO', 'https://www.au16immo.fr/maison-a-vendre-Thiers.htm', /maison[^/]*-fr_VM\d+\.htm/), ville: 'Thiers', maxPages: 1, titreListe: true });
+  local('23', { ...seo('creusoise', 'Agence Creusoise', 'https://www.agencecreusoise.com/ventes/', /\/description\/\d+$/), ville: 'Aubusson', maxPages: 1 }, lbi('iza', 'IZA-IMO', 'https://www.iza-imo.fr', 'Guéret'), cello('marcon', 'Marcon Immobilier', 'https://marcon-immobilier.com', 'tous-nos-biens', 'Aubusson'));
+  local('19', { ...lbi('blayez', 'Blayez Immobilier', 'https://www.blayez-immobilier.fr', 'Tulle, Ussel, Meymac'), maxPages: 40 }, { ...lbi('immo19', 'Immo19', 'https://www.immodu19.fr', 'Égletons, Ussel, Seilhac'), maxPages: 20 }, lbi('itineraires', 'Itinéraires Immobilier', 'https://www.itineraires-immobilier.fr', 'Brive-la-Gaillarde'));
+  local('87', lbi('reactive', 'Réactive Immo', 'https://www.reactive-immo.fr', 'Le Dorat'), { ...seo('manon', 'Les Clefs de Manon', 'https://www.lesclefsdemanon.com/achat', /\/bien\/\d+-/), prixListe: false, ville: 'Bessines-sur-Gartempe', maxPages: 1 }, cello('aln', 'ALN Immobilier', 'https://alnimmobilier.fr', 'ventes', 'Saint-Yrieix-la-Perche'));
   return L;
 }
