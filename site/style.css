@@ -250,3 +250,6 @@ dialog,dialog:focus,dialog:focus-visible{outline:none}
 .gv figure{margin:0;flex:none;max-width:calc(100% - 32px);scroll-snap-align:start}.gv.gal>div figure img{max-width:100%;height:clamp(220px,40vw,420px);display:block}.gv.seule figure{width:100%;max-width:100%}.gv figcaption{font-size:13.5px;color:var(--doux);padding:8px 4px 0;max-width:46ch}.gv figcaption b{color:var(--encre);display:block}
 .gal>div.gva{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px 0;overflow:visible}.gva label.bt{cursor:pointer}#phf{position:absolute;opacity:0;width:1px;height:1px}.lien0{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;padding:6px;cursor:pointer}
 .msp{display:block;max-width:min(260px,100%);border-radius:16px;margin-top:4px}
+
+/* Les photos qui défilent laissent l'appui ouvrir la fiche. */
+.m .car img,.m .ph>img{cursor:pointer}.bra{font-size:14px}

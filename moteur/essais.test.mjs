@@ -148,3 +148,9 @@ test('jumelle Leboncoin : deux villages du même code postal ne sont jamais conf
   const { jumelle } = await import('../site/lbc.js'), plat = x => x.toLowerCase(), A = [{ commune: 'Saint-Sauvier', cp: '03370', couts: { prix: 109000 }, faits: { surface: 94, terrain: 2839 } }];
   assert.equal(jumelle({ prix: 109800, surface: 95, terrain: 2962, titre: 'Saint-Désiré', cp: '03370' }, A, plat), null);
 });
+
+test('mélange : tout est gardé, jamais deux fois la même source de suite, ordre stable puis renouvelé', async () => {
+  const { melanger, source } = await import('../site/melange.js'), S = ['iad.fr', 'safti.fr', 'fnaim.fr', 'orpi.com', 'leboncoin.fr'], L = Array.from({ length: 300 }, (_, k) => ({ id: 'x' + k, note: 60 + k % 30, commune: 'c' + k % 70, photos: ['p'], couts: { prix: 40000 + k * 7919 % 110000 }, liens: [{ url: 'https://www.' + S[k * k % 5 === 4 ? 4 : k % 4] + '/' + k }] })), A = melanger(L, 'a'), B = melanger(L, 'b');
+  assert.equal(new Set(A.map(x => x.id)).size, 300); assert.deepEqual(A, melanger(L, 'a')); assert.notDeepEqual(A.slice(0, 8), B.slice(0, 8));
+  assert.ok(A.slice(0, 200).every((x, k) => !k || source(x) !== source(A[k - 1])));
+});
