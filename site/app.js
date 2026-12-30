@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=47';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=47'; import * as FT from './famille.js?v=47';
-import { melanger, surLbc } from './melange.js?v=47';
-import { monter as monterCiel } from './vueciel.js?v=47';
-import { rever, embleme } from './songe.js?v=47';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=47';
-import { creerJeu } from './jeu.js?v=47';
-import { GUIDE, MANUEL } from './textes.js?v=47';
-import * as AL from './alertes.js?v=47';
-import * as HU from './humour.js?v=47';
-import * as LB from './lbc.js?v=47'; import * as LX from './lieux.js?v=47';
-import * as IN from './infos.js?v=47'; import { creerCourses } from './courses.js?v=47'; import { pasMaison } from './genre.js?v=47';
-import * as CM from './comparer.js?v=47'; import { poserEmojis } from './emojis.js?v=47'; poserEmojis(); import { creerVite } from './vite.js?v=47'; import { creerPatate, aimants } from './patate.js?v=47'; import { creerExcuse } from './excuse.js?v=47'; import { creerInvitations } from './inviter.js?v=47'; import { tirer } from './tirer.js?v=47'; import * as RX from './reactions.js?v=47'; import * as FL from './filtres.js?v=47'; import { affinerFrais } from './frais.js?v=47';
+import { analyser } from './analyse.mjs?v=48';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=48'; import * as FT from './famille.js?v=48';
+import { melanger, surLbc } from './melange.js?v=48';
+import { monter as monterCiel } from './vueciel.js?v=48';
+import { rever, embleme } from './songe.js?v=48';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=48';
+import { creerJeu } from './jeu.js?v=48';
+import { GUIDE, MANUEL } from './textes.js?v=48';
+import * as AL from './alertes.js?v=48';
+import * as HU from './humour.js?v=48';
+import * as LB from './lbc.js?v=48'; import * as LX from './lieux.js?v=48';
+import * as IN from './infos.js?v=48'; import { creerCourses } from './courses.js?v=48'; import { pasMaison } from './genre.js?v=48';
+import * as CM from './comparer.js?v=48'; import { poserEmojis } from './emojis.js?v=48'; poserEmojis(); import { creerVite } from './vite.js?v=48'; import { creerPatate, aimants } from './patate.js?v=48'; import { creerExcuse } from './excuse.js?v=48'; import { creerInvitations } from './inviter.js?v=48'; import { tirer } from './tirer.js?v=48'; import * as RX from './reactions.js?v=48'; import * as FL from './filtres.js?v=48'; import { affinerFrais } from './frais.js?v=48';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -84,10 +84,12 @@ function choisirNom(force) { const L = Object.keys(br('profils')); $('qui').inne
   $('qui').onclick = e => { const b = e.target.closest('[data-k]'); if (b) b.dataset.k ? entrer(b.dataset.k) : $('qui').close(); }; $('fq').onsubmit = e => { e.preventDefault(); const n = $('nom').value.trim().slice(0, 24), k = slug(n); if (k) entrer(k, n); }; }
 let nomVoulu = '';
 function entrer(k, nom) { moi = k; try { localStorage.setItem('moi', k); } catch { } nomVoulu = nom || k; monProfil(); if ($('qui').open) $('qui').close(); reprendre(); tout(); toast(`Bonjour ${nomDe(k)}`); }
-function reprendre() { const p = profil(moi), v = J(p.visite) || {}, now = new Date().toISOString().slice(0, 16); const f = J(p.filtres); if (f) { FI = { ...FI, ...f, mot: '' }; delete FI.sens; if (!tris().length || !f.m && FI.tri === 'note') FI.tri = 'hasard'; FI = FL.propre(FI, CHV()); if (actifs().length && !choix().length) vider(); } FI.m = 1; 
+// La base refuse plus de 50 caractères ici : deux dates, deux lettres.
+function visiteDe(p) { const v = J(p.visite) || {}; return { avant: v.a ?? v.avant ?? '', fin: v.f ?? v.fin ?? '' }; }
+function reprendre() { const p = profil(moi), v = visiteDe(p), now = new Date().toISOString().slice(0, 16); const f = J(p.filtres); if (f) { FI = { ...FI, ...f, mot: '' }; delete FI.sens; if (!tris().length || !f.m && FI.tri === 'note') FI.tri = 'hasard'; FI = FL.propre(FI, CHV()); if (actifs().length && !choix().length) vider(); } FI.m = 1; 
   // La « dernière visite » change après 30 min d'absence, pour garder les nouveautés affichées pendant la visite en cours.
-  const cour = !v.fin || Date.now() - Date.parse(v.fin + 'Z') > 18e5; visite = cour ? v.fin || '' : v.avant || ''; majProfil({ visite: JSON.stringify({ avant: visite, fin: now }) }); }
-setInterval(() => { if (moi && D && !document.hidden) { const v = J(profil(moi).visite) || {}; majProfil({ visite: JSON.stringify({ avant: v.avant || '', fin: new Date().toISOString().slice(0, 16) }) }); } }, 3e5);
+  const cour = !v.fin || Date.now() - Date.parse(v.fin + 'Z') > 18e5; visite = cour ? v.fin || '' : v.avant || ''; majProfil({ visite: JSON.stringify({ a: visite, f: now }) }); }
+setInterval(() => { if (moi && D && !document.hidden) { const v = visiteDe(profil(moi)); majProfil({ visite: JSON.stringify({ a: v.avant || '', f: new Date().toISOString().slice(0, 16) }) }); } }, 3e5);
 const neuf = a => visite ? (a.decouverte || a.vu1) > visite && a.nouveau !== false : !!a.nouveau;
 
 // ---- Navigation : six rubriques, une seule idée par rubrique ----
@@ -674,7 +676,7 @@ function sources() { const S = D.sante, r = D.resume, E = Object.entries(r.raiso
 // Un profil n'est créé qu'après avoir reçu l'espace famille : jamais d'écrasement sur une connexion lente.
 const monProfil = () => { if (moi && (F.recu || !F.partage) && !profil(moi).nom) ecrire('profils/' + moi, { nom: nomVoulu || moi, vu: Date.now() }); };
 let attente; const direct = () => { clearTimeout(attente); attente = setTimeout(() => { monProfil(); if (D && moi) tout(); if (F.erreur) { toast(F.erreur); F.erreur = ''; } }, 150); };
-try { const u0 = location.hash; [D] = await Promise.all([fetch('data/annonces.json', { cache: 'no-cache' }).then(r => r.json()).then(joindreL), demarrer(direct)]); fetch('data/communes.json', { cache: 'no-cache' }).then(r => r.json()).then(L => { LX.poserCommunes(L, D.departements); if (FI.mot) rendre(); }).catch(() => { }); adresseBarre(''); if (moi) { monProfil(); reprendre(); } aller((() => { let k = ''; try { k = sessionStorage.getItem('ong') || localStorage.getItem('ouvre') || ''; } catch { } return k in ON ? k : 'accueil'; })()); window.pret?.(); const Q0 = new URLSearchParams(location.search), recu = [Q0.get('titre'), Q0.get('texte'), Q0.get('url')].filter(Boolean).join(' '); chargerRV().then(() => { const m = params().get('m'); if (RV && m && RV.maisons.some(a => a.id === m) && !$('fiche').open) ouvrir(m); }); if (recu) { history.replaceState(history.state, '', location.pathname + location.hash); prefaire(LB.lireTexte(recu), 'Annonce reçue : vérifiez puis Analyser'); } else suivre(u0); JEU.maj(); VITE.maj(); PATATE.maj(); if (!moi) choisirNom(true); else AL.entretenir(moi);
+try { const u0 = location.hash; [D] = await Promise.all([fetch('data/annonces.json', { cache: 'no-cache' }).then(r => r.json()).then(joindreL), demarrer(direct)]); fetch('data/communes.json', { cache: 'no-cache' }).then(r => r.json()).then(L => { LX.poserCommunes(L, D.departements); if (FI.mot) rendre(); }).catch(() => { }); adresseBarre(''); if (moi) { monProfil(); reprendre(); } aller((() => { let k = ''; try { k = sessionStorage.getItem('ong') || localStorage.getItem('ouvre') || ''; } catch { } return k in ON ? k : 'accueil'; })()); window.pret?.(); navigator.serviceWorker?.register('sw.js').catch(() => { }); const Q0 = new URLSearchParams(location.search), recu = [Q0.get('titre'), Q0.get('texte'), Q0.get('url')].filter(Boolean).join(' '); chargerRV().then(() => { const m = params().get('m'); if (RV && m && RV.maisons.some(a => a.id === m) && !$('fiche').open) ouvrir(m); }); if (recu) { history.replaceState(history.state, '', location.pathname + location.hash); prefaire(LB.lireTexte(recu), 'Annonce reçue : vérifiez puis Analyser'); } else suivre(u0); JEU.maj(); VITE.maj(); PATATE.maj(); if (!moi) choisirNom(true); else AL.entretenir(moi);
   addEventListener('hashchange', () => { if (Date.now() - retourT < 400) return; const q = params(); if (q.get('m') ? q.get('m') !== ouvert?.id : q.has('d') || q.has('p') || JX.some(x => q.has(x.k)) || q.has('c') && !$('cmp').open) suivre(location.hash); });
   // Nouvelle version de l'application : la page se recharge seule, jamais pendant qu'on écrit ou qu'on lit une fiche.
   const V0 = new URL(import.meta.url).searchParams.get('v'), version = async f => { if (!f && (document.hidden || document.querySelector('dialog[open]:not(#jeu,#ddb,#pat,#exc)') || JX.some(x => x.o.occupe?.()) || document.activeElement?.matches('input,textarea,select') || onglet === 'ajouter')) return; try { const v = (await (await fetch('./', { cache: 'no-cache' })).text()).match(/app\.js\?v=(\w+)/)?.[1]; const n = +sessionStorage.getItem('maj-' + v) || 0; if (V0 && v && v !== V0 && n < 4) { sessionStorage.setItem('maj-' + v, n + 1); const u = new URL(location.href); u.searchParams.set('v', v); const x0 = JX.find(x => x.o.ouvert()); if (x0) u.hash = x0.k; location.replace(u.href); } } catch { } }; versionJeu = async f => { if (f && !JX.some(x => x.o.ouvert())) return; await version(f); if (f === 2) location.reload(); }; tirer(async () => { try { const v = (await (await fetch('./', { cache: 'no-store' })).text()).match(/app\.js\?v=(\w+)/)?.[1], u = new URL(location.href); if (v) u.searchParams.set('v', v); u.searchParams.set('r', Date.now().toString(36)); location.replace(u.href); await new Promise(f => setTimeout(f, 4e3)); } catch { toast('Pas de réseau pour actualiser'); } }, '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.6M20 4v7h-7"/></svg>'); livrer(); setTimeout(version, 1200); setTimeout(demander, navigator.standalone === true ? 1300 : 3200); setInterval(() => version(), 45e3); document.addEventListener('visibilitychange', () => setTimeout(version, 1500));
