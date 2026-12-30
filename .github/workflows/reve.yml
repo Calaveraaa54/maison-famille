@@ -8,7 +8,7 @@ concurrency: { group: reve, cancel-in-progress: false }
 jobs:
   reve:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +17,7 @@ jobs:
         with: { path: reve, key: 'reve-${{ github.run_id }}', restore-keys: reve- }
       - run: node moteur/reve.mjs preparer
       - name: Chercher dans toute la France
-        run: cd reve && node ../moteur/veille.mjs --minutes=95 --fiches=5000 | tail -40
+        run: cd reve && node ../moteur/veille.mjs --minutes=165 --fiches=6000 | tail -40
       - name: Choisir
         run: node moteur/reve.mjs choisir
       - name: Enregistrer et publier
