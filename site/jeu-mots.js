@@ -1,4 +1,4 @@
-// Les duos du Faux Cousin : deux mots très connus qui partagent trois ou quatre indices évidents, et se séparent sur un autre. Trop proches (abeille et guêpe), la manche est injouable. Un joueur reçoit l'un, tous les autres reçoivent l'autre. « Mot#sens » : même mot, ou même son, mais pas le même sens. Le troisième morceau est la blague du verdict.
+// Les duos de l'imposteur : deux mots très connus qui partagent trois ou quatre indices évidents, et se séparent sur un autre. Trop proches (abeille et guêpe), la manche est injouable. Un joueur reçoit l'un, tous les autres reçoivent l'autre. « Mot#sens » : même mot, ou même son, mais pas le même sens. Le troisième morceau est la blague du verdict.
 // Les deux mots d'une manche voyagent avec la partie : modifier cette liste ne change jamais une partie en cours.
 const D = `
 La baleine~Le requin~Un seul des deux mérite une musique qui fait peur.

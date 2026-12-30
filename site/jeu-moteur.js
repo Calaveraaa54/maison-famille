@@ -1,4 +1,4 @@
-// Le Faux Cousin : les règles, sans affichage. Chaque geste d'un joueur est un petit évènement partagé ; l'état de la partie se recalcule partout à l'identique, même si les évènements arrivent en retard ou dans le désordre.
+// L'imposteur : les règles, sans affichage. Chaque geste d'un joueur est un petit évènement partagé ; l'état de la partie se recalcule partout à l'identique, même si les évènements arrivent en retard ou dans le désordre.
 // Évènements : pret {m, v} · go {m, g, L} · mot {m, r, w} (r = 1, 2, ou 3 pour le mot de duel) · avis {m, r, v: {joueur: 'ok' | 'ko'}} · vote {m, n, s} · passe {m, e, q} · bilan {m, ...}
 // Tous les gestes portent le numéro du protocole. Un téléphone resté sur une ancienne version n'est jamais compté comme joueur : c'est ainsi que deux personnes recevaient des mots sans rapport.
 export const PROTO = 3;
