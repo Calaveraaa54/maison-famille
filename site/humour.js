@@ -25,6 +25,22 @@ const B = {
   jeuDuel: ['Le perdant paie les pizzas.', 'Deux suspects, une seule chaise.', 'Le plus nerveux a perdu d\'avance.', 'Regarde-les transpirer.'],
   jeuFamille: ['Et il ne le savait même pas. C\'est presque triste.', 'La famille a parlé. Elle a surtout crié.', 'Il fera la vaisselle jusqu\'au printemps.', 'On l\'a toujours su. Enfin, depuis deux minutes.', 'Rayé de l\'album photo.', 'Même le chien avait un doute.'],
   jeuCousin: ['Le crime parfait. Même lui n\'était pas au courant.', 'Bravo à tous pour cette enquête lamentable.', 'Il a mangé votre dessert et il est parti.', 'Vous l\'avez même resservi.', 'Il a pris les restes en partant.', 'Changez les serrures.'],
+  rSoupcon: ['{n} soupçons sur {p}. Respire, {p}. Enfin, respire normalement.', '« {w} », {p} ? Vraiment ? « {w} » ?', '{p} a dit « {w} ». Le silence qui a suivi en dit long.', '{n} personnes trouvent {p} louche. Et encore, elles ne vivent pas avec.', '{p}, on ne t\'accuse pas. On le note, c\'est tout.', '{p} va encore dire que c\'est un complot.', 'À ce stade, {p} devrait demander à parler à son avocat.'],
+  rTous: ['Tout le monde accuse {p}. On n\'a jamais été d\'accord comme ça, même pour la pizza.', 'Unanimité contre {p}. À table, on n\'y arrive jamais.', '{p}, contre toute la famille. Courage, on t\'aimait bien.'],
+  rMutuel: ['{p} accuse {a}, {a} accuse {p}. Mettez-les en bout de table, chacun de son côté.', '{p} et {a} s\'accusent l\'un l\'autre. Ça ne date pas d\'aujourd\'hui.', '{p} contre {a}. Quelqu\'un garde les enfants ?'],
+  rPersonne: ['Personne n\'accuse personne. C\'est beau. On n\'y croit pas une seconde.', 'Zéro soupçon. Vous êtes gentils, ou vous n\'avez rien compris ?', 'Aucune accusation. Vous avez peur de qui, exactement ?'],
+  rDefendu: ['{a} défend {p}. Il lui doit de l\'argent, ou quoi ?', '{a} se porte garant de {p}. On ressortira cette phrase.', '{a} défend {p}. Personne ne lui avait rien demandé.'],
+  rAcharne: ['{p} accuse tout le monde. Comme le dimanche, en fait.', '{p} soupçonne la terre entière. Sauf {p}, bizarrement.'],
+  lentPeu: ['{p} réfléchit depuis {d}. C\'est un mot, pas un testament.', '{d}. {p} doit être en train de demander à Internet.', '{p} a vu le message. {p} voit toujours le message.', '{d} pour un seul mot. Imaginez {p} au restaurant.'],
+  lentTrop: ['{p} a disparu depuis {d}. Dernière position connue : le canapé.', '{d} sans nouvelles de {p}. On garde sa part ou on la partage ?', '{p} met {d} à répondre. Comme pour les frais du cadeau commun.', 'On attend {p} depuis {d}. Quelqu\'un est allé voir aux toilettes ?'],
+  vFaux: ['Vous avez éliminé {a}. {a} avait le même mot que vous. Bravo la police.', '{a} était innocent. Il va en parler jusqu\'à l\'été.', 'Mauvaise personne. {a} attend des excuses, et un dessert.', 'C\'était {p}. Et vous avez viré {a}. On vous confie des enfants, à vous ?'],
+  vJamais: ['Pas un seul soupçon sur {p} de toute la partie. Pas un. Réfléchissez-y cette nuit.', '{p} était sous votre nez. Vous lui avez même passé le sel.'],
+  vJuste: ['{p}, rends les clés et ta part de gâteau.', '{p} éliminé. La table débarrassée par {p}, du coup.', 'C\'était bien {p}. On ne dira pas qu\'on l\'a toujours su, mais on l\'a toujours su.', 'Au revoir {p}. Laisse le chargeur.'],
+  vDefendu: ['Et {a} qui défendait {p}. On va avoir une petite discussion, {a}.', '{a} avait juré que {p} était des nôtres. La parole de {a} vaut ce qu\'elle vaut.'],
+  vDevine: ['{p} s\'est fait prendre, et il gagne quand même. Comme d\'habitude avec {p}.', 'Démasqué, humilié, et vainqueur. {p} n\'a aucune honte.'],
+  vEgalite: ['Deux votes, deux égalités. Vous ne seriez pas capables de choisir un film non plus.', '{p} s\'en sort parce que vous n\'arrivez pas à vous mettre d\'accord. Classique.'],
+  duelNoms: ['{p} contre {a}. Celui qui perd débarrasse.', '{p} ou {a}. L\'un des deux va bouder ce soir.', '{p}, {a} : une dernière chance de ne pas passer pour des guignols.'],
+  tete: ['{p} passe en tête. Ça va être insupportable.', 'Nouveau numéro 1 : {p}. On va en entendre parler.', '{p} prend la première place. Prévenez son ego.'],
   essai: ['Si vous lisez ceci, c\'est que ça marche. Si vous ne lisez rien, on a un souci.']
 };
 export const VIDE = { cherche: ['Rien. Même pas une cabane.', 'Avec ces filtres, il reste la tente.', 'Le château à 12 € n\'est pas encore en vente.'], coeurs: ['Personne n\'a encore craqué. Soyez la première âme sensible.'], discussion: ['Silence de cathédrale. Quelqu\'un ose ?', 'On entend les mouches voler. Elles n\'ont pas d\'avis non plus.'] };

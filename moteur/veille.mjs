@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import { createHash } from 'node:crypto';
 import { page, json } from './reseau.mjs'; import { sources } from './sources.mjs';
 import { lireListe, lirePlan, lireFiche, decode, prixDans } from './lecture.mjs';
-import { chargerCommunes, chargerVentes, comparables, trajets, risques, zones, lire } from './reperes.mjs';
+import { vraiLieu, chargerCommunes, chargerVentes, comparables, trajets, risques, zones, lire } from './reperes.mjs';
 import { dateAnnonce, histoPrix, mesuresDpe, dpeOfficiel, alentours } from './enquete.mjs'; import { analyser, anciennete, sansAccent, extraireFaits, memeTexte, creux, norme } from '../site/analyse.mjs'; import { honorairesDe } from '../site/frais.js'; import { alerter } from './alertes.mjs'; import * as CIEL from '../site/ciel.js'; import { bilanPhotos } from './photos.mjs'; import { coter, secteurs, ligne } from './cote.mjs'; import { controler } from './controle.mjs'; import { compact, deplie, ficheDe, aGarder } from './releves.mjs';
 const arg = (n, d) => process.argv.find(x => x.startsWith(`--${n}=`))?.split('=')[1] ?? (process.argv.includes('--' + n) ? true : d);
 const cfg = lire('config.json'), deps = arg('deps', cfg.departements.join(',')).split(','), fin = Date.now() + arg('minutes', 50) * 6e4, maxFiches = +arg('fiches', 1500);
@@ -96,6 +96,7 @@ if (!arg('hors-ligne')) {
 }
 
 // Analyse, dédoublonnage et publication
+{ let n = 0, hors = 0; for (const a of Object.values(A)) { if (!a.insee) continue; const v = vraiLieu(a.titre, a.insee, com); if (v !== a.insee) { a.insee = v; v ? n++ : hors++; } } console.log(`Lieux corrigés d'après le titre : ${n}, hors secteur : ${hors}`); }
 const vivantes = Object.values(A).filter(a => !a.retiree && !creux(T[a.url]) && a.prix && a.prix <= HORS && a.insee && T[a.url] && com.parInsee.has(a.insee) && cfg.departements.includes(a.insee.slice(0, 2))); // commune fusionnée ou inconnue : jamais devinée
 const ventes = await chargerVentes(cfg.departements), tr = await trajets(com, cfg.foyers, new Set(vivantes.map(a => a.insee)), 1), S = new Map(sources(cfg.departements).map(s => [s.id, s]));
 const pre = vivantes.map(a => { const f = extraireFaits('', T[a.url]); return { a: { ...a, texte: T[a.url], ...(a.surface && a.surface === a.terrain ? { surface: f.surface || null } : {}), ...(f.enSus?.includes(a.terrain) ? { terrain: f.terrain || null } : {}) } }; });

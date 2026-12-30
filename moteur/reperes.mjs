@@ -6,6 +6,9 @@ const age = f => { try { return (Date.now() - fs.statSync(f).mtimeMs) / 864e5; }
 const plat = s => ' ' + sansAccent(s).replace(/\bste?\b/g, m => m === 'st' ? 'saint' : 'sainte').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 export const km = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return 6371 * Math.hypot(x, y); };
 
+// Le code postal écrit à la fin du titre fait foi. Hors de nos départements, la maison n'est pas publiée : elle serait placée au mauvais endroit.
+export function vraiLieu(titre, insee, com) { const cp = String(titre || '').match(/\((\d{5})\)\s*$/)?.[1]; if (!cp) return insee; const L = com.liste.filter(x => x.cp.includes(cp)); if (!L.length) return com.liste.some(x => x.dep === cp.slice(0, 2)) ? insee : null; if (L.some(x => x.insee === insee)) return insee; const t = plat(titre); return L.find(x => t.includes(x.k))?.insee ?? insee; }
+
 export async function chargerCommunes(deps) {
   const f = 'donnees/communes.json'; let c = lire(f, []);
   if (!deps.every(d => c.some(x => x.dep === d))) {
