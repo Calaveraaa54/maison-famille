@@ -154,3 +154,12 @@ test('mélange : tout est gardé, jamais deux fois la même source de suite, ord
   assert.equal(new Set(A.map(x => x.id)).size, 300); assert.deepEqual(A, melanger(L, 'a')); assert.notDeepEqual(A.slice(0, 8), B.slice(0, 8));
   assert.ok(A.slice(0, 200).every((x, k) => !k || source(x) !== source(A[k - 1])));
 });
+
+test('vue du ciel : terrain retrouvé au cadastre, voisin mesuré, mitoyenneté lue sur le plan', async () => {
+  const C = await import('../site/ciel.js'), la = 46, lo = 2, R = C.retour(la, lo), car = (x, y, w, z) => ({ type: 'MultiPolygon', coordinates: [[[[x, y], [x + w, y], [x + w, y + z], [x, y + z], [x, y]].map(p => { const [a, b] = R(p); return [b, a]; })]] });
+  const P = (id, m2, ...g) => ({ properties: { idu: id, contenance: m2 }, geometry: car(...g) }), B = (id, n, ...g) => ({ properties: { cleabs: id, nombre_de_logements: n, usage_1: n ? 'Résidentiel' : 'Annexe' }, geometry: car(...g) });
+  const jp = { features: [P('a', 1217, -10, -10, 40, 30), P('b', 802, 30, -10, 27, 30), P('c', 900, 57, -10, 30, 30)] }, voisin = B('v', 1, 60, 0, 10, 10), D = C.lireAutour(jp, { features: [B('m', 1, 0, 0, 12, 10), voisin, B('g', 0, 32, 0, 8, 8)] }, la, lo);
+  const e = C.etudier(D, { terrain: 2019 }); assert.equal(e.maison.id, 'm'); assert.deepEqual(e.L.map(p => p.id).sort(), ['a', 'b']); assert.ok(e.concorde); assert.equal(Math.round(e.voisins[0].d), 48); assert.equal(e.colle, 'non'); assert.equal(e.n50, 1);
+  const f = C.etudier(D, { terrain: 5555 }); assert.ok(!f.concorde); assert.equal(f.m2, 1217);
+  const g = C.etudier(C.lireAutour({ features: [P('a', 400, -10, -10, 22, 30), P('b', 400, 12, -10, 22, 30)] }, { features: [B('m', 1, 0, 0, 12, 10), B('w', 1, 12, 0, 12, 10)] }, la, lo), { terrain: 400 }); assert.equal(g.colle, 'oui');
+});
