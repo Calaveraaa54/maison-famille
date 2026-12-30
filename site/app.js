@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=48';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=48'; import * as FT from './famille.js?v=48';
-import { melanger, surLbc } from './melange.js?v=48';
-import { monter as monterCiel } from './vueciel.js?v=48';
-import { rever, embleme } from './songe.js?v=48';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=48';
-import { creerJeu } from './jeu.js?v=48';
-import { GUIDE, MANUEL } from './textes.js?v=48';
-import * as AL from './alertes.js?v=48';
-import * as HU from './humour.js?v=48';
-import * as LB from './lbc.js?v=48'; import * as LX from './lieux.js?v=48';
-import * as IN from './infos.js?v=48'; import { creerCourses } from './courses.js?v=48'; import { pasMaison } from './genre.js?v=48';
-import * as CM from './comparer.js?v=48'; import { poserEmojis } from './emojis.js?v=48'; poserEmojis(); import { creerVite } from './vite.js?v=48'; import { creerPatate, aimants } from './patate.js?v=48'; import { creerExcuse } from './excuse.js?v=48'; import { creerInvitations } from './inviter.js?v=48'; import { tirer } from './tirer.js?v=48'; import * as RX from './reactions.js?v=48'; import * as FL from './filtres.js?v=48'; import { affinerFrais } from './frais.js?v=48';
+import { analyser } from './analyse.mjs?v=49';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=49'; import * as FT from './famille.js?v=49';
+import { melanger, surLbc } from './melange.js?v=49';
+import { monter as monterCiel } from './vueciel.js?v=49';
+import { rever, embleme } from './songe.js?v=49';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=49';
+import { creerJeu } from './jeu.js?v=49';
+import { GUIDE, MANUEL } from './textes.js?v=49';
+import * as AL from './alertes.js?v=49';
+import * as HU from './humour.js?v=49';
+import * as LB from './lbc.js?v=49'; import * as LX from './lieux.js?v=49';
+import * as IN from './infos.js?v=49'; import { creerCourses } from './courses.js?v=49'; import { pasMaison } from './genre.js?v=49';
+import * as CM from './comparer.js?v=49'; import { poserEmojis } from './emojis.js?v=49'; poserEmojis(); import { creerVite } from './vite.js?v=49'; import { creerPatate, aimants } from './patate.js?v=49'; import { creerExcuse } from './excuse.js?v=49'; import { creerInvitations } from './inviter.js?v=49'; import { tirer } from './tirer.js?v=49'; import * as RX from './reactions.js?v=49'; import * as FL from './filtres.js?v=49'; import { affinerFrais } from './frais.js?v=49';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -84,12 +84,12 @@ function choisirNom(force) { const L = Object.keys(br('profils')); $('qui').inne
   $('qui').onclick = e => { const b = e.target.closest('[data-k]'); if (b) b.dataset.k ? entrer(b.dataset.k) : $('qui').close(); }; $('fq').onsubmit = e => { e.preventDefault(); const n = $('nom').value.trim().slice(0, 24), k = slug(n); if (k) entrer(k, n); }; }
 let nomVoulu = '';
 function entrer(k, nom) { moi = k; try { localStorage.setItem('moi', k); } catch { } nomVoulu = nom || k; monProfil(); if ($('qui').open) $('qui').close(); reprendre(); tout(); toast(`Bonjour ${nomDe(k)}`); }
-// La base refuse plus de 50 caractères ici : deux dates, deux lettres.
-function visiteDe(p) { const v = J(p.visite) || {}; return { avant: v.a ?? v.avant ?? '', fin: v.f ?? v.fin ?? '' }; }
+// La base refuse plus de 40 caractères ici : deux dates et une barre.
+function visiteDe(p) { const t = String(p.visite || ''); if (/^[\d:T-]*\|/.test(t)) { const [avant, fin] = t.split('|'); return { avant, fin }; } const v = J(t) || {}; return { avant: v.a ?? v.avant ?? '', fin: v.f ?? v.fin ?? '' }; }
 function reprendre() { const p = profil(moi), v = visiteDe(p), now = new Date().toISOString().slice(0, 16); const f = J(p.filtres); if (f) { FI = { ...FI, ...f, mot: '' }; delete FI.sens; if (!tris().length || !f.m && FI.tri === 'note') FI.tri = 'hasard'; FI = FL.propre(FI, CHV()); if (actifs().length && !choix().length) vider(); } FI.m = 1; 
   // La « dernière visite » change après 30 min d'absence, pour garder les nouveautés affichées pendant la visite en cours.
-  const cour = !v.fin || Date.now() - Date.parse(v.fin + 'Z') > 18e5; visite = cour ? v.fin || '' : v.avant || ''; majProfil({ visite: JSON.stringify({ a: visite, f: now }) }); }
-setInterval(() => { if (moi && D && !document.hidden) { const v = visiteDe(profil(moi)); majProfil({ visite: JSON.stringify({ a: v.avant || '', f: new Date().toISOString().slice(0, 16) }) }); } }, 3e5);
+  const cour = !v.fin || Date.now() - Date.parse(v.fin + 'Z') > 18e5; visite = cour ? v.fin || '' : v.avant || ''; majProfil({ visite: `${visite}|${now}` }); }
+setInterval(() => { if (moi && D && !document.hidden) { const v = visiteDe(profil(moi)); majProfil({ visite: `${v.avant || ''}|${new Date().toISOString().slice(0, 16)}` }); } }, 3e5);
 const neuf = a => visite ? (a.decouverte || a.vu1) > visite && a.nouveau !== false : !!a.nouveau;
 
 // ---- Navigation : six rubriques, une seule idée par rubrique ----
