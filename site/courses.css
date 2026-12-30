@@ -46,3 +46,4 @@ body[data-appli=courses],.cod{--plein:light-dark(#17803f,#1f9950);--bleu:light-d
 @media(prefers-reduced-motion:reduce){.cod[open],#comin .fini,.coch i{animation:none}}
 /* Sur l'accueil, la carte des jeux dit déjà qu'une partie attend ; ailleurs dans les courses, rien ne doit gêner la liste. */
 body:is([data-appli=accueil],[data-appli=courses]) :is(#jbu,#pbu,#ebu,#dbu){display:none!important}
+.cobz{margin-top:30px;padding:18px;border-radius:26px;background:var(--gris);max-width:760px}.cobz .bt{background:var(--carte);margin:12px 0 4px}
