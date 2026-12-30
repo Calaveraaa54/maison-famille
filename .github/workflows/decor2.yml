@@ -13,83 +13,76 @@ jobs:
         with: { node-version: 24 }
       - run: |
           cat > essai0.mjs <<'FINESSAI'
-          import { page } from './moteur/reseau.mjs'; import fs from 'node:fs'; fs.mkdirSync('/tmp/o/h', { recursive: true });
-          const U = `optimhome https://www.optimhome.com/fr/immobilier/vente/maison/creuse
-          squarehabitat https://www.squarehabitat.fr/annonces/achat/bien/maison/immobilier/auvergne-rhone-alpes/allier
-          squarehabitat2 https://www.squarehabitat.fr/annonces/achat/bien/maison/immobilier/auvergne-rhone-alpes/puy-de-dome
-          human https://www.human-immobilier.fr/bellac
-          human2 https://www.human-immobilier.fr/achat-maison-haute-vienne
-          etreproprio https://www.etreproprio.com/maison-a-vendre/23
-          clefschezmoi https://www.lesclefsdechezmoi.fr/achat-immobilier/creuse/
-          frenchproperty https://www.french-property.com/fr/bien-a-vendre/limousin/creuse
-          bienici https://www.bienici.com/recherche/achat/allier-03/maisonvilla
-          orpi-gervais https://www.orpi.com/stgervaisci/acheter/biens-en-vente
-          orpi-23 https://www.orpi.com/annonces-immobilieres-la-creuse-et-gueret/vente-maison/
-          orpi-issoire https://www.orpi.com/immovince.issoire/acheter/biens-en-vente
-          superimmo https://www.superimmo.com/achat/maison/auvergne-rhone-alpes/allier
-          acheterlouer https://www.acheter-louer.fr/achat-maison/allier-03
-          repimmo https://www.repimmo.com/immobilier/achat/maison/allier-03
-          avendrealouer https://www.avendrealouer.fr/recherche.html?pageIndex=1&typeIds=2&transactionId=1&localityIds=2-3
-          immonot https://www.immonot.com/immobilier/achat/maison/allier-03.html
-          immonot2 https://www.immonot.com/immobilier.do
-          guyhoquet https://www.guy-hoquet.com/biens/achat/maison/allier-03
-          arthurimmo https://www.arthurimmo.com/recherche,basic.htm?transactions=acheter&types%5B%5D=maison&localization=allier
-          ladresse https://www.ladresse.com/type_bien/3-28/achat-maison-allier.html
-          stephaneplaza https://www.stephaneplazaimmobilier.com/immobilier-acheter/maison/allier-03
-          nestenn https://www.nestenn.com/achat-maison-haute-vienne-87
-          cimm https://www.cimm.com/acheter/maison/creuse-23
-          megagence https://www.megagence.com/annonces/achat/maison/allier-03
-          efficity https://www.efficity.com/achat-immobilier/maison/creuse_23/
-          bsk https://bskimmobilier.com/annonces/achat/maison/allier-03
-          sextant https://www.sextantfrance.fr/fr/annonces
-          kw https://www.kwfrance.com/bien-a-vendre/maison/allier
-          immodiffusion https://www.immo-diffusion.fr/vente-maison/creuse-23
-          drhouse https://www.drhouse-immo.com/annonces/achat/maison/allier-03
-          expertimo https://www.expertimo.com/annonces/achat/maison/allier
-          noovimo https://www.noovimo.fr/acheter/maison/allier-03
-          lafor https://www.laforet.com/acheter/rechercher?filter%5Btypes%5D%5B0%5D=house&filter%5Bdepartments%5D%5B0%5D=03
-          topannonces https://www.topannonces.fr/annonces-immobilier-vente-maison-allier-u2.html
-          entreparticuliers https://www.entreparticuliers.com/annonces-immobilieres/vente/maison/allier-03
-          paruvendu-part https://www.paruvendu.fr/immobilier/vente/maison/allier-03/particulier/
-          residences https://www.residences-immobilier.com/fr/vente-maison-allier.html
-          maisonsapp https://www.maisonsetappartements.fr/fr/03/annonces-vente-maison-allier.html
-          lamontagne https://immo.lamontagne.fr/vente/maison/allier-03/
-          ouestfr https://www.ouestfrance-immo.com/acheter/maison/allier-03/
-          greenacres https://www.green-acres.fr/maisons/allier
-          terresdefrance https://www.proprietes-rurales.com/
-          cendrillon https://www.cendrillon-immobilier.fr/
-          cendrillon2 https://www.cendrillon-immobilier.com/
-          vertbleu https://www.vert-et-bleu-immobilier.com/
-          vertbleu2 https://www.vertetbleu-immobilier.com/
-          auvergneproperties https://www.auvergne-properties.com/
-          udi https://www.udi-immobilier.com/
-          salvert https://www.salvert.com/
-          naudon https://www.naudon-immobilier.com/
-          naudon2 https://www.naudon-immobilier.fr/
-          rapinat https://www.rapinat-immobilier.com/
-          bostimmo https://www.bostimmo.com/
-          bostimmo2 https://www.bost-immo.com/
-          simonin https://www.simonin-immobilier.com/
-          monagence https://www.monagence-immobiliere.fr/
-          apibrioude https://www.api-immobilier-brioude.com/
-          immonova https://www.immonova.fr/
-          hektor https://www.hektor-immobilier.com/
-          campagne https://www.alacampagne-immobilier.com/
-          alacampagne2 https://www.a-la-campagne.fr/
-          limousines https://www.limousines-immobilier.com/
-          coste https://www.coste-immobilier.com/
-          au16immo https://www.au16immo.fr/
-          kaf https://www.kaf-immobilier.fr/
-          brivet https://www.brivet-raffin.com/
-          fch https://www.fch-immobilier.com/
-          jeannedarc https://www.vichyjeannedarcimmobilier.fr/
-          ravel https://www.agence-ravel.fr/
-          aubussonimmo https://www.aubusson-immobilier.fr/
-          simonin2 https://www.simonin-immo.fr/`.split('\n').map(l => l.split(' '));
+          import { page } from './moteur/reseau.mjs'; import fs from 'node:fs'; fs.mkdirSync('/tmp/o', { recursive: true });
+          const U = `clefs2 https://www.lesclefsdechezmoi.fr/achat-immobilier/creuse/?page=2
+          clefs3 https://www.lesclefsdechezmoi.fr/achat-immobilier/creuse/maisons/
+          clefs1 https://www.lesclefsdechezmoi.fr/achat-immobilier/allier/
+          clefsfiche https://www.lesclefsdechezmoi.fr/achat-immobilier/creuse/aubusson/maisons/maison-2chambres-58m2-5471461.html
+          french1 https://www.french-property.com/fr/bien-a-vendre
+          french2 https://www.french-property.com/fr/immobilier-a-vendre/auvergne/allier
+          french3 https://www.french-property.com/properties-for-sale?departments=03
+          top1 https://www.topannonces.fr/vente-maison/
+          top2 https://www.topannonces.fr/vente-maison/allier-03/
+          orpi03 https://www.orpi.com/annonces-immobilieres-allier/vente-maison/
+          orpi63 https://www.orpi.com/annonces-immobilieres-puy-de-dome/vente-maison/
+          orpi19 https://www.orpi.com/annonces-immobilieres-correze/vente-maison/
+          orpi87 https://www.orpi.com/annonces-immobilieres-haute-vienne/vente-maison/
+          orpi15 https://www.orpi.com/annonces-immobilieres-cantal/vente-maison/
+          orpi23p https://www.orpi.com/annonces-immobilieres-la-creuse-et-gueret/vente-maison/?page=2
+          au16 https://www.au16immo.fr/nos-biens-vente
+          auvp https://www.auvergne-properties.com/fr/liste.htm?menu=6&page=1
+          bost https://www.bostimmo.com/fr/vente/maison
+          limo https://www.limousines-immobilier.com/vente/maison
+          arthur https://www.arthurimmo.com/immobilier/pays/achat/bien-maison/france.htm
+          arthur03 https://www.arthurimmo.com/immobilier/departement/achat/bien-maison/allier-03.htm
+          fchi https://www.fchimmobilier.com/vente/maisons/1
+          naud https://www.naudon-immobilier.fr/vente/maison-villa/1
+          cend https://www.cendrillonimmobilier.com/vente/1
+          cend2 https://www.cendrillonimmobilier.com/vente/2
+          lfg https://www.laforet.com/agence-immobiliere/gueret/acheter
+          lfm https://www.laforet.com/agence-immobiliere/montlucon/acheter
+          lfv https://www.laforet.com/agence-immobiliere/vichy/acheter
+          lfb https://www.laforet.com/agence-immobiliere/brive/acheter
+          sq https://www.squarehabitat.fr/annonces/achat/bien/maison/immobilier/auvergne-rhone-alpes/allier/montlucon-03100
+          sq2 https://www.squarehabitat.fr/annonces/achat/bien/maison/immobilier/auvergne-rhone-alpes/haute-loire/brioude-43100
+          sq3 https://www.squarehabitat.fr/annonces/achat/bien/maison/immobilier/nouvelle-aquitaine/creuse/gueret-23000
+          immonot03 https://www.immonot.com/immobilier-notaire/achat-maison-allier-03.html
+          immonotv https://www.immonot.com/annonces/achat/maison/allier
+          gh https://www.guy-hoquet.com/recherche/achat-vente
+          nest https://nestenn.com/acheter
+          kwf https://www.kwfrance.com/
+          imd https://www.immo-diffusion.fr/
+          mega https://www.megagence.com/acheter
+          swixim https://www.swixim.com/fr/ventes
+          imoc https://www.imoconseil.com/achat/maison/allier-03/
+          lep https://www.lepartenaire.immo/
+          prop https://www.proprietes-privees.com/annonces-immobilieres/vente/maison/allier-03
+          capi https://www.capifrance.fr/achat/maison/allier-03
+          dome https://www.dome-immobilier.com/
+          sancy https://www.sancy-immobilier.com/
+          combr https://www.combrailles-immobilier.com/
+          combr2 https://www.combrailles-immobilier.fr/
+          bourb https://www.bourbonnais-immobilier.com/
+          bourb2 https://www.bourbonnais-immobilier.fr/
+          bocage https://www.bocage-immobilier.fr/
+          troncais https://www.troncais-immobilier.fr/
+          creuseimmo https://www.creuse-immobilier.com/
+          limimmo https://www.limousin-immobilier.com/
+          lim2 https://www.limousin-property.com/
+          xaintrie https://www.xaintrie-immobilier.fr/
+          cantalimmo https://www.cantal-immobilier.com/
+          artense https://www.artense-immobilier.fr/
+          livradois https://www.livradois-immobilier.com/
+          thiersimmo https://www.thiers-immobilier.com/
+          charroux https://www.charroux-immobilier.com/
+          immoboul https://www.immoboulevard.com/
+          beauximmo https://www.beauximmo.fr/
+          agenceducentre https://www.agenceducentre-immobilier.fr/
+          immobilierducoin https://www.limmobilierducoin.fr/`.split('\n').map(l => l.split(' '));
           const G = Map.groupBy(U, x => new URL(x[1]).host);
-          await Promise.all([...G.values()].map(async L => { for (const [n, u] of L) { let s = `\n## ${n} ${u}\n`; try { const r = await page(u, 800), h = r.texte; const H = [...new Set([...h.matchAll(/href=["']([^"'#]+)["']/g)].map(m => m[1]))], P = [...h.matchAll(/(\d{1,3}(?:[\s\u202f\u00a0]|&nbsp;|&#8239;|\.)\d{3})(?:[\s\u202f\u00a0]|&nbsp;|&#8239;)*(?:€|&euro;)/g)].length, M = H.filter(x => /maison|bien|propriete|annonce|detail|vente/i.test(x) && /\d{3,}/.test(x) && !/\.(?:css|js|png|jpe?g|svg|webp|ico|woff2?)/.test(x)); s += `${r.statut} ${r.url !== u ? '-> ' + r.url : ''} ${h.length} prix ${P} liens ${H.length} biens ${M.length}\n` + M.slice(0, 5).join('\n') + '\nMENU ' + H.filter(x => /vente|acheter|achat|bien|annonce|nos-|page|catalog/i.test(x) && !M.includes(x) && !/\.(?:css|js|png|jpe?g|svg|webp)/.test(x)).slice(0, 8).join(' | '); const EX = []; for (const x of M.slice(0, 3)) { const k = h.indexOf(x); EX.push(h.slice(Math.max(0, k - 500), k + 900).replace(/\s+/g, ' ')); } if (M.length > 5) s += '\nEXTRAIT ' + EX.slice(1, 2).join('') + '\nPAGES ' + H.filter(x => /[?&/](?:page|p|pg)[=\-\/]?\d/i.test(x)).slice(0, 5).join(' | '); } catch (e) { s += 'ERREUR ' + String(e).slice(0, 120) + ' ' + (e.cause?.code || ''); } console.log(s); } }));
+          await Promise.all([...G.values()].map(async L => { for (const [n, u] of L) { let s = `\n## ${n} ${u}\n`; try { const r = await page(u, 800), h = r.texte; const H = [...new Set([...h.matchAll(/href=["']([^"'#]+)["']/g)].map(m => m[1].replace(/&amp;/g, '&')))], P = [...h.matchAll(/(\d{1,3}(?:[\s\u202f\u00a0]|&nbsp;|&#8239;|&#160;|\.)\d{3})(?:[\s\u202f\u00a0]|&nbsp;|&#8239;|&#160;)*(?:€|&euro;|&#8364;)/g)].length, M = H.filter(x => /maison|villa|ferme|propriete|annonce|detail|vente|for-sale/i.test(x) && /\d{3,}/.test(x) && !/\.(?:css|js|png|jpe?g|svg|webp|ico|woff2?)/.test(x)); s += `${r.statut} ${r.url !== u ? '-> ' + r.url : ''} ${h.length} prix ${P} liens ${H.length} biens ${M.length} titre ${h.match(/<title>([^<]*)/i)?.[1]?.trim().slice(0, 90)}\n` + [...M.slice(0, 3), ...M.slice(-2)].join('\n') + '\nPAGES ' + H.filter(x => /(?:page|p|pg|pagination|offset|start)[=\-\/]?\d|\/\d{1,2}\/?$/i.test(x)).slice(0, 7).join(' | ') + '\nMENU ' + H.filter(x => /vente|acheter|achat|biens?|annonces?|maison|departement|allier|creuse/i.test(x) && !M.includes(x) && !/\.(?:css|js|png|jpe?g|svg|webp)/.test(x)).slice(0, 12).join(' | '); } catch (e) { s += 'ERREUR ' + String(e).slice(0, 120) + ' ' + (e.cause?.code || ''); } console.log(s); } }));
           FINESSAI
           node essai0.mjs  2>&1 | tail -400 | tee /tmp/journal.txt || true
           mkdir -p /tmp/o; cp /tmp/journal.txt /tmp/o/
           git config user.name atelier; git config user.email atelier@example.invalid
-          git checkout -q --orphan atelier-deux; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "src0b"; git push -qf origin atelier-deux
+          git checkout -q --orphan atelier-deux; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "src1"; git push -qf origin atelier-deux
