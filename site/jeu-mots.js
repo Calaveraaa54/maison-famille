@@ -1,5 +1,7 @@
-// Les duos de la pièce rapportée : deux mots très connus qui partagent trois ou quatre indices évidents, et se séparent sur un autre. Trop proches (abeille et guêpe), la manche est injouable. Un joueur reçoit l'un, tous les autres reçoivent l'autre. « Mot#sens » : même mot, ou même son, mais pas le même sens. Le troisième morceau est la blague du verdict.
+// Les duos du faux cousin : deux mots très connus qui partagent trois ou quatre indices évidents, et se séparent sur un autre. Trop proches (abeille et guêpe), la manche est injouable. Un joueur reçoit l'un, tous les autres reçoivent l'autre. « Mot#sens » : même mot, ou même son, mais pas le même sens. Le troisième morceau est la blague du verdict.
 // Les deux mots d'une manche voyagent avec la partie : modifier cette liste ne change jamais une partie en cours.
+// Les thèmes drôles : ils sortent en premier.
+const R = ``;
 const D = `
 La baleine~Le requin~Un seul des deux mérite une musique qui fait peur.
 Batman~Zorro~Deux hommes masqués qui sortent la nuit. Leurs mères s'inquiètent.
@@ -21,7 +23,7 @@ Elvis Presley~Johnny Hallyday
 Louis XIV~Le roi~L'État, c'est l'autre.
 Mozart~Beethoven
 Charlie Chaplin~Louis de Funès~L'un ne parlait pas. L'autre, on aurait bien aimé.
-L'OM~Le PSG~On ne dira pas lequel est la pièce rapportée. Mais on a tous une idée.
+L'OM~Le PSG~On ne dira pas lequel est le faux cousin. Mais on a tous une idée.
 Le coca~Le café~Les deux empêchent de dormir. Surtout l'addition.
 Le coca~Le Pepsi~« Vous avez du Coca ? » « Pepsi, ça ira ? » Non. Ça n'ira pas.
 McDonald's~Le restaurant~On va dire que ça compte.
@@ -29,7 +31,7 @@ Ikea~Les Lego~Dans les deux cas, il manque une pièce.
 Le chat~Le chien~L'un t'aime. L'autre te tolère.
 Le loup~Le chien~Même famille. Comme vous.
 Le cheval~La moto
-La poule~L'œuf~Lequel était là en premier ? La pièce rapportée.
+La poule~L'œuf~Lequel était là en premier ? Le faux cousin.
 Le canard#animal~Le canard#journal
 La girafe~La tour Eiffel~Vues d'en bas, c'est exactement pareil.
 L'escargot~La caravane~Lent, avec la maison sur le dos.
@@ -132,12 +134,12 @@ La poule~Le canard#animal
 L'ours~Le panda
 Le hérisson~L'écureuil~Dans les deux cas, on s'arrête en voiture.
 Le hibou~La chauve-souris
-Le moustique~L'araignée~Personne n'a voulu défendre la pièce rapportée.
+Le moustique~L'araignée~Personne n'a voulu défendre le faux cousin.
 La raclette~La fondue~Même odeur dans le salon pendant trois jours.
 Les crêpes~Les gaufres
 Le croissant~Le pain au chocolat~On ne dira pas chocolatine. On tient à la paix des ménages.
 Le fromage~Le saucisson~L'apéro tient debout grâce à eux.
-Le hamburger~Le kebab~Salade, tomate, pièce rapportée.
+Le hamburger~Le kebab~Salade, tomate, faux cousin.
 Le hamburger~Le hot-dog
 Le café~Le thé
 La fraise~La cerise
@@ -271,4 +273,5 @@ const A = {"Dark Vador":["vador"],"Le Père Noël":["pere noel"],"Sherlock Holme
 // Comment désigner un sens, quand les deux mots s'écrivent pareil.
 const S = {"fruit de mer":"mer coquillage crustace","sport":"sport course jogging footing marathon athletisme","magasin":"magasin boutique chaussures supermarche courses marque","opérateur":"operateur telephone internet forfait marque","téléphone":"telephone iphone apple marque","route":"route croisement rond voiture","baskets":"baskets chaussures marque","planète":"planete espace ciel","agriculture":"agriculture ferme ble tracteur","football":"football foot sport","meubles":"meubles magasin canape","électroménager":"electromenager magasin marque","supermarché":"supermarche magasin courses","jeux":"jeux argent poker roulette","fruit":"fruit legume manger","métier":"metier justice tribunal droit loi juge","dessert":"dessert creme cornet manger","miroir":"miroir reflet","animal":"animal bete rongeur","ordinateur":"ordinateur informatique ordi clic","pain":"pain boulangerie","magie":"magie magique magicien sorcier","gâteau":"gateau patisserie dessert cuisine","orage":"orage foudre meteo ciel","chocolat":"chocolat dessert","barbe":"barbe raser rasage","arme":"arme guerre bombe explosif","poisson":"poisson peche canne","chantier":"chantier travaux construction engin","oiseau":"oiseau animal","bouteille":"bouteille vin liege","voitures":"voitures voiture route circulation embouteillage","couvent":"couvent soeur nonne eglise","musique":"musique instrument chant tambour","bois":"bois cheminee feu","voiture":"voiture auto pile","jeu":"jeu jouer cartes","pays":"pays geographie route plan","journal":"journal presse","arbre":"arbre foret automne","papier":"papier cahier ecrire","monnaie":"monnaie argent euro","théâtre":"theatre spectacle acteur","boire":"boire bistrot cafe comptoir","manger":"manger nourriture legume","yeux":"yeux oeil vue contact"};
 const mot = x => { const [m, s = ''] = x.split('#'); return { x, m, s, a: A[x] || [], z: s ? [s, ...(S[s] || '').split(' ')].filter(Boolean) : [] }; };
-export const PAIRES = D.trim().split('\n').map(l => { const [a, b, j = ''] = l.split('~'); return { a: mot(a), b: mot(b), j }; });
+const lireD = (t, r) => t.trim().split('\n').filter(Boolean).map(l => { const [a, b, j = ''] = l.split('~'); return { a: mot(a), b: mot(b), j, r }; });
+export const PAIRES = [...lireD(R, 1), ...lireD(D, 0)];
