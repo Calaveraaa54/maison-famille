@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=54';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=54'; import * as FT from './famille.js?v=54';
-import { melanger, surLbc } from './melange.js?v=54';
-import { monter as monterCiel } from './vueciel.js?v=54';
-import { rever, embleme } from './songe.js?v=54';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=54';
-import { creerJeu } from './jeu.js?v=54';
-import { GUIDE, MANUEL } from './textes.js?v=54';
-import * as AL from './alertes.js?v=54';
-import * as HU from './humour.js?v=54';
-import * as LB from './lbc.js?v=54'; import * as LX from './lieux.js?v=54';
-import * as IN from './infos.js?v=54'; import { creerCourses } from './courses.js?v=54'; import { pasMaison } from './genre.js?v=54';
-import * as CM from './comparer.js?v=54'; import { poserEmojis } from './emojis.js?v=54'; poserEmojis(); import { creerVite } from './vite.js?v=54'; import { creerPatate, aimants } from './patate.js?v=54'; import { creerExcuse } from './excuse.js?v=54'; import { creerArcade } from './arcade.js?v=54'; import { creerInvitations } from './inviter.js?v=54'; import { tirer } from './tirer.js?v=54'; import * as RX from './reactions.js?v=54'; import * as FL from './filtres.js?v=54'; import { affinerFrais } from './frais.js?v=54';
+import { analyser } from './analyse.mjs?v=55';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=55'; import * as FT from './famille.js?v=55';
+import { melanger, surLbc } from './melange.js?v=55';
+import { monter as monterCiel } from './vueciel.js?v=55';
+import { rever, embleme } from './songe.js?v=55';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=55';
+import { creerJeu } from './jeu.js?v=55';
+import { GUIDE, MANUEL } from './textes.js?v=55';
+import * as AL from './alertes.js?v=55';
+import * as HU from './humour.js?v=55';
+import * as LB from './lbc.js?v=55'; import * as LX from './lieux.js?v=55';
+import * as IN from './infos.js?v=55'; import { creerCourses } from './courses.js?v=55'; import { pasMaison } from './genre.js?v=55';
+import * as CM from './comparer.js?v=55'; import { poserEmojis } from './emojis.js?v=55'; poserEmojis(); import { creerVite } from './vite.js?v=55'; import { creerPatate, aimants } from './patate.js?v=55'; import { creerExcuse } from './excuse.js?v=55'; import { creerArcade } from './arcade.js?v=55'; import { creerInvitations } from './inviter.js?v=55'; import { tirer } from './tirer.js?v=55'; import * as RX from './reactions.js?v=55'; import * as FL from './filtres.js?v=55'; import { affinerFrais } from './frais.js?v=55';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
