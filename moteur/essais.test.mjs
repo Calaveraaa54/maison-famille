@@ -163,3 +163,9 @@ test('vue du ciel : terrain retrouvé au cadastre, voisin mesuré, mitoyenneté 
   const f = C.etudier(D, { terrain: 5555 }); assert.ok(!f.concorde); assert.equal(f.m2, 1217);
   const g = C.etudier(C.lireAutour({ features: [P('a', 400, -10, -10, 22, 30), P('b', 400, 12, -10, 22, 30)] }, { features: [B('m', 1, 0, 0, 12, 10), B('w', 1, 12, 0, 12, 10)] }, la, lo), { terrain: 400 }); assert.equal(g.colle, 'oui');
 });
+
+test('rêve : chaque maison passe avant qu\'une revienne, et les blagues ne citent que de vrais chiffres', async () => {
+  const { tirage, blagues } = await import('../site/songe.js'), m = new Map(); globalThis.localStorage = { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const L = ['a', 'b', 'c', 'd'], A = [1, 2, 3, 4].map(() => tirage('t', L)); assert.equal(new Set(A).size, 4); assert.notEqual(tirage('t', L), A[3]); delete globalThis.localStorage;
+  const B = blagues({ trajets: [120, 345], faits: {}, couts: { prix: 90000 } }, ['Ici', 'Là']).map(x => x[1]).join(' '); assert.match(B, /5 h 45 depuis Là/); assert.doesNotMatch(B, /undefined|NaN|null|m²|habitants|Énergie/);
+});
