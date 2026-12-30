@@ -1,0 +1,8 @@
+// Tirer la page vers le bas pour l'actualiser. Les navigateurs le font déjà ; une application posée sur l'écran d'accueil d'un iPhone, non.
+export function tirer(rafraichir, embleme) {
+  if (!(navigator.standalone === true)) return; let y0 = null, x0 = 0, d = 0, z = null, occupe = false;
+  const fin = () => { if (z) { z.style.transition = 'transform .3s,opacity .3s'; z.style.transform = 'translate(-50%,-60px)'; z.style.opacity = 0; const q = z; z = null; setTimeout(() => q.remove(), 320); } y0 = null; d = 0; };
+  addEventListener('touchstart', e => { if (occupe || e.touches.length !== 1 || scrollY > 0 || document.querySelector('dialog[open]') || e.target.closest?.('input,textarea,.leaflet-container,#v-carte')) return; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchmove', e => { if (y0 === null || occupe) return; const dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0); if (!z && (dy < 12 || dx > dy || scrollY > 0)) { if (dx > 14 || dy < -4) y0 = null; return; } d = Math.min(120, dy * .5); if (!z) { z = document.createElement('div'); z.className = 'tir'; z.innerHTML = embleme; document.body.append(z); } z.style.transform = `translate(-50%,${d - 20}px)`; z.firstElementChild.style.transform = `rotate(${d * 3.4}deg)`; z.classList.toggle('pret', d >= 62); }, { passive: true });
+  addEventListener('touchend', async () => { if (!z) { y0 = null; return; } if (d < 62) return fin(); occupe = true; z.firstElementChild.style.transform = ''; z.classList.add('tour'); z.style.transform = 'translate(-50%,46px)'; try { navigator.vibrate?.(15); } catch { } await rafraichir(); occupe = false; fin(); }); addEventListener('touchcancel', fin);
+}
