@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=33';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=33';
-import { melanger, surLbc } from './melange.js?v=33';
-import { monter as monterCiel } from './vueciel.js?v=33';
-import { rever, embleme } from './songe.js?v=33';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=33';
-import { creerJeu } from './jeu.js?v=33';
-import { GUIDE, MANUEL } from './textes.js?v=33';
-import * as AL from './alertes.js?v=33';
-import * as HU from './humour.js?v=33';
-import * as LB from './lbc.js?v=33'; import * as LX from './lieux.js?v=33';
-import * as IN from './infos.js?v=33';
-import * as CM from './comparer.js?v=33'; import { poserEmojis } from './emojis.js?v=33'; poserEmojis(); import * as RX from './reactions.js?v=33'; import * as FL from './filtres.js?v=33'; import { affinerFrais } from './frais.js?v=33';
+import { analyser } from './analyse.mjs?v=34';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=34';
+import { melanger, surLbc } from './melange.js?v=34';
+import { monter as monterCiel } from './vueciel.js?v=34';
+import { rever, embleme } from './songe.js?v=34';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=34';
+import { creerJeu } from './jeu.js?v=34';
+import { GUIDE, MANUEL } from './textes.js?v=34';
+import * as AL from './alertes.js?v=34';
+import * as HU from './humour.js?v=34';
+import * as LB from './lbc.js?v=34'; import * as LX from './lieux.js?v=34';
+import * as IN from './infos.js?v=34';
+import * as CM from './comparer.js?v=34'; import { poserEmojis } from './emojis.js?v=34'; poserEmojis(); import * as RX from './reactions.js?v=34'; import * as FL from './filtres.js?v=34'; import { affinerFrais } from './frais.js?v=34';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
