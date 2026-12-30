@@ -16,7 +16,7 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp envoi/code.tar.xz app.tar.xz
-          echo "ae9a857963a259d74e37bbd2a612f094fbe44ffa87a89c93665fc63931e617c8  app.tar.xz" | sha256sum -c
+          echo "2544b12fea01a1de4cbbafdf77c56b741dab70dd7b60475078354a3afc8e4919  app.tar.xz" | sha256sum -c
           mkdir neuf; tar -xJf app.tar.xz -C neuf
           cd site-en-ligne; git rev-parse HEAD
           # Le code est remplacé, les annonces en ligne restent celles du robot.
