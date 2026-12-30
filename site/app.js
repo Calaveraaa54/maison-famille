@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=39';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=39'; import * as FT from './famille.js?v=39';
-import { melanger, surLbc } from './melange.js?v=39';
-import { monter as monterCiel } from './vueciel.js?v=39';
-import { rever, embleme } from './songe.js?v=39';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=39';
-import { creerJeu } from './jeu.js?v=39';
-import { GUIDE, MANUEL } from './textes.js?v=39';
-import * as AL from './alertes.js?v=39';
-import * as HU from './humour.js?v=39';
-import * as LB from './lbc.js?v=39'; import * as LX from './lieux.js?v=39';
-import * as IN from './infos.js?v=39';
-import * as CM from './comparer.js?v=39'; import { poserEmojis } from './emojis.js?v=39'; poserEmojis(); import { creerVite } from './vite.js?v=39'; import { creerPatate, aimants } from './patate.js?v=39'; import * as RX from './reactions.js?v=39'; import * as FL from './filtres.js?v=39'; import { affinerFrais } from './frais.js?v=39';
+import { analyser } from './analyse.mjs?v=40';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=40'; import * as FT from './famille.js?v=40';
+import { melanger, surLbc } from './melange.js?v=40';
+import { monter as monterCiel } from './vueciel.js?v=40';
+import { rever, embleme } from './songe.js?v=40';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=40';
+import { creerJeu } from './jeu.js?v=40';
+import { GUIDE, MANUEL } from './textes.js?v=40';
+import * as AL from './alertes.js?v=40';
+import * as HU from './humour.js?v=40';
+import * as LB from './lbc.js?v=40'; import * as LX from './lieux.js?v=40';
+import * as IN from './infos.js?v=40';
+import * as CM from './comparer.js?v=40'; import { poserEmojis } from './emojis.js?v=40'; poserEmojis(); import { creerVite } from './vite.js?v=40'; import { creerPatate, aimants } from './patate.js?v=40'; import * as RX from './reactions.js?v=40'; import * as FL from './filtres.js?v=40'; import { affinerFrais } from './frais.js?v=40';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.

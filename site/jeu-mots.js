@@ -1,7 +1,66 @@
 // Les duos du faux cousin : deux mots très connus qui partagent trois ou quatre indices évidents, et se séparent sur un autre. Trop proches (abeille et guêpe), la manche est injouable. Un joueur reçoit l'un, tous les autres reçoivent l'autre. « Mot#sens » : même mot, ou même son, mais pas le même sens. Le troisième morceau est la blague du verdict.
 // Les deux mots d'une manche voyagent avec la partie : modifier cette liste ne change jamais une partie en cours.
 // Les thèmes drôles : ils sortent en premier.
-const R = ``;
+const R = `
+Le lama~Le chameau~Un seul crache quand on le contrarie. Non, les deux.
+Le nasique~L'éléphant de mer~Même nez que tonton après l'apéro.
+Le chihuahua~Le bouledogue~L'un aboie. L'autre ronfle.
+Le komondor~La serpillière~On en a déjà rincé un par erreur.
+Le caniche~Le mouton~Un seul a payé pour cette coupe.
+Le chat sans poils~Le poulet cru~Vérifiez bien avant d'enfourner.
+Le rat-taupe nu~La saucisse~Un seul va sur le barbecue. En principe.
+Le dindon~Le paon~L'un fait la roue. L'autre fait Noël.
+L'autruche~La danseuse de cancan~Mêmes plumes, mêmes jambes.
+L'autruche~Le plumeau~Un seul court quand on ouvre la porte.
+Le paresseux~La sieste~Toute ressemblance avec le dimanche est voulue.
+Le phoque~La sieste~Toute la journée sur le ventre.
+Le pigeon~Le touriste~Les deux mangent devant les monuments.
+Le hamster~L'écureuil~Eux aussi stockent pour l'hiver. Dans les joues.
+Le manchot~La serveuse~Même costume. Une seule attend un pourboire.
+Le cochon d'Inde~La perruque~Un des deux est vivant. Le coiffeur hésite.
+La limace~Le suppositoire~Personne n'en veut.
+Le thermomètre~Le suppositoire~Même destination.
+La brosse à toilettes~Le blaireau~Surtout, ne pas les ranger ensemble.
+Le dentier~Le casse-noisette~Un seul passe la nuit dans un verre.
+Le nain de jardin~Le casse-noisette~Aucun des deux ne paie de loyer.
+Le slip~Le parachute~À partir d'une certaine taille, c'est pareil.
+Les toilettes sèches~Le trône~On y réfléchit beaucoup.
+Le pot de chambre~La soupière~Ne pas confondre à table.
+Le coussin péteur~Le ballon~Un seul fait rire en se dégonflant.
+Le camembert~Les chaussettes sales~Le chien n'a pas su les départager.
+Le munster~Les pieds~Il y a débat, même les yeux ouverts.
+Le tofu~L'éponge~Une question de sauce.
+Le flamant gonflable~Le canard de bain~Deux oiseaux qui ne savent pas voler.
+Le Manneken-Pis~Le tuyau d'arrosage~Même métier.
+L'épouvantail~Le mannequin~Un seul fait fuir les gens. Lequel ?
+Le concombre de mer~Le cornichon~Un seul va avec la raclette.
+Le cactus~L'oursin~On ne s'assoit sur aucun des deux.
+Le ronfleur~Le marteau-piqueur~Un seul s'arrête à midi.
+Le clown~Le mime~L'un des deux a la politesse de se taire.
+Le karaoké~Le chat qui miaule~Les voisins ont voté.
+Le karaoké~L'âne~Fermez les yeux, écoutez.
+Le yoga~Le Twister~On s'en relève rarement avec dignité.
+Le pédalo~Le cygne~L'un des deux mord.
+Le teckel~Le hot-dog~Surtout avec le petit manteau.
+La vache~Le dalmatien~Même imprimé.
+L'escargot~La caravane~Même vitesse sur l'A6.
+Le coq~Le réveil~Un seul a un bouton pour l'arrêter.
+Le lapin angora~La barbe à papa~Goûtez avant de caresser.
+Le papier toilette~La barbe à papa~On en tire toujours trop.
+Le pangolin~L'artichaut~Un seul se mange avec les doigts.
+Le poisson-globe~Le ballon~Ne le vexez pas.
+La taupe~Le mineur~Aucun des deux ne voit la sortie.
+Le tatou~Le casque de vélo~Un seul marche tout seul.
+La raie~Le plombier~On ne fera pas de commentaire.
+Le poisson pané~Le lingot d'or~Le même prix, bientôt.
+La bouse de vache~Le gâteau raté~On goûte par politesse.
+Le cheval à bascule~Le rodéo~Même fin : par terre.
+L'aspirateur~L'éléphant~Ça dépend du modèle.
+Le poireau~Le parapluie~On les oublie dans le bus.
+La courgette géante~La batte de baseball~Le jardinier est très fier.
+Le spaghetti~Le lacet~On a tous un cousin qui a essayé.
+Le kiwi~Le genou~Poilu, et personne ne sait comment l'éplucher.
+`;
 const D = `
 La baleine~Le requin~Un seul des deux mérite une musique qui fait peur.
 Batman~Zorro~Deux hommes masqués qui sortent la nuit. Leurs mères s'inquiètent.
@@ -34,7 +93,6 @@ Le cheval~La moto
 La poule~L'œuf~Lequel était là en premier ? Le faux cousin.
 Le canard#animal~Le canard#journal
 La girafe~La tour Eiffel~Vues d'en bas, c'est exactement pareil.
-L'escargot~La caravane~Lent, avec la maison sur le dos.
 La tortue~Le lapin~Le plus lent a quand même été accusé.
 Le hérisson~Le cactus~Ça pique, mais on les aime.
 Le pingouin~Le notaire~Même costume. Même démarche.
