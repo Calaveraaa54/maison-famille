@@ -16,7 +16,7 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp envoi/code.tar.xz app.tar.xz
-          echo "1564704e508fa11a08aeb77fb0a6bee98d31f7bdcb6817dbd5cd72e49721e491  app.tar.xz" | sha256sum -c
+          echo "ed5f4f8dc86a2e8c2560061101dd719670b94f7449ecdad3df0a1ae0bdeb7f53  app.tar.xz" | sha256sum -c
           mkdir neuf; tar -xJf app.tar.xz -C neuf
           mkdir -p neuf/site/jeu/mots; for t in envoi/duos-*.tar; do tar -xf "$t" -C neuf/site/jeu/mots; done
           mkdir -p neuf/site/emoji; for t in envoi/emo-*.tar; do tar -xf "$t" -C neuf/site/emoji; done; ls neuf/site/emoji | wc -l
