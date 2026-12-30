@@ -36,3 +36,6 @@ export const nouvelId = () => Date.now().toString(36) + Math.random().toString(3
 export async function envoyerPhoto(id, donnees) { if (!famille.partage) { ecrireL('photo-' + id, donnees); return; } const r = await fetch(adresse('photos/' + id), { method: 'PUT', body: JSON.stringify(donnees) }); if (!r.ok) throw new Error('photo ' + r.status); }
 const memoPhoto = new Map();
 export function photo(id, v = '') { const m = id + v; if (!memoPhoto.has(m)) memoPhoto.set(m, famille.partage ? fetch(adresse('photos/' + id)).then(r => r.json()).catch(() => null) : Promise.resolve(lireL('photo-' + id, null))); return memoPhoto.get(m); }
+
+// Relit ce qui est vraiment enregistré, pour ne jamais annoncer un envoi qui n'est pas arrivé.
+export const relire = async c => { const r = await fetch(adresse('direct/' + c), { cache: 'no-store' }); if (!r.ok) throw new Error('refus ' + r.status); return r.json(); };
