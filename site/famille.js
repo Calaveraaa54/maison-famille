@@ -19,7 +19,7 @@ export async function demarrer(ecoute) {
   // Appareil qui connaît déjà la famille : affichage immédiat, le direct arrive ensuite. Premier passage : 5 s au plus.
   await new Promise(fin => {
     const t = setTimeout(fin, Object.keys(famille.arbre.profils || {}).length ? 350 : 5000), es = new EventSource(adresse('direct'));
-    const recu = (e, fusion) => { const m = JSON.parse(e.data); if (fusion) for (const [k, v] of Object.entries(m.data || {})) poser(m.path + '/' + k, v); else poser(m.path, m.data); for (const [c, v] of file()) poser(c, v); garder(); famille.enLigne = famille.recu = true; clearTimeout(t); fin(); famille.ecoute(); vider(); };
+    const recu = (e, fusion) => { const m = JSON.parse(e.data); if (/^\/msgs\/tr-/.test(m.path)) { poser(m.path, m.data); famille.trait?.(m.path.slice(6)); return; } if (fusion) for (const [k, v] of Object.entries(m.data || {})) poser(m.path + '/' + k, v); else poser(m.path, m.data); for (const [c, v] of file()) poser(c, v); garder(); famille.enLigne = famille.recu = true; clearTimeout(t); fin(); famille.ecoute(); vider(); };
     es.addEventListener('put', e => recu(e, false)); es.addEventListener('patch', e => recu(e, true));
     es.onerror = () => { if (famille.enLigne) { famille.enLigne = false; famille.ecoute(); } }; es.onopen = () => { famille.enLigne = true; };
     es.addEventListener('cancel', () => { famille.partage = false; famille.refus = true; es.close(); fin(); famille.ecoute(); });
@@ -32,6 +32,9 @@ async function vider() {
   try { for (let q = file(); q.length; q = file()) { const [c, v] = q[0]; const r = await fetch(adresse('direct/' + c), v === null ? { method: 'DELETE' } : { method: 'PUT', body: JSON.stringify(v) }); if (!r.ok && r.status >= 500) throw 0; if (!r.ok) famille.erreur = 'Un envoi a été refusé par la base (' + r.status + ').'; ecrireL('attente', file().slice(1)); } } catch { setTimeout(vider, 15000); } finally { occupe = false; }
 }
 export function ecrire(chemin, val) { poser(chemin, val); garder(); if (famille.partage) { ecrireL('attente', [...file().filter(x => x[0] !== chemin), [chemin, val]]); vider(); } }
+// Le trait du dessin en direct : un envoi léger, sans file d'attente ni sauvegarde à chaque point. Seule la dernière version de chaque morceau compte.
+const traits = new Map(); let trace = false; async function filer() { if (trace) return; trace = true; try { while (traits.size) { const [id, val] = traits.entries().next().value; traits.delete(id); let ok = false; for (let e = 0; e < 3 && !ok; e++) try { const r = await fetch(adresse('direct/msgs/' + id), { method: 'PUT', body: JSON.stringify(val) }); ok = r.ok || r.status < 500; } catch { await new Promise(f => setTimeout(f, 400)); } if (!ok && !traits.has(id)) ecrire('msgs/' + id, val); } } finally { trace = false; } }
+export function tracer(id, val) { poser('msgs/' + id, val); if (famille.partage) { traits.set(id, val); filer(); } }
 export const nouvelId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 export async function envoyerPhoto(id, donnees) { if (!famille.partage) { ecrireL('photo-' + id, donnees); return; } const r = await fetch(adresse('photos/' + id), { method: 'PUT', body: JSON.stringify(donnees) }); if (!r.ok) throw new Error('photo ' + r.status); }
 const memoPhoto = new Map();

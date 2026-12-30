@@ -1,5 +1,5 @@
 // Parler autour d'une table : la discussion d'un jeu. Un émoji seul s'envole sur tous les écrans, un message reste, et on peut y réagir.
-import { ouvrirR, brancher, pastilles, seulsEmojis } from './reactions.js?v=38';
+import { ouvrirR, brancher, pastilles, seulsEmojis } from './reactions.js?v=39';
 const lu = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, calme = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const VITE = ['😂', '😱', '😭', '👀', '🧽', '👏'];
 // o : ce que donne l'application. c : { d() l'écran, m() la partie, joueurs(), prets(), attendu() est-ce à moi, dedans(), sonne() }
@@ -19,5 +19,5 @@ export function creerCause(o, c, { genre = 'dchat', cle = 'vite-ch', titre = 'Au
     if (!d) return; const n = L.filter(e => e.par !== moi() && e.t > chLu()).length; for (const z of d.querySelectorAll('.jcb em')) { z.hidden = !n || !!z0; z.textContent = n > 9 ? '9+' : n; } if (!z0) return; z0.querySelector('.kcr').hidden = !c.attendu(); const P = [...new Set([...c.joueurs(), ...c.prets(), ...L.slice(-20).map(e => e.par)])].filter(k => k !== moi()); z0.querySelector('.kcn small').textContent = P.length ? P.map(nom).join(', ') : 'Personne pour l\'instant';
     let p = null; const s = L.map(e => { const eux = e.par !== moi(), g = p && p.j.m !== e.j.m, suite = p && !g && p.par === e.par && e.t - p.t < 18e4; p = e; return `${g ? '<p class="kcs">Partie suivante</p>' : ''}<div class="kcm${eux ? '' : ' moi'}${suite ? ' su' : ''}" data-c="${h(e.id)}">${eux ? suite ? '<span class="kc0"></span>' : o.av(e.par, 30) : ''}<div>${eux && !suite ? `<small>${h(nom(e.par))}</small>` : ''}<span class="kcu${seulsEmojis(e.j.x) ? ' gros' : ''}" role="button" tabindex="0">${h(e.j.x)}</span>${pastilles(e.id, o.reactions(e.id), moi(), { h, nomDe: k => k === moi() ? 'Toi' : nom(k) })}</div></div>`; }).join('') || '<p class="kcvd">Personne n\'a encore parlé.<br>La bouche pleine, sûrement.</p>';
     const l = z0.querySelector('.kcl'), suit = bas || l.scrollHeight - l.scrollTop - l.clientHeight < 80; if (s !== html) { html = s; l.innerHTML = s; } if (suit) l.scrollTop = 1e7; }
-  return { barre, bouton, clic, maj, fermer, ouvrir, ouverte: () => !!z0, oublier: () => { z0 = null; html = ''; } };
+  return { dire, barre, bouton, clic, maj, fermer, ouvrir, ouverte: () => !!z0, oublier: () => { z0 = null; html = ''; } };
 }
