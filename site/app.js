@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=26';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto } from './famille.js?v=26';
-import { melanger } from './melange.js?v=26';
-import { monter as monterCiel } from './vueciel.js?v=26';
-import { rever, embleme } from './songe.js?v=26';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=26';
-import { creerJeu } from './jeu.js?v=26';
-import { GUIDE, MANUEL } from './textes.js?v=26';
-import * as AL from './alertes.js?v=26';
-import * as HU from './humour.js?v=26';
-import * as LB from './lbc.js?v=26'; import * as LX from './lieux.js?v=26';
-import * as IN from './infos.js?v=26';
-import * as CM from './comparer.js?v=26';
+import { analyser } from './analyse.mjs?v=27';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto } from './famille.js?v=27';
+import { melanger } from './melange.js?v=27';
+import { monter as monterCiel } from './vueciel.js?v=27';
+import { rever, embleme } from './songe.js?v=27';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=27';
+import { creerJeu } from './jeu.js?v=27';
+import { GUIDE, MANUEL } from './textes.js?v=27';
+import * as AL from './alertes.js?v=27';
+import * as HU from './humour.js?v=27';
+import * as LB from './lbc.js?v=27'; import * as LX from './lieux.js?v=27';
+import * as IN from './infos.js?v=27';
+import * as CM from './comparer.js?v=27';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
