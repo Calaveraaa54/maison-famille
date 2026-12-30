@@ -32,6 +32,7 @@ export const actif = () => lu('humour', 1) !== 0, regler = on => poser('humour',
 // Les blagues de la famille ne sont pas dans ce fichier public : elles vivent dans l'espace privé, et arrivent ici quand on ouvre le lien de la famille.
 let PRIVE = { tous: {}, pour: [] }; const plat = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 export function famille(s) { try { const x = typeof s === 'string' ? JSON.parse(s) : s; if (x?.tous && Array.isArray(x.pour)) PRIVE = x; } catch { } }
+export const nombre = () => [PRIVE.tous, ...PRIVE.pour.map(z => z?.m)].flatMap(m => Object.values(m || {})).flat().length;
 const bon = L => Array.isArray(L) ? L.filter(t => typeof t === 'string' && t.length < 220) : [];
 export const privees = (k, p) => { const n = plat(p); return [bon(PRIVE.pour.find(z => n && bon(z.n).some(m => n === m || n.startsWith(m + ' ') || n.startsWith(m + '-')))?.m?.[k]), bon(PRIVE.tous[k])]; };
 const remplir = (t, x) => t.replace(/\{(\w)\}/g, (_, k) => x[k] || '');
