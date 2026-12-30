@@ -5,7 +5,7 @@ export const DUREE = 2 * 36e5;
 export function creerInvitations(o) {
   const { h, icone: i } = o; let montree = '', carte = null; const faites = new Map(), jeu = k => o.jeux.find(x => x.k === k), adresse = k => `#${k}=&rejoindre=1`;
   // Rejoindre : on ouvre le jeu et on s'installe, sans autre appui.
-  function rejoindre(k) { const x = jeu(k); if (!x) return; x.o.ouvrir(); setTimeout(() => document.querySelector('#jeu,#ddb,#pat,#exc')?.querySelector('[data-j=pret],[data-d=pret],[data-p=pret],[data-x=pret]')?.click(), 350); }
+  function rejoindre(k) { const x = jeu(k); if (!x) return; if (x.o.rejoindre) return x.o.rejoindre(); x.o.ouvrir(); setTimeout(() => document.querySelector('#jeu,#ddb,#pat,#exc')?.querySelector('[data-j=pret],[data-d=pret],[data-p=pret],[data-x=pret]')?.click(), 350); }
   function ouvrir(k) {
     const x = jeu(k); if (!x || !o.moi()) return; document.getElementById('inv')?.remove(); const d = document.createElement('dialog'); d.id = 'inv'; d.setAttribute('aria-label', 'Inviter à jouer'); document.body.append(d);
     const autres = o.qui().filter(q => q !== o.moi()), fait = q => Date.now() - (faites.get(k + q) || 0) < 18e4;

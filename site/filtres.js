@@ -1,6 +1,6 @@
 // Tous les filtres au même endroit : une règle par filtre, la même pour la liste, la carte et les nombres affichés à côté de chaque choix.
 // Règle commune : une valeur que l'annonce ne donne pas ne passe jamais un filtre qui la demande. Deux valeurs annoncées (« 3 ou 4 chambres ») : la plus favorable suffit, la carte montre les deux.
-import { surLbc } from './melange.js?v=53';
+import { surLbc } from './melange.js?v=54';
 const n0 = v => +v || 0, haut = (f, k) => Math.max(f?.[k + 'Haut'] || 0, f?.[k] || 0), oui = (a, id) => (a.criteres || []).some(c => c.id === id && c.etat === 'oui');
 export const prixDe = a => a.couts?.prix ? a.couts.prix + (a.couts.agence && (a.couts.frais === 1 || a.couts.frais?.etat === 'ensus') ? a.couts.agence : 0) : null;
 export const travauxDe = a => a.travaux?.bas != null && a.travaux.haut != null ? (a.travaux.bas + a.travaux.haut) / 2 : null;
