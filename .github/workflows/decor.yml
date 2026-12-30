@@ -13,74 +13,34 @@ jobs:
         with: { node-version: 24 }
       - run: |
           cat > essai0.mjs <<'FINESSAI'
-          import fs from 'node:fs'; import dns from 'node:dns/promises'; import { page } from './moteur/reseau.mjs'; import { texteDe, decode } from './moteur/lecture.mjs';
-          const U = `
-          https://www.proprietes-rurales.com/recherche?k%5B%5D=03-15-19-23-63-87
-          https://www.proprietes-rurales.com/recherche?k%5B%5D=03-15-19-23-63-87&page=2
-          https://www.ma-propriete.fr/rurale/region/auvergne-rhone-alpes
-          https://www.ma-propriete.fr/rurale/region/nouvelle-aquitaine
-          https://www.french-property.com/fr/biens-a-vendre?departments=creuse
-          https://www.green-acres.fr/immobilier/creuse
-          https://www.green-acres.fr/property-for-sale/creuse
-          https://www.immonot.com/immobilier-notaire.html
-          https://www.immonot.com/immobilier/creuse/maison/a-vendre
-          https://www.human-immobilier.fr/bellac
-          https://www.optimhome.com/fr/immobilier/vente/maison/creuse
-          https://www.capifrance.fr/fr/immobilier/vente/maison/creuse
-          https://www.proprietes-privees.com/annonces/achat/maison/creuse
-          https://www.squarehabitat.fr/acheter/maison/allier
-          https://www.nestenn.com/achat-maison-creuse
-          https://www.etreproprio.com/annonces/thflcpo.lcA23
-          https://www.megagence.com/acheter/maison/creuse
-          https://www.bskimmobilier.com/acheter/maison/creuse-23
-          https://www.expertimo.com/
-          https://www.remax.fr/
-          https://www.guy-hoquet.com/
-          https://www.erafrance.com/
-          https://www.laforet.com/acheter/achat-maison/creuse-23
-          https://www.orpi.com/immobilier-creuse/
-          https://www.arthurimmo.com/achat/maison/creuse-23
-          https://www.ladresse.com/
-          https://www.cimm.com/
-          https://www.stephaneplazaimmobilier.com/
-          https://www.dr-house-immo.com/
-          https://www.sextantfrance.fr/
-          https://www.beauxvillages.com/fr/
-          https://www.frenchestateagents.com/
-          https://www.leggettfrance.com/
-          https://www.selectionhabitat.com/
-          https://www.lesclefsdechezmoi.fr/achat-immobilier/creuse/
-          https://www.superimmo.com/achat/maison/limousin/creuse
-          https://www.ouestfrance-immo.com/acheter/maison/creuse-23/
-          https://www.agorastore.fr/immobilier
-          https://www.encheres-publiques.com/
-          https://www.licitor.com/
-          https://cessions.immobilier-etat.gouv.fr/
-          https://www.fermes-a-vendre.com/
-          https://www.maisonsdecampagne.com/
-          https://www.cessionpme.com/
-          https://www.immo-diffusion.fr/
-          https://www.efficity.com/
-          https://www.properstar.fr/france/creuse/acheter/maison
-          https://www.avendrealouer.fr/
-          https://www.acheter-louer.fr/
-          https://www.alentoor.fr/23-creuse/immobilier
-          https://www.immoregion.fr/
-          https://www.maisonsetappartements.fr/
-          https://www.belles-pierres.com/
-          https://www.patrice-besse.com/
-          https://www.vieillesmaisonsfrancaises.org/`.trim().split('\n');
-          const G = `agence-creusoise agencecreusoise iza-imo izaimo gabare-immobilier gabareimmobilier garenne-immobilier garenneimmobilier blayez-immobilier blayezimmobilier lapalissimmo lapaliss-immo parra-turquet-immobilier parraturquet accord-immobilier-aurillac cotefrance-immobilier cotefranceimmobilier cote-france-immobilier tiny-immo coste-immobilier coste-immobilier-limoges immo2000 immo-2000-limoges lesclefsdemanon les-clefs-de-manon immonova jfg-immobilier jfgimmobilier goutaudier-immobilier stephane-goutaudier-immobilier cabinet-landrieve cabinetlandrieve immoboulevard lbvimmo lbv-immo lbvimmobilier auvergne-immo auvergneimmo reactive-immo reactiveimmo alacampagne-immobilier a-la-campagne-immobilier alacampagneimmobilier lm-immobilier-ussel lmimmobilier immodu19 celaur-immobilier celaurimmobilier graziella-immobilier graziellaimmobilier agence-besse-renaudie besse-renaudie-immobilier fouret-mathieu chevrel-fouret-immobilier auclair-champeau concept-immo-tulle abithea agence-haute-dordogne agencehautedordogne jaude-immobilier cebeillac-immobilier limousin-immobilier creuse-immobilier correze-immobilier cantal-immobilier aurillac-immobilier combrailles-immobilier livradois-immobilier ambert-immobilier thiers-immobilier issoire-immobilier riom-immobilier bourbonnais-immobilier bocage-immobilier allier-immobilier montlucon-immobilier saint-flour-immobilier mauriac-immobilier xaintrie-immobilier millevaches-immobilier vassiviere-immobilier gueret-immobilier bourganeuf-immobilier boussac-immobilier bellac-immobilier dorat-immobilier basse-marche-immobilier marche-immobilier pontduchateau-immobilier interimmo-aurillac agence-du-chateau-aurillac capdebos valadou-immobilier agencebonnet agence-bonnet-ussel agence-centrale-gueret immo23 immobilier-creuse immobilier-cantal immobilier-correze immobilier-limousin immobilier-auvergne limousin-propriete limousinproperty limousin-property-agents auvergne-properties version-patrimoine versionpatrimoine hector-immobilier pontcardinal-immobilier jaubert-regaudie`.split(/\s+/);
-          const R = {}; const forme = p => p.replace(/\d+/g, '#').split('/').map(s => /#/.test(s) ? s.replace(/[a-zà-ÿ]+(?:-[a-zà-ÿ]+)+/gi, 'x-x') : s.length > 26 ? 'x-x' : s).join('/');
-          async function voir(u, nom = u) { const t0 = Date.now(); try { const r = await page(u, 1200), h = r.texte, t = texteDe(h), F = {}; for (const m of h.matchAll(/href=["']([^"'#]+)["']/g)) { let x; try { x = new URL(decode(m[1]), r.url); } catch { continue; } if (x.host !== new URL(r.url).host || /\.(css|js|png|jpe?g|svg|ico|webp|xml)$/i.test(x.pathname)) continue; const f = forme(x.pathname + x.search); (F[f] ||= new Set()).add(x.pathname + x.search); }
-            const L = Object.entries(F).map(([f, s]) => [f, s.size, [...s].slice(0, 3)]).filter(x => x[1] > 3 || /vente|achat|achet|vendre|annonce|bien|maison/i.test(x[0])).sort((a, b) => b[1] - a[1]).slice(0, 14);
-            R[nom] = { s: r.statut, url: r.url, n: h.length, euros: (t.match(/\d ?€/g) || []).length, maisons: (t.match(/maison/gi) || []).length, titre: (h.match(/<title[^>]*>([^<]*)/i)?.[1] || '').trim().slice(0, 100), L }; } catch (e) { R[nom] = { err: (e.code || '') + ' ' + String(e.message).slice(0, 90) + ' ' + String(e.cause?.code || '') }; } console.log(nom, R[nom].s || R[nom].err, Date.now() - t0); }
-          await Promise.all(U.map(u => voir(u)));
-          const D = []; await Promise.all(G.flatMap(g => ['fr', 'com'].map(async e => { for (const h of [`www.${g}.${e}`, `${g}.${e}`]) try { await dns.lookup(h); D.push(h); return; } catch { } }))); console.log('domaines', D.length);
-          await Promise.all(D.map(h => voir('https://' + h + '/', h)));
-          fs.mkdirSync('/tmp/o', { recursive: true }); fs.writeFileSync('/tmp/o/sonde.json', JSON.stringify(R, null, 1)); process.exit(0);
+          import fs from 'node:fs'; import dns from 'node:dns/promises'; import { page } from './moteur/reseau.mjs'; import { texteDe, decode, lireListe, lireFiche } from './moteur/lecture.mjs';
+          const LBI = /^(?:https?:\/\/[^/]+)?\/vente\/\d+-[^/]+\/(?!appartement|duplex|terrain|garage|parking|commerce|local|bureau|fonds|studio)[^/]+\/(?:t\d+\/)?\d+-/, lb = s => [n => `https://www.${s}/vente/${n}`, LBI];
+          const C = {
+           rurales: [n => `https://www.proprietes-rurales.com/recherche?k%5B%5D=23${n > 1 ? '&page=' + n : ''}`, /\/immobilier\/.*-fr_VN\d+\.htm/],
+           rurales03: [n => `https://www.proprietes-rurales.com/recherche?k%5B%5D=03${n > 1 ? '&page=' + n : ''}`, /\/immobilier\/.*-fr_VN\d+\.htm/],
+           french: [n => `https://www.french-property.com/fr/biens-a-vendre?departments=creuse&start_page=${n}`, /^\/fr\/bien-a-vendre\//],
+           superimmo: [n => `https://www.superimmo.com/achat/maison/limousin/creuse${n > 1 ? '/p/' + n : ''}`, /^\/annonces\/achat-/],
+           superimmo03: [n => `https://www.superimmo.com/achat/maison/auvergne/allier${n > 1 ? '/p/' + n : ''}`, /^\/annonces\/achat-/],
+           clefschezmoi: [n => `https://www.lesclefsdechezmoi.fr/achat-immobilier/creuse/${n > 1 ? '?page=' + n : ''}`, /^\/achat-immobilier\/creuse\/[^/]+\/maisons\/.*\.html/],
+           clefschezmoi_m: [n => `https://www.lesclefsdechezmoi.fr/achat-immobilier/creuse/maisons/${n > 1 ? '?page=' + n : ''}`, /^\/achat-immobilier\/creuse\/[^/]+\/maisons\/.*\.html/],
+           alentoor: [n => `https://www.alentoor.fr/23-creuse/immobilier/vente/appartement-maison${n > 1 ? '?page=' + n : ''}`, /\/immobilier\/\d+-(?:maison|ferme|propriete|villa)/],
+           green: [n => `https://www.green-acres.fr/immobilier/creuse${n > 1 ? '?p_n=' + n : ''}`, /\/(?:fr|properties|bien|annonce)[^"]*\d{4,}|\.htm$/],
+           creusoise: [n => `https://www.agencecreusoise.com/ventes/${n > 1 ? '?page=' + n : ''}`, /\/description\/\d+/],
+           jfg: [n => `https://www.jfg-immobilier.fr/a-vendre/maisons-villas/${n}`, /^\/\d+-.*\.html/],
+           auvergneimmo: [n => `https://www.auvergne.immo/a-vendre/${n}`, /\/\d+-.*\.html|\/vente\//],
+           gabare: [n => `https://www.gabare-immobilier.com/fr/vente${n > 1 ? '?page=' + n : ''}`, /\/fr\/vente\/(?:maison|propriete|ferme)[^/]*\/.*\d+,|\/bien\//],
+           campagne: [n => `https://www.a-la-campagne-immobilier.com/fr/vente${n > 1 ? '?page=' + n : ''}`, /\/fr\/vente\/(?:maison|propriete|ferme)[^/]*\/.*,|\/bien\//],
+           manon: [n => `https://www.lesclefsdemanon.com/achat${n > 1 ? '?page=' + n : ''}`, /\/bien\/\d+-/],
+           iza: lb('iza-imo.fr'), blayez: lb('blayez-immobilier.fr'), landrieve: lb('cabinet-landrieve.com'), reactive: lb('reactive-immo.fr'), immo19: lb('immodu19.fr'), dordogne: lb('agencehautedordogne.fr'), abithea: lb('abithea.fr'), cotefrance: lb('cotefranceimmo.fr') };
+          const G = `marcon-immobilier marconimmobilier bost-immo bostimmo bost-immobilier ff-immobilier ffimmobilier63 septcollines-immo septcollinesimmo lm-immobilier lmimmobilier19 agence-reparat agencereparat verlhac-immobilier agence-verlhac accord-immobilier accordimmobilier accord-immobilier-cantal accordimmo15 attegia-immobilier attegia durisimmo duris-immo vosagents vos-agents agence-lauraine agencelauraine lauraine-immobilier kaf-immobilier kafimmobilier limousines-immobilier limousinesimmobilier aln-immobilier alnimmobilier laptitehalle-immobilier laptitehalledelimmobilier lalle-immobilier lalleimmobilier jaude-immobilier jaudeimmobilier agence63 agence63immobilier agence-besse-renaudie besse-renaudie agencebesserenaudie itineraires-immobilier itinerairesimmobilier pontcardinal-immobilier pontcardinalimmobilier agence-dordogne-vallee dordognevalleeimmobilier sycommo agence-sycommo l-agence-thiers lagence-thiers lagencethiers christophe-faure-immobilier au16immo combronde-immobilier agence-du-golf cagi-immobilier immovince margeride-immobilier planeze-immobilier saintflour-immobilier cantal-immo cantalimmo auvergne-immobilier auvergneimmobilier volcans-immobilier sancy-immobilier sancyimmobilier agence-du-sancy combrailles-immobilier livradois-immobilier ambert-immobilier thiers-immobilier issoire-immobilier riom-immobilier vichy-immobilier agence-bourbonnaise bourbonnais-immobilier bourbon-immobilier montlucon-immobilier moulins-immobilier limousin-immobilier limousin-immo limousinimmo immobilier-limousin creuse-immo creuseimmo gueret-immobilier aubusson-immobilier souterraine-immobilier bourganeuf-immobilier correze-immo correzeimmo tulle-immobilier brive-immobilier ussel-immobilier millevaches-immobilier argentat-immobilier beaulieu-immobilier limoges-immobilier saint-junien-immobilier bellac-immobilier dorat-immobilier perigord-limousin-immobilier vassiviere-immobilier agence-vassiviere ventadour-immobilier xaintrie-immobilier artense-immobilier salers-immobilier mauriac-immobilier murat-immobilier maurs-immobilier chataigneraie-immobilier bort-immobilier agencedulac-immobilier agence-du-lac-vassiviere sologne-bourbonnaise-immobilier val-de-sioule-immobilier gannat-immobilier saint-pourcain-immobilier commentry-immobilier cosne-immobilier huriel-immobilier`.split(' ');
+          const R = {}, liens = (h, u) => { const F = {}; for (const m of h.matchAll(/href=["']([^"'#]+)["']/g)) { let x; try { x = new URL(decode(m[1]), u); } catch { continue; } if (x.host !== new URL(u).host || /\.(css|js|png|jpe?g|svg|ico|webp|xml|woff2?)$/i.test(x.pathname)) continue; const f = (x.pathname + x.search).replace(/\d+/g, '#').split('/').map(s => s.length > 22 ? 'xx' : s).join('/'); (F[f] ||= new Set()).add(x.pathname + x.search); } return Object.entries(F).sort((a, b) => b[1].size - a[1].size).slice(0, 25).map(([f, s]) => [f, s.size, [...s].slice(0, 2)]); };
+          async function voir(id, [P, re]) { const o = R[id] = { p: [] }; let vus = new Set(); try { for (const n of [1, 2, 3]) { const r = await page(P(n), 1200); const L = r.statut === 200 ? lireListe(r.texte, r.url, re) : [], neufs = L.filter(x => !vus.has(x.url)); neufs.forEach(x => vus.add(x.url)); o.p.push([r.statut, r.url, L.length, neufs.length]); if (n === 1) { o.L = liens(r.texte, r.url); o.ex = L.slice(0, 3).map(x => [x.url, x.prix, x.texte?.slice(0, 120)]); o.res = texteDe(r.texte).match(/.{0,30}\d[\d ]* (?:biens|annonces|résultats|propriétés|maisons).{0,30}/i)?.[0]; } if (!neufs.length) break; }
+            o.f = []; for (const u of [...vus].slice(0, 3)) { const r = await page(u, 1200), f = lireFiche(r.texte, r.url); o.f.push({ u, s: r.statut, titre: f.titre, prix: f.prix, cp: f.cp, faits: f.faits, dpe: f.dpe, ph: f.photos?.length, ph0: f.photos?.[0], t: f.texte?.slice(0, 260) }); } } catch (e) { o.err = (e.code || '') + ' ' + e.message; } }
+          await Promise.all(Object.entries(C).map(([k, v]) => voir(k, v)));
+          R._g = {}; await Promise.all(G.flatMap(g => ['com', 'fr'].map(t => `www.${g}.${t}`)).map(async (d, k) => { await new Promise(f => setTimeout(f, (k % 40) * 300)); try { await dns.lookup(d); } catch { return; } try { const r = await page('https://' + d, 800); R._g[d] = { s: r.statut, url: r.url, titre: r.texte.match(/<title[^>]*>([^<]*)/i)?.[1]?.trim().slice(0, 100), n: r.texte.length, L: liens(r.texte, r.url).filter(x => /vent|achat|bien|annonce|maison/.test(x[2][0])).slice(0, 6) }; } catch (e) { R._g[d] = { err: ((e.code || '') + ' ' + (e.cause?.code || e.message)).slice(0, 60) }; } }));
+          fs.mkdirSync('/tmp/o', { recursive: true }); fs.writeFileSync('/tmp/o/sonde.json', JSON.stringify(R));
           FINESSAI
           node essai0.mjs  2>&1 | tail -400 | tee /tmp/journal.txt || true
           mkdir -p /tmp/o; cp /tmp/journal.txt /tmp/o/
           git config user.name atelier; git config user.email atelier@example.invalid
-          git checkout -q --orphan atelier-sites; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "sonde1"; git push -qf origin atelier-sites
+          git checkout -q --orphan atelier-sites; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "sonde2"; git push -qf origin atelier-sites
