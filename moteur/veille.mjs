@@ -59,7 +59,7 @@ async function parcourir(s) {
 if (!arg('hors-ligne')) {
   let S = sources(deps); if (arg('source')) S = S.filter(s => s.id.startsWith(arg('source')));
   const parHote = Map.groupBy(S, s => new URL((s.api || s.pages || (() => s.depart))(1)).host);
-  await Promise.all([...parHote.values()].map(async g => { for (const s of g) await parcourir(s); })); sauver();
+  if (!arg('suite')) await Promise.all([...parHote.values()].map(async g => { for (const s of g) await parcourir(s); })); sauver();
   for (const id in B.sante) if (!sources(cfg.departements).some(s => s.id === id)) delete B.sante[id];
 
   // Description jamais lue ou photos parasites (logos du site) : la fiche est relue.
@@ -72,7 +72,8 @@ if (!arg('hors-ligne')) {
   // Fiches détaillées : seulement les annonces plausibles, jamais relues sans raison.
   const petite = a => cfg.reve && !a.fiche && (a.surface || +norme(a.liste || '').match(/(\d{2,3}) ?m²/)?.[1] || 999) < 80;
   const plausible = a => !a.retiree && !petite(a) && (!a.prix || a.prix <= HORS) && (!a.insee || !a.src.startsWith('notaires') || deps.includes(a.insee.slice(0, 2)));
-  const urls = Object.values(A).filter(a => plausible(a) && (!a.fiche || a.refaire || !T[a.url] || (Date.parse(jour) - Date.parse(a.fiche)) / 864e5 >= (SRC.get(a.src)?.prixListe === false ? 4 : 21))).filter(a => !arg('retenues') || a.refaire && retenues.has(a.url)).sort((a, b) => (retenues.has(b.url) && !!b.refaire) - (retenues.has(a.url) && !!a.refaire) || (a.essais || 0) - (b.essais || 0) || !!T[a.url] - !!T[b.url] || (a.fiche || '').localeCompare(b.fiche || '')).slice(0, maxFiches);
+  const promet = a => cfg.reve ? (a.terrain >= 1400 ? 2 : a.terrain ? -2 : 0) + (a.chambres >= 4 ? 1 : 0) + (/ferme|longere|grange|dependance/.test(norme(a.liste || '')) ? 1 : 0) : 0;
+  const urls = Object.values(A).filter(a => plausible(a) && (!a.fiche || a.refaire || !T[a.url] || (Date.parse(jour) - Date.parse(a.fiche)) / 864e5 >= (SRC.get(a.src)?.prixListe === false ? 4 : 21))).filter(a => !arg('retenues') || a.refaire && retenues.has(a.url)).sort((a, b) => (retenues.has(b.url) && !!b.refaire) - (retenues.has(a.url) && !!a.refaire) || promet(b) - promet(a) || (a.essais || 0) - (b.essais || 0) || !!T[a.url] - !!T[b.url] || (a.fiche || '').localeCompare(b.fiche || '')).slice(0, maxFiches);
   const g = Map.groupBy(urls, a => new URL(a.url).host); console.log('Fiches à lire :', urls.length, [...g].map(([h, l]) => h + ' ' + l.length).join(', '));
   let lues = 0, err = 0; const ecarts = {}; const bloque = new Set();
   await Promise.all([...g].map(async ([h, l]) => { for (const a of l) { if (Date.now() > fin || bloque.has(h)) break; try {
@@ -95,7 +96,7 @@ if (!arg('hors-ligne')) {
 }
 
 // Analyse, dédoublonnage et publication
-const vivantes = Object.values(A).filter(a => !a.retiree && !creux(T[a.url]) && a.prix && a.prix <= HORS && a.insee && T[a.url] && cfg.departements.includes(a.insee.slice(0, 2)));
+const vivantes = Object.values(A).filter(a => !a.retiree && !creux(T[a.url]) && a.prix && a.prix <= HORS && a.insee && T[a.url] && com.parInsee.has(a.insee) && cfg.departements.includes(a.insee.slice(0, 2))); // commune fusionnée ou inconnue : jamais devinée
 const ventes = await chargerVentes(cfg.departements), tr = await trajets(com, cfg.foyers, new Set(vivantes.map(a => a.insee)), 1), S = new Map(sources(cfg.departements).map(s => [s.id, s]));
 const pre = vivantes.map(a => { const f = extraireFaits('', T[a.url]); return { a: { ...a, texte: T[a.url], ...(a.surface && a.surface === a.terrain ? { surface: f.surface || null } : {}), ...(f.enSus?.includes(a.terrain) ? { terrain: f.terrain || null } : {}) } }; });
 let enquetes = 0, trouves = 0, ratees = 0; const groupes = []; const idx = new Map();
