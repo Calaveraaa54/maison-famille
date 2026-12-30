@@ -11,77 +11,35 @@ jobs:
       - run: |
           pip install -q pillow
           cat > /tmp/carte.txt <<'FINCARTE'
-          Astérix=Agris Helmet|Celtic helmet gold;Gaulish helmet reconstruction
-          Spider-Man=Orb-weaver spider|spider web dew drops;cobweb morning
-          Shrek=Bayou|swamp cypress water;Everglades swamp
-          Le Père Noël=Santa suit|Santa Claus hat red;reindeer sleigh;Christmas gifts wrapped
-          Pinocchio=Marionette|Pinocchio wooden figure;Pinocchio toy shop
-          Cendrillon=Carriage|pumpkin orange;royal carriage gold;glass shoe
-          Barbie=Pink flamingo|pink convertible car;pink high heels shoes;doll house pink
-          Sherlock Holmes=Magnifying glass|magnifying glass;deerstalker hat pipe
-          La Reine des neiges=Snowflake|snowflake macro;ice palace castle night;ice sculpture castle
-          Robin des Bois=Archery|bow and arrow archery target;Sherwood Forest oak
-          Titeuf=Skateboard|skateboard;playground slide school
-          Casper=Haunted house|abandoned mansion fog;halloween ghost decoration
-          Mbappé=Football boot|football boots grass;Parc des Princes
-          Johnny Hallyday=Electric guitar|Harley-Davidson motorcycle chrome;electric guitar
-          Picasso=Paint|oil paint palette;paint brushes artist
-          Einstein=Chalkboard|mathematics blackboard formulas;equations chalkboard physics
-          Disneyland=Parc Disneyland|Château de la Belle au bois dormant Disneyland Paris;Disneyland Paris castle
-          Le cinéma=Movie theater|cinema seats red;cinema hall screen interior;movie theatre auditorium
-          Le zoo=Bronx Zoo|zoo giraffe enclosure;zoo elephant visitors
-          La gare=Gare de Lyon|Gare de Lyon Paris hall;TGV train platform station
-          La boulangerie=Bakery|boulangerie pains vitrine;bread shelves bakery
-          La prison=Prison|prison cell bars;Alcatraz cell block
-          Venise=Gondola|gondola Venice canal;Grand Canal Venice Rialto
-          Las Vegas=Las Vegas Strip|Las Vegas Strip night Bellagio;Welcome to Las Vegas sign
-          Lourdes=Lourdes|Basilique Notre-Dame du Rosaire Lourdes;Sanctuaire de Lourdes
-          Les frites=French fries|French fries plate;frites belges cornet;pommes frites
-          Les pâtes=Pasta|spaghetti plate tomato sauce;spaghetti bolognese
-          Le gâteau d'anniversaire=Birthday cake|birthday cake candles lit;Geburtstagstorte
-          La banane=Banana|bananas bunch yellow;banana fruit
-          La pastèque=Watermelon|watermelon slices red;watermelon cut
-          L'ananas=Pineapple|pineapple fruit cut;ananas fruit whole
-          L'ail=Garlic|garlic bulbs;garlic cloves
-          Le melon=Cantaloupe|melon charentais;cantaloupe cut half
-          Le champagne=Champagne|champagne flutes toast;champagne glass bubbles
-          La barbe à papa=Cotton candy|cotton candy pink;barbe à papa;candy floss stick
-          Le kebab=Doner kebab|döner kebab;doner kebab sandwich;kebab
-          La galette des rois=King cake|galette des rois;galette des rois frangipane couronne
-          L'huître=Oyster|oysters plate lemon;huîtres plateau
-          La girafe=Giraffe|giraffe portrait head;giraffe savanna Kenya
-          Le dauphin=Dolphin|dolphin jumping out of water;bottlenose dolphin leap
-          Star Wars=Milky Way|Milky Way night sky;stormtrooper helmet costume
-          Stranger Things=Christmas lights|Christmas lights bulbs colorful string;light garland colored bulbs dark
-          Avatar=Wulingyuan|Zhangjiajie pillars mountains;Wulingyuan sandstone pillars
-          Rocky=Boxing glove|boxing gloves red;boxing gloves
-          Questions pour un champion=Buzzer|red push button;emergency stop button red;buzzer button
-          La télévision=Television|vintage television set;retro TV set;flat screen television living room
-          Le miroir=Mirror|wall mirror frame;antique mirror baroque;mirror room
-          L'échelle=Ladder|wooden ladder;ladder against wall;ladder orchard
-          La tente=Tent|tent mountain night;camping tent;tent lake
-          Le trésor=Hoard|treasure chest;gold coins pile;gold coins treasure hoard
-          Noël=Christmas|christmas presents under tree;Christmas market night;christmas decoration
-          Le facteur=Post box|boîte aux lettres La Poste jaune;La Poste vélo facteur;La Poste Kangoo
-          Le magicien=Playing card|magician hat wand;playing cards fan;top hat
-          Le roi=Throne|throne room palace;royal throne gold;Throne Napoleon Fontainebleau
-          Le professeur=Classroom|classroom blackboard desks;chalk blackboard;old classroom
-          Le plombier=Wrench|pipe wrench;water tap faucet;adjustable wrench
-          Le judo=Judo|judo throw competition;judo ippon;judo olympics
-          Le ski=Alpine skiing|alpine skier slalom;skiing powder snow;downhill ski race
-          La pétanque=Pétanque|pétanque boules cochonnet;pétanque players;boules game
-          Le Uno=Uno (card game)|Uno card game;UNO cards
-          La belote=Belote|playing cards jack nine trump;belote cartes tapis;card game table hands
-          Le cache-cache=Hide-and-seek|child hiding tree;children hide and seek;child peeking behind curtain
-          Le loto=Bingo (American version)|lottery balls;bingo balls cards;loto cartes
-          La boxe=Boxing|boxing match ring;boxers fight;amateur boxing
-          Le Tour de France=Tour de France|Tour de France peloton;Tour de France cyclists mountain;Tour de France yellow jersey
-          Les Jeux olympiques=Olympic symbols|Olympic rings Paris 2024 Eiffel Tower;Olympic rings;Olympic flame cauldron
-          La rose=Rose|red rose flower;rose Rosa red bloom
-          Le cactus=Saguaro|cactus pot;saguaro cactus desert;echinocactus
-          Le feu=Campfire|campfire flames;bonfire fire night;fireplace flames
-          Le vent=Wind turbine|dandelion seeds wind;kite flying sky;wind sock;wind turbines field
-          Louis de Funès=Citroën 2CV|Citroën 2CV;Gendarmerie nationale Saint-Tropez musée
+          Le Père Noël=Santa Claus|@Santa hats;@Christmas gifts;@Santa Claus figurines
+          Pinocchio=Pinocchio|@Pinocchio toys;@Wooden toys;@Marionettes
+          Mbappé=Football|@Association football shoes;@Nike football boots;@Football boots
+          La banane=Banana|@Bananas;@Ripe bananas;@Yellow bananas
+          Le melon=Cantaloupe|@Charentais melons;@Cantaloupes;@Cucumis melo (fruit)
+          Le champagne=Champagne|@Champagne glasses;@Champagne flutes;@Champagne in glasses
+          La barbe à papa=Cotton candy|@Cotton candy;@Pink cotton candy;cotton candy pink stick
+          Le kebab=Doner kebab|@Döner kebab;@Döner kebab sandwiches;@Doner kebab in Germany
+          La galette des rois=King cake|@Galettes des rois;@Galette des rois;@King cakes
+          L'huître=Oyster|@Oysters as food;@Oyster dishes;@Oysters on plates
+          Le dauphin=Dolphin|@Jumping dolphins;@Leaping dolphins;@Tursiops truncatus in captivity
+          Stranger Things=Christmas lights|@Christmas lights;@Light bulbs in colour;@Christmas light strings
+          Avatar=Zhangjiajie|@Wulingyuan;@Zhangjiajie National Forest Park;@Yuanjiajie
+          L'échelle=Ladder|@Ladders;@Wooden ladders;@Stepladders
+          Le trésor=Treasure|@Treasure chests;@Gold coins;@Gold bars
+          Le ski=Alpine skiing|@Freeriding (skiing);@Skiing in France;@Alpine skiers in action
+          La pétanque=Pétanque|@Pétanque;@Pétanque balls;@Pétanque in France
+          Le Uno=Uno|@Uno (card game);@UNO (card game)
+          Le cache-cache=Hide-and-seek|@Hide and seek;@Hide-and-seek;child covering eyes counting tree
+          La boxe=Boxing|@Boxing matches;@Boxing rings;@Amateur boxing
+          Le facteur=Mail carrier|@La Poste (France) post boxes;@Post boxes in France;@La Poste (France) vehicles
+          Le magicien=Magician|@Magic hats;@Top hats;@Magic wands
+          La gare=TGV|@TGV Duplex;@Gare de Lyon (Paris);@Interior of Gare de Lyon (Paris)
+          Le feu=Campfire|@Campfires;@Bonfires
+          Le miroir=Mirror|@Mirrors;@Hand mirrors
+          Einstein=Blackboard|@Mathematics on blackboards;@Blackboards;@Physics on blackboards
+          Le Petit Chaperon rouge=Red hood|@Red hooded cloaks;@Little Red Riding Hood statues
+          Shrek=Donkey|@Donkeys;@Swamps in Louisiana
+          La Reine des neiges=Snowman|@Snowmen;@Ice castles;@Snowflake macro photographs
           FINCARTE
           cat > /tmp/cherche.py <<'FINPY'
           import json,urllib.request,urllib.parse,time,io,os,sys
@@ -114,7 +72,7 @@ jobs:
                       x=info(p);x and C.append(x)
               for s in q:
                   for pre in('hastemplate:QualityImage ','') :
-                      R=sorted(api('commons.wikimedia.org',generator='search',gsrnamespace=6,gsrlimit=14,gsrsearch=pre+'filetype:bitmap '+s,**II).get('query',{}).get('pages',[]),key=lambda p:p.get('index',9));c=0
+                      R=sorted(api('commons.wikimedia.org',generator='search',gsrnamespace=6,gsrlimit=14,gsrsearch=(pre+'filetype:bitmap '+s) if s[0]!='@' else pre+'filetype:bitmap deepcat:"'+s[1:]+'"',**II).get('query',{}).get('pages',[]),key=lambda p:p.get('index',9));c=0
                       for p in R:
                           x=info(p)
                           if x and all(y['f']!=x['f'] for y in C): C.append(x);c+=1
