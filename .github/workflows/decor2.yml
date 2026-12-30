@@ -1,4 +1,4 @@
-name: Photos (essai)
+name: Sites (essai)
 on:
   push: { branches: [nouvelle-version], paths: ['.github/workflows/decor2.yml'] }
 permissions: { contents: write }
@@ -87,9 +87,9 @@ jobs:
           aubussonimmo https://www.aubusson-immobilier.fr/
           simonin2 https://www.simonin-immo.fr/`.split('\n').map(l => l.split(' '));
           const G = Map.groupBy(U, x => new URL(x[1]).host);
-          await Promise.all([...G.values()].map(async L => { for (const [n, u] of L) { let s = `\n## ${n} ${u}\n`; try { const r = await page(u, 800), h = r.texte; const H = [...new Set([...h.matchAll(/href=["']([^"'#]+)["']/g)].map(m => m[1]))], P = [...h.matchAll(/(\d{1,3}(?:[\s\u202f\u00a0]|&nbsp;|&#8239;|\.)\d{3})(?:[\s\u202f\u00a0]|&nbsp;|&#8239;)*(?:€|&euro;)/g)].length, M = H.filter(x => /maison|bien|propriete|annonce|detail|vente/i.test(x) && /\d{3,}/.test(x) && !/\.(?:css|js|png|jpe?g|svg|webp|ico|woff2?)/.test(x)); s += `${r.statut} ${r.url !== u ? '-> ' + r.url : ''} ${h.length} prix ${P} liens ${H.length} biens ${M.length}\n` + M.slice(0, 5).join('\n') + '\nMENU ' + H.filter(x => /vente|acheter|achat|bien|annonce|nos-|page|catalog/i.test(x) && !M.includes(x) && !/\.(?:css|js|png|jpe?g|svg|webp)/.test(x)).slice(0, 8).join(' | '); fs.writeFileSync('/tmp/o/h/' + n + '.html', h.slice(0, 700000)); } catch (e) { s += 'ERREUR ' + String(e).slice(0, 120) + ' ' + (e.cause?.code || ''); } console.log(s); } }));
+          await Promise.all([...G.values()].map(async L => { for (const [n, u] of L) { let s = `\n## ${n} ${u}\n`; try { const r = await page(u, 800), h = r.texte; const H = [...new Set([...h.matchAll(/href=["']([^"'#]+)["']/g)].map(m => m[1]))], P = [...h.matchAll(/(\d{1,3}(?:[\s\u202f\u00a0]|&nbsp;|&#8239;|\.)\d{3})(?:[\s\u202f\u00a0]|&nbsp;|&#8239;)*(?:€|&euro;)/g)].length, M = H.filter(x => /maison|bien|propriete|annonce|detail|vente/i.test(x) && /\d{3,}/.test(x) && !/\.(?:css|js|png|jpe?g|svg|webp|ico|woff2?)/.test(x)); s += `${r.statut} ${r.url !== u ? '-> ' + r.url : ''} ${h.length} prix ${P} liens ${H.length} biens ${M.length}\n` + M.slice(0, 5).join('\n') + '\nMENU ' + H.filter(x => /vente|acheter|achat|bien|annonce|nos-|page|catalog/i.test(x) && !M.includes(x) && !/\.(?:css|js|png|jpe?g|svg|webp)/.test(x)).slice(0, 8).join(' | '); const EX = []; for (const x of M.slice(0, 3)) { const k = h.indexOf(x); EX.push(h.slice(Math.max(0, k - 500), k + 900).replace(/\s+/g, ' ')); } if (M.length > 5) s += '\nEXTRAIT ' + EX.slice(1, 2).join('') + '\nPAGES ' + H.filter(x => /[?&/](?:page|p|pg)[=\-\/]?\d/i.test(x)).slice(0, 5).join(' | '); } catch (e) { s += 'ERREUR ' + String(e).slice(0, 120) + ' ' + (e.cause?.code || ''); } console.log(s); } }));
           FINESSAI
           node essai0.mjs  2>&1 | tail -400 | tee /tmp/journal.txt || true
           mkdir -p /tmp/o; cp /tmp/journal.txt /tmp/o/
           git config user.name atelier; git config user.email atelier@example.invalid
-          git checkout -q --orphan atelier-deux; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "src0"; git push -qf origin atelier-deux
+          git checkout -q --orphan atelier-deux; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "src0b"; git push -qf origin atelier-deux
