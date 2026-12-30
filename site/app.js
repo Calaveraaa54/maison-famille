@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=35';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=35';
-import { melanger, surLbc } from './melange.js?v=35';
-import { monter as monterCiel } from './vueciel.js?v=35';
-import { rever, embleme } from './songe.js?v=35';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=35';
-import { creerJeu } from './jeu.js?v=35';
-import { GUIDE, MANUEL } from './textes.js?v=35';
-import * as AL from './alertes.js?v=35';
-import * as HU from './humour.js?v=35';
-import * as LB from './lbc.js?v=35'; import * as LX from './lieux.js?v=35';
-import * as IN from './infos.js?v=35';
-import * as CM from './comparer.js?v=35'; import { poserEmojis } from './emojis.js?v=35'; poserEmojis(); import { creerVite } from './vite.js?v=35'; import * as RX from './reactions.js?v=35'; import * as FL from './filtres.js?v=35'; import { affinerFrais } from './frais.js?v=35';
+import { analyser } from './analyse.mjs?v=36';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=36';
+import { melanger, surLbc } from './melange.js?v=36';
+import { monter as monterCiel } from './vueciel.js?v=36';
+import { rever, embleme } from './songe.js?v=36';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=36';
+import { creerJeu } from './jeu.js?v=36';
+import { GUIDE, MANUEL } from './textes.js?v=36';
+import * as AL from './alertes.js?v=36';
+import * as HU from './humour.js?v=36';
+import * as LB from './lbc.js?v=36'; import * as LX from './lieux.js?v=36';
+import * as IN from './infos.js?v=36';
+import * as CM from './comparer.js?v=36'; import { poserEmojis } from './emojis.js?v=36'; poserEmojis(); import { creerVite } from './vite.js?v=36'; import * as RX from './reactions.js?v=36'; import * as FL from './filtres.js?v=36'; import { affinerFrais } from './frais.js?v=36';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -634,8 +634,8 @@ function sources() { const S = D.sante, r = D.resume, E = Object.entries(r.raiso
 // Un profil n'est créé qu'après avoir reçu l'espace famille : jamais d'écrasement sur une connexion lente.
 const monProfil = () => { if (moi && (F.recu || !F.partage) && !profil(moi).nom) ecrire('profils/' + moi, { nom: nomVoulu || moi, vu: Date.now() }); };
 let attente; const direct = () => { clearTimeout(attente); attente = setTimeout(() => { monProfil(); if (D && moi) tout(); if (F.erreur) { toast(F.erreur); F.erreur = ''; } }, 150); };
-try { const u0 = location.hash; [D] = await Promise.all([fetch('data/annonces.json', { cache: 'no-cache' }).then(r => r.json()).then(joindreL), demarrer(direct)]); fetch('data/communes.json', { cache: 'no-cache' }).then(r => r.json()).then(L => { LX.poserCommunes(L, D.departements); if (FI.mot) rendre(); }).catch(() => { }); adresseBarre(''); if (moi) { monProfil(); reprendre(); } aller('maisons'); const Q0 = new URLSearchParams(location.search), recu = [Q0.get('titre'), Q0.get('texte'), Q0.get('url')].filter(Boolean).join(' '); chargerRV().then(() => { const m = params().get('m'); if (RV && m && RV.maisons.some(a => a.id === m) && !$('fiche').open) ouvrir(m); }); if (recu) { history.replaceState(history.state, '', location.pathname + location.hash); prefaire(LB.lireTexte(recu), 'Annonce reçue : vérifiez puis Analyser'); } else suivre(u0); if (!moi) choisirNom(true); else AL.entretenir(moi);
-  addEventListener('hashchange', () => { if (Date.now() - retourT < 400) return; const q = params(); if (q.get('m') ? q.get('m') !== ouvert?.id : q.has('d') || q.has('p') || q.has('jeu') || q.has('c') && !$('cmp').open) suivre(location.hash); });
+try { const u0 = location.hash; [D] = await Promise.all([fetch('data/annonces.json', { cache: 'no-cache' }).then(r => r.json()).then(joindreL), demarrer(direct)]); fetch('data/communes.json', { cache: 'no-cache' }).then(r => r.json()).then(L => { LX.poserCommunes(L, D.departements); if (FI.mot) rendre(); }).catch(() => { }); adresseBarre(''); if (moi) { monProfil(); reprendre(); } aller('maisons'); const Q0 = new URLSearchParams(location.search), recu = [Q0.get('titre'), Q0.get('texte'), Q0.get('url')].filter(Boolean).join(' '); chargerRV().then(() => { const m = params().get('m'); if (RV && m && RV.maisons.some(a => a.id === m) && !$('fiche').open) ouvrir(m); }); if (recu) { history.replaceState(history.state, '', location.pathname + location.hash); prefaire(LB.lireTexte(recu), 'Annonce reçue : vérifiez puis Analyser'); } else suivre(u0); JEU.maj(); VITE.maj(); if (!moi) choisirNom(true); else AL.entretenir(moi);
+  addEventListener('hashchange', () => { if (Date.now() - retourT < 400) return; const q = params(); if (q.get('m') ? q.get('m') !== ouvert?.id : q.has('d') || q.has('p') || q.has('jeu') || q.has('vite') || q.has('c') && !$('cmp').open) suivre(location.hash); });
   // Nouvelle version de l'application : la page se recharge seule, jamais pendant qu'on écrit ou qu'on lit une fiche.
   const V0 = new URL(import.meta.url).searchParams.get('v'), version = async f => { if (!f && (document.hidden || document.querySelector('dialog[open]:not(#jeu,#ddb)') || VITE.occupe() || document.activeElement?.matches('input,textarea,select') || onglet === 'ajouter')) return; try { const v = (await (await fetch('./', { cache: 'no-cache' })).text()).match(/app\.js\?v=(\w+)/)?.[1]; const n = +sessionStorage.getItem('maj-' + v) || 0; if (V0 && v && v !== V0 && n < 4) { sessionStorage.setItem('maj-' + v, n + 1); const u = new URL(location.href); u.searchParams.set('v', v); if (JEU.ouvert()) u.hash = 'jeu'; if (VITE.ouvert()) u.hash = 'vite'; location.replace(u.href); } } catch { } }; versionJeu = async f => { if (f && !JEU.ouvert() && !VITE.ouvert()) return; await version(f); if (f === 2) location.reload(); }; livrer(); setTimeout(version, 1200); setInterval(() => version(), 45e3); document.addEventListener('visibilitychange', () => setTimeout(version, 1500));
   // Page restée ouverte : elle recharge seule les nouvelles annonces.

@@ -1,5 +1,5 @@
 // Les questions du « Dernier débarrasse ». Une par ligne : question|bonne réponse|fausse|fausse. La bonne est toujours écrite en premier ici, puis mélangée.
-import { graine, melanger } from './vite-moteur.js?v=35';
+import { graine, melanger } from './vite-moteur.js?v=36';
 const Q = `
 De quelle couleur est le cheval blanc d'Henri IV, un jour où il est propre ?|Blanc|Henri|Quatre
 Combien de pattes a un chien qui en a quatre ?|Quatre|Le chien|Demande au chien
@@ -121,19 +121,8 @@ Trois points gratuits|Zéro point gratuit|La vaisselle gratuite
 Ouvert|Fermé|Fermé aussi
 Vas-y|Arrête|Recule
 `;
-// La consigne change au bout d'une seconde : début|fin|bonne|fausses.
-const VOLTE = `
-Choisis le chat…|…non, le chien !|Le chien|Le chat|Le lapin
-Choisis le fromage…|…trop tard, le dessert !|La tarte|Le camembert|Le comté
-Choisis la mer…|…il pleut. La montagne !|La montagne|La mer|La piscine
-Choisis la chaise…|…elle est cassée. Le tabouret !|Le tabouret|La chaise|Le canapé
-Choisis le rouge…|…ou plutôt le blanc !|Un verre de blanc|Un verre de rouge|Un verre d'eau
-Choisis le plus grand…|…euh, le plus petit !|Une fourmi|Un éléphant|Un chat
-Choisis la salade…|…qui y croit ? Les frites !|Les frites|La salade|Le brocoli
-Ne choisis surtout pas la dinde…|…allez, si, la dinde !|La dinde|Le poulet|Le canard
-`;
 const couper = T => T.trim().split('\n').map(l => l.split('|'));
-export const BANQUE = couper(Q).map(([q, ...r]) => ({ q, r, f: '' })), MUETTES = couper(MUET).map(r => ({ q: '', r, f: 'm' })), VOLTES = couper(VOLTE).map(([q, z, ...r]) => ({ q, z, r, f: 'z' }));
+export const BANQUE = couper(Q).map(([q, ...r]) => ({ q, r, f: '' })), MUETTES = couper(MUET).map(r => ({ q: '', r, f: 'm' }));
 const COUL = [['bleu', 'b'], ['rouge', 'r'], ['noir', 'n']], MOT = ['une', 'deux', 'trois'];
 // Celles qui se fabriquent : étiquettes échangées, couleurs menteuses, pure vitesse. b : la place de la bonne réponse.
 export const FABRIQUES = {
@@ -142,20 +131,18 @@ export const FABRIQUES = {
   numero: a => { const L = a() < .5 ? [2, 3, 1] : [3, 1, 2], b = Math.floor(a() * 3); return { q: `Appuie sur le bouton numéro ${b + 1}. Ne lis surtout pas ce qu'il raconte.`, r: L.map(x => 'Réponse ' + x), b, f: 'k' }; },
   sauf: a => { const b = Math.floor(a() * 3), [x, y] = [1, 2, 3].filter(n => n !== b + 1); return { q: `Ni la ${x}, ni la ${y}.`, r: ['La une', 'La deux', 'La trois'], b, f: 'k' }; },
   encre: a => { const D = a() < .5 ? [1, 2, 0] : [2, 0, 1], b = Math.floor(a() * 3); return { q: `Appuie sur le mot écrit en ${COUL[b][0]}.`, r: D.map(x => COUL[x][0].toUpperCase()), c: COUL.map(x => x[1]).join(''), b, f: 'c' }; },
-  mot: a => { const D = a() < .5 ? [1, 2, 0] : [2, 0, 1], b = Math.floor(a() * 3); return { q: `Appuie sur le mot « ${COUL[D[b]][0]} ». L'encre ment.`, r: D.map(x => COUL[x][0].toUpperCase()), c: COUL.map(x => x[1]).join(''), b, f: 'c' }; },
-  change: a => { const x = Math.floor(a() * 3), b = (x + 1 + Math.floor(a() * 2)) % 3; return { q: `Appuie sur la ${x + 1}…`, z: `…non, sur la ${b + 1} !`, r: ['Réponse 1', 'Réponse 2', 'Réponse 3'], b, f: 'z' }; }
+  mot: a => { const D = a() < .5 ? [1, 2, 0] : [2, 0, 1], b = Math.floor(a() * 3); return { q: `Appuie sur le mot « ${COUL[D[b]][0]} ». L'encre ment.`, r: D.map(x => COUL[x][0].toUpperCase()), c: COUL.map(x => x[1]).join(''), b, f: 'c' }; }
 };
 // Celles qui parlent de vous. {moi} : la personne qui tient ce téléphone, {lui} : quelqu'un d'autre à table.
 export const PERSO = [{ q: 'Comment t\'appelles-tu ?', r: ['{moi}', 'Jean-Michel', 'Je ne sais plus'] }, { q: 'Qui tient ce téléphone ?', r: ['{moi}', 'Un pigeon', 'Personne'] }, { q: 'Contre qui joues-tu ?', r: ['{lui}', 'Napoléon', 'La dame de la météo'] }, { q: 'Quel prénom est écrit à l\'envers : « {iul} » ?', r: ['{lui}', 'Napoléon', 'Micheline'] }, { q: 'Combien de personnes jouent en ce moment ?', r: ['{n}', '{n+}', 'Une foule en délire'] }, { q: 'Si {lui} perd, qui perd ?', r: ['{lui}', 'La France', 'Le chat'] }, { q: 'Qui n\'est pas à table avec toi ?', r: ['Napoléon', '{lui}', '{moi}'] }].map(x => ({ ...x, f: 'p' }));
 export const cle = x => (x.q + (x.z || '') + x.r[0]).slice(0, 60);
 export const privee = t => { const [q, ...r] = String(t).split('|').map(x => x.trim()); return q && r.length === 3 && r.every(Boolean) && new Set(r).size === 3 ? { q, r, f: '' } : null; };
-// Le menu d'une partie : dix questions, jamais deux du même genre à la suite, et les dernières compliquées.
+// Le menu d'une partie : cinq questions. La question est toujours claire et ne change jamais ; ce sont les réponses qui embrouillent.
 export function menu(g, { vus = [], famille = [] } = {}) {
   const a = graine(g), deja = new Map(vus.map((k, n) => [k, n])), pris = new Set(), choisir = L => { const libres = L.filter(x => !pris.has(cle(x))), neufs = libres.filter(x => !deja.has(cle(x))), Z = neufs.length ? neufs : [...libres].sort((x, y) => deja.get(cle(x)) - deja.get(cle(y))).slice(0, Math.max(1, Math.ceil(libres.length / 3))), x = Z[Math.floor(a() * Z.length)]; pris.add(cle(x)); return x; };
-  const poser = x => { if (x.b !== undefined) return x; const O = melanger([0, 1, 2], a); return { ...x, r: O.map(n => x.r[n]), b: O.indexOf(0) }; }, fab = k => FABRIQUES[k](a), un = L => L[Math.floor(a() * L.length)];
-  const drole = () => { const x = { ...choisir(BANQUE) }; const z = a(); if (z < .1 && x.q.length < 48) x.f = 'v'; else if (z < .18) x.f = 't'; return poser(x); };
-  const spec = melanger([() => fab(un(['etiquette', 'numero'])), () => fab(un(['encre', 'mot'])), () => fab(un(['vite', 'sauf'])), () => a() < .4 ? fab('change') : poser(choisir(VOLTES)), () => a() < .5 ? poser(choisir(MUETTES)) : poser(choisir(PERSO))], a), F = famille.filter(Boolean), G = [drole, spec[0], drole, spec[1], F.length ? () => poser(choisir(F)) : drole, spec[2], drole, spec[3], F.length > 1 ? () => poser(choisir(F)) : drole, spec[4]];
-  return G.map(f => f());
+  const poser = L => { const x = choisir(L), O = melanger([0, 1, 2], a); return { ...x, r: O.map(n => x.r[n]), b: O.indexOf(0) }; }, un = L => L[Math.floor(a() * L.length)], drole = () => poser(BANQUE), F = famille.filter(Boolean);
+  const piege = () => FABRIQUES[un(['etiquette', 'etiquette', 'numero', 'encre', 'mot'])](a), autre = () => { const z = a(); return z < .4 ? poser(MUETTES) : z < .7 ? poser(PERSO) : FABRIQUES[un(['vite', 'sauf'])](a); };
+  return [drole, piege, F.length ? () => poser(F) : drole, autre, F.length > 1 && a() < .4 ? () => poser(F) : drole].map(f => f());
 }
 // Les phrases du jeu : chacune son tour, jamais deux fois la même avant d'avoir tout vu.
 const DITS = {
@@ -166,7 +153,7 @@ const DITS = {
   tard: ['Trop tard. L\'eau du robinet coule déjà.', 'Temps écoulé. Tu voulais appeler un ami ?', 'Tu lisais les ingrédients ?', 'La question est partie. Elle t\'embrasse.', 'Plus de temps. On t\'a gardé une éponge.'],
   dernier: ['{p} débarrasse. Les verres à pied, à la main.', '{p} débarrasse. Et le plat à gratin a accroché.', 'C\'est pour {p}. Le liquide vaisselle est sous l\'évier.', '{p} se lève. Les autres soulèvent leur assiette, c\'est tout ce qu\'ils feront.', '{p} débarrasse. Quelqu\'un a dit « je vais t\'aider ». Personne n\'a bougé.', '{p}, on a laissé tremper. Par gentillesse.', '{p} débarrasse. Il reste aussi les miettes sous la table.', '{p} voulait dire quelque chose. L\'eau coulait trop fort.'],
   gagne: ['{p} reste à table. On lui apporte le café.', '{p} gagne le droit de ne rien faire. Avec les félicitations.', '{p} pose les pieds sous la table et ne les enlève plus.', '{p} choisit le dessert. Et la part.', '{p} a gagné. La modestie attendra demain.'],
-  accueil: ['Le plus rapide reste assis. Le dernier débarrasse.', 'Dix questions idiotes. Une montagne de vaisselle.', 'Réponds vite. L\'évier est plein.', 'Ici, réfléchir est une perte de temps. Ne pas réfléchir aussi.'],
+  accueil: ['Le plus rapide reste assis. Le dernier débarrasse.', 'Cinq questions idiotes. Une montagne de vaisselle.', 'Réponds vite. L\'évier est plein.', 'Ici, réfléchir est une perte de temps. Ne pas réfléchir aussi.'],
   seul: ['Il faut être deux. Tout seul, c\'est toi qui débarrasses.', 'Appelle quelqu\'un. Dis que c\'est prêt, ça marche toujours.', 'Table pour une personne ? Trouve un adversaire.'],
   pret: ['Doigt en l\'air. Celui qui appuie, pas l\'autre.', 'Tout le monde a les mains propres ?', 'Serviette autour du cou. On va y aller.']
 };
