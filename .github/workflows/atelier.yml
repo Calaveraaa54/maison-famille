@@ -3,18 +3,6 @@ on:
   push: { branches: [nouvelle-version], paths: ['.github/workflows/atelier.yml'] }
 permissions: { contents: write }
 jobs:
-  image:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          mkdir -p /tmp/im; cd /tmp/im
-          # Photos libres (licence Unsplash), Erwan Hesry
-          curl -fsSL "https://images.unsplash.com/photo-1779177260954-8e387d4e6a89?w=2400&q=88&fm=jpg" -o longere.jpg
-          curl -fsSL "https://images.unsplash.com/photo-1779177260995-648739eee058?w=2000&q=85&fm=jpg" -o cour.jpg
-          cd "$GITHUB_WORKSPACE"; git config user.name atelier; git config user.email atelier@example.invalid
-          git checkout --orphan atelier-image; git rm -rfq . ; cp /tmp/im/*.jpg .; git add *.jpg; git commit -qm "Photos"; git push -qf origin atelier-image
   reve:
     runs-on: ubuntu-latest
     timeout-minutes: 170
@@ -27,8 +15,9 @@ jobs:
       - run: |
           rm -rf moteur site config.json; tar -xJf moteur.tar.xz
           node moteur/reve.mjs preparer
-          (cd reve && node ../moteur/veille.mjs --minutes=95 --fiches=5000) 2>&1 | tee journal.txt | tail -5
+          (cd reve && ls donnees | head; node ../moteur/veille.mjs --suite --minutes=90 --fiches=6000) 2>&1 | tee journal.txt | tail -5
           node moteur/reve.mjs choisir | tee -a journal.txt
           mkdir -p /tmp/s; cp journal.txt /tmp/s/; cp site/reve.json /tmp/s/ || true
           git config user.name atelier; git config user.email atelier@example.invalid
           rm -rf moteur site reve/tmp; git checkout --orphan atelier-reve; git rm -rfq --cached .; cp /tmp/s/* .; git add journal.txt reve.json || git add journal.txt; git commit -qm "Essai"; git push -qf origin atelier-reve
+# suite 2
