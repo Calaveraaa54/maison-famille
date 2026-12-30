@@ -11,26 +11,22 @@ jobs:
       - run: |
           pip install -q pillow
           cat > /tmp/carte.txt <<'FINCARTE'
-          Le PSG=Parc des Princes|@Parc des Princes;stade Parc des Princes
-          La batterie#musique=Drum kit|@Drum kits;drums cymbals stage;Drumset
-          Le bar#boire=Pub|@Pubs in London;@Bar counters;pub beer taps
-          La souris#animal=Mouse|@Mus musculus;Micromys minutus harvest mouse;wood mouse Apodemus
-          Le parasol=Beach|@Beach umbrellas;parasols beach Italy;@Parasols
-          Le balai=Broom|@Brooms;broom corn sweeping
-          Le patinage=Ice skate|@Ice skates;@Ice rinks;ice skaters Rockefeller
-          La limace=Arion vulgaris|@Arion vulgaris;@Limax maximus;@Arion (genus)
-          Le camion=Semi-trailer truck|@Scania trucks;@Volvo FH;truck highway
-          Le four=Pizza oven|@Kitchen ovens;@Wood-fired ovens;pizza oven fire
-          La baguette#magie=Magic wand|@Wands;wizard wand;Ollivanders
-          La feuille#papier=Notebook|@Paper;@Origami;blank paper pen;origami crane
-          Ikea=IKEA store|@IKEA stores;@IKEA stores in France;IKEA blue yellow
-          Le riz=Cooked rice|@Cooked rice;@Rice dishes;white rice bowl
-          Les chaussettes=Sock|@Socks;knitted socks
-          Le shampoing=Shampoo|@Shampoos;hair washing foam
-          La Petite Sirène=Little Mermaid|@The Little Mermaid (statue, Copenhagen);Lille Havfrue
-          Le bouchon#bouteille=Cork|@Wine corks;@Champagne corks
-          La mère#famille=Hen|@Mother animals with young;cow with calf;mare foal
-          Un enterrement=Wreath|@Funeral wreaths;@Funeral flowers
+          Courir#sport=Running|marathon runners road;jogging runner;running race
+          Courir#magasin=Sneakers|sneakers shoes shelf store;@Shoe stores;running shoes colorful
+          L'orange#opérateur=Orange S.A.|Orange boutique téléphone;Orange store telecom;telephone shop
+          La pomme#téléphone=IPhone|iPhone smartphone;Apple Store
+          Le carrefour#route=Roundabout|Place de l'Étoile aerial;roundabout road;crossroads intersection aerial
+          Carrefour#magasin=Carrefour|Carrefour supermarché magasin;Carrefour hypermarket
+          Le puma#animal=Cougar|cougar Puma concolor
+          Puma#baskets=Puma (brand)|Puma Suede sneakers;Puma shoes
+          Le jaguar#animal=Jaguar|jaguar Panthera onca
+          La Jaguar#voiture=Jaguar E-Type|Jaguar E-Type car
+          Mars#planète=Mars|planet Mars
+          Le Mars#chocolat=Mars (chocolate bar)|Mars chocolate bar;chocolate bar caramel
+          Au champ#agriculture=Wheat|wheat field;tractor field
+          Auchan#magasin=Auchan|Auchan hypermarché;Auchan supermarket
+          Le but#football=Goal (sports)|football goal net;goalkeeper goal
+          La pomme#fruit=Apple|red apple fruit
           FINCARTE
           cat > /tmp/cherche.py <<'FINPY'
           import json,urllib.request,urllib.parse,time,io,os,sys
