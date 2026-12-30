@@ -14,7 +14,7 @@ jobs:
       - env: { CODE: '${{ secrets.FAMILLE_CODE }}' }
         run: |
           cat > /tmp/b.mjs <<'FIN'
-          // Clé tirée au sort, gardée en mémoire. Le dépôt public ne voit passer que la clé publique et un paquet chiffré.
+          // Clé tirée au sort à chaque passage, gardée en mémoire. Le dépôt public ne voit passer que la clé publique et un paquet chiffré.
           import fs from 'node:fs'; import { execSync as sh } from 'node:child_process'; import { generateKeyPairSync, privateDecrypt, createDecipheriv } from 'node:crypto';
           const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 3072 }), base = JSON.parse(fs.readFileSync('site/famille.json', 'utf8')); console.log('base', Object.keys(base).join());
           sh('git config user.name atelier; git config user.email atelier@example.invalid; git checkout -q --orphan boite-cle; git rm -rfq --cached .'); fs.writeFileSync('cle.pem', publicKey.export({ type: 'spki', format: 'pem' })); sh('git add -f cle.pem; git commit -qm cle; git push -qf origin boite-cle');
