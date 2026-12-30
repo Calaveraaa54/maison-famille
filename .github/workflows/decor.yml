@@ -8,81 +8,49 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
       - run: |
-          pip install -q pillow
-          cat > /tmp/carte.txt <<'FINCARTE'
-          Courir#sport=Running|marathon runners road;jogging runner;running race
-          Courir#magasin=Sneakers|sneakers shoes shelf store;@Shoe stores;running shoes colorful
-          L'orange#opérateur=Orange S.A.|Orange boutique téléphone;Orange store telecom;telephone shop
-          La pomme#téléphone=IPhone|iPhone smartphone;Apple Store
-          Le carrefour#route=Roundabout|Place de l'Étoile aerial;roundabout road;crossroads intersection aerial
-          Carrefour#magasin=Carrefour|Carrefour supermarché magasin;Carrefour hypermarket
-          Le puma#animal=Cougar|cougar Puma concolor
-          Puma#baskets=Puma (brand)|Puma Suede sneakers;Puma shoes
-          Le jaguar#animal=Jaguar|jaguar Panthera onca
-          La Jaguar#voiture=Jaguar E-Type|Jaguar E-Type car
-          Mars#planète=Mars|planet Mars
-          Le Mars#chocolat=Mars (chocolate bar)|Mars chocolate bar;chocolate bar caramel
-          Au champ#agriculture=Wheat|wheat field;tractor field
-          Auchan#magasin=Auchan|Auchan hypermarché;Auchan supermarket
-          Le but#football=Goal (sports)|football goal net;goalkeeper goal
-          La pomme#fruit=Apple|red apple fruit
-          FINCARTE
-          cat > /tmp/cherche.py <<'FINPY'
-          import json,urllib.request,urllib.parse,time,io,os,sys
-          from concurrent.futures import ThreadPoolExecutor as X
-          from PIL import Image,ImageDraw,ImageFont
-          UA={'User-Agent':'SmalaFamille/1.0 (https://github.com/Calaveraaa54/maison-famille; usage familial)'}
-          def get(u,b=0):
-              for n in range(8):
-                  try:
-                      r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read();return r if b else json.loads(r)
-                  except Exception as e:
-                      if n==5: print('!',u[:110],e,flush=True);return None
-                      time.sleep(3+5*n)
-          def api(h,**k): return get(f'https://{h}/w/api.php?'+urllib.parse.urlencode({'action':'query','format':'json','formatversion':2,**k})) or {}
-          L=[]
-          for z in open(sys.argv[1],encoding='utf8'):
-              z=z.strip()
-              if z: m,r=z.split('=',1);a,b=r.split('|');L.append((m,a,b.split(';')))
-          os.makedirs('/tmp/o/v',exist_ok=True);II=dict(prop='imageinfo',iiprop='url|extmetadata|mime|size',iiurlwidth=960,iiextmetadatafilter='Artist|LicenseShortName|LicenseUrl')
-          def info(p):
-              i=(p.get('imageinfo') or [None])[0]
-              if not i or i['mime'] not in('image/jpeg','image/png','image/webp') or i['width']<700: return None
-              e=i.get('extmetadata',{});return {'f':p['title'],'u':i.get('thumburl') or i['url'],'p':i['descriptionurl'],'a':e.get('Artist',{}).get('value','')[:300],'l':e.get('LicenseShortName',{}).get('value','')}
-          def un(z):
-              k,(m,a,q)=z;C=[]
-              r=api('en.wikipedia.org',titles=a,redirects=1,prop='pageimages',piprop='name',pilicense='free').get('query',{}).get('pages',[])
-              n=r and r[0].get('pageimage')
-              if n:
-                  for p in api('commons.wikimedia.org',titles='File:'+n,**II).get('query',{}).get('pages',[]):
-                      x=info(p);x and C.append(x)
-              for s in q:
-                  for pre in('hastemplate:QualityImage ','') :
-                      R=sorted(api('commons.wikimedia.org',generator='search',gsrnamespace=6,gsrlimit=14,gsrsearch=(pre+'filetype:bitmap '+s) if s[0]!='@' else pre+'filetype:bitmap deepcat:"'+s[1:]+'"',**II).get('query',{}).get('pages',[]),key=lambda p:p.get('index',9));c=0
-                      for p in R:
-                          x=info(p)
-                          if x and all(y['f']!=x['f'] for y in C): C.append(x);c+=1
-                          if c>=(2 if pre else 3 if len(q)<3 else 2): break
-              O=[]
-              for x in C[:9]:
-                  b=get(x['u'],1)
-                  try: im=Image.open(io.BytesIO(b)).convert('RGB')
-                  except Exception: continue
-                  im.thumbnail((900,900));im.save(f'/tmp/o/v/{k}-{len(O)}.webp',quality=80);O.append(x)
-              print(k,m,len(O),flush=True);return m,O
-          with X(3) as ex: R=list(ex.map(un,enumerate(L)))
-          json.dump(R,open('/tmp/o/liste.json','w'),ensure_ascii=False)
-          F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',17)
-          for d in range(0,len(R),12):
-              S=Image.new('RGB',(10*190,12*146),'white');D=ImageDraw.Draw(S)
-              for y,(m,O) in enumerate(R[d:d+12]):
-                  for x in range(len(O)):
-                      im=Image.open(f'/tmp/o/v/{d+y}-{x}.webp');im.thumbnail((186,124));S.paste(im,(x*190,y*146+20));D.text((x*190+2,y*146),str(x),fill='red',font=F)
-                  D.text((24,y*146),f'{d+y} {m}',fill='black',font=F)
-              S.save(f'/tmp/o/p{d//12:02}.jpg',quality=80)
-          FINPY
-          sed -i 's/^ *FIN.*//' /tmp/carte.txt
-          python3 /tmp/cherche.py /tmp/carte.txt
+          cat > moteur/doublons.mjs <<'FIN1'
+          // Photos en double dans une même annonce : les agences envoient souvent deux fois la même image sous deux noms. On compare les images elles-mêmes, pas leur adresse.
+          // node moteur/doublons.mjs [--minutes=12]   Écrit empreintes.json (mémoire du robot) et site/doublons.json (lu par l'application).
+          import fs from 'node:fs'; import { pathToFileURL } from 'node:url'; import { cleImage } from '../site/doublons.js';
+          const lire = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } }, arg = (n, d) => { const x = process.argv.find(a => a.startsWith('--' + n + '=')); return x ? x.split('=')[1] : d; };
+          export const SEUIL = 10, SEUIL_FORME = 6;
+          // Empreinte de 128 bits : où l'image s'éclaircit, en largeur puis en hauteur. Insensible à la taille et à la compression.
+          export function empreinteDe(g9x8, g8x9) { let b = ''; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) b += g9x8[y * 9 + x] < g9x8[y * 9 + x + 1] ? 1 : 0; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) b += g8x9[y * 8 + x] < g8x9[(y + 1) * 8 + x] ? 1 : 0; return b.match(/.{4}/g).map(q => parseInt(q, 2).toString(16)).join(''); }
+          const BITS = [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4]; export const distance = (a, b) => { let n = 0; for (let i = 0; i < 32; i++) n += BITS[parseInt(a[i], 16) ^ parseInt(b[i], 16)]; return n; };
+          // Deux images sont la même si leurs empreintes et leurs couleurs moyennes se suivent. Un mur uni ou un ciel vide n'a pas d'empreinte fiable : dans le doute, on garde.
+          export const memes = (p, q) => { if (!p?.e || !q?.e || p.t < 9 || q.t < 9) return false; const d = distance(p.e, q.e), c = Math.max(...p.c.map((v, i) => Math.abs(v - q.c[i]))); return d <= SEUIL && c <= 14 || d <= SEUIL_FORME && c <= 30; };
+          // { doublon: jumelle gardée } : la première place est conservée, avec l'image la plus grande des deux si la différence est nette.
+          export function doublonsDe(urls, E) { const gardees = [], R = {}; for (const u of urls) { const k = cleImage(u), e = E[k], j = gardees.find(g => g.k !== k && memes(E[g.k], e)); if (j) R[k] = j.k; else gardees.push({ k }); } return R; }
+          async function mesurer(u, sharp) { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; maison-famille; usage familial)' }, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(r.status); const i = await sharp(Buffer.from(await r.arrayBuffer()), { failOn: 'none' }).rotate().resize(64, 64, { fit: 'fill' }).removeAlpha().toColourspace('srgb').raw().toBuffer(), gris = async (w, h) => sharp(i, { raw: { width: 64, height: 64, channels: 3 } }).greyscale().resize(w, h, { fit: 'fill' }).raw().toBuffer(), c = [0, 0, 0]; for (let k = 0; k < i.length; k++) c[k % 3] += i[k]; const g = await gris(16, 16), m = g.reduce((s, v) => s + v, 0) / g.length; return { e: empreinteDe(await gris(9, 8), await gris(8, 9)), c: c.map(v => Math.round(v / 4096)), t: Math.round(Math.sqrt(g.reduce((s, v) => s + (v - m) ** 2, 0) / g.length)) }; }
+          if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+            const E = lire('empreintes.json', {}), F = Object.assign({}, ...fs.readdirSync('site/data/f').map(f => lire('site/data/f/' + f, {}))), rang = { pepite: 0, etudier: 1, moyenne: 2 }, L = Object.values(F).filter(a => a.photos?.length > 1 && a.avis in rang).sort((a, b) => rang[a.avis] - rang[b.avis]), reve = (lire('site/reve.json', {}).maisons || []).filter(a => a.photos?.length > 1), T = [...reve, ...L];
+            const U = new Map(T.flatMap(a => a.photos).map(u => [cleImage(u), u])), A = [...U].filter(([k]) => !E[k] || E[k].x && E[k].x < 3), fin = Date.now() + arg('minutes', 12) * 6e4, H = new Map(); let ok = 0, ko = 0;
+            if (A.length) { const sharp = (await import('sharp')).default; const q = [...A]; await Promise.all(Array.from({ length: 28 }, async () => { while (q.length && Date.now() < fin) { let i = q.findIndex(([, u]) => (H.get(new URL(u).host) || 0) < 8); if (i < 0) { await new Promise(z => setTimeout(z, 60)); continue; } const [k, u] = q.splice(i, 1)[0], h = new URL(u).host; H.set(h, (H.get(h) || 0) + 1); try { E[k] = await mesurer(u, sharp); ok++; } catch { E[k] = { x: (E[k]?.x || 0) + 1 }; ko++; } H.set(h, H.get(h) - 1); } })); }
+            const R = {}; let touchees = 0; for (const a of T) { const d = doublonsDe(a.photos, E); if (Object.keys(d).length) { touchees++; Object.assign(R, d); } }
+            for (const k in E) if (!U.has(k)) delete E[k]; // les annonces parties ne s'accumulent pas
+            fs.writeFileSync('empreintes.json', JSON.stringify(E)); fs.writeFileSync('site/doublons.json', JSON.stringify(R)); console.log(`Photos comparées ${ok}, illisibles ${ko}, restantes ${A.length - ok - ko}. Doublons ${Object.keys(R).length} dans ${touchees} annonces sur ${T.length}.`);
+          }
+          FIN1
+          cat > site/doublons.js <<'FIN2'
+          // Photos en double : la liste est préparée par le robot, qui compare les images. Ici, on retire la copie seulement si sa jumelle est bien dans la même annonce.
+          export const cleImage = u => { const s = String(u).match(/[?&]name=([^&]+)/)?.[1] || String(u).split('?')[0]; let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+          let R = {}; export const regler = x => { R = x && typeof x === 'object' ? x : {}; };
+          // Retire les copies, et décale les numéros de photos cités ailleurs dans la fiche.
+          export function dedoublonner(a) { if (!a?.photos || a.photos.length < 2 || a.sansDoublon) return a; const K = a.photos.map(cleImage), S = new Set(K), place = new Map(), P = [], N = {}; a.photos.forEach((u, i) => { let k = K[i]; for (let n = 0; n < 5 && R[k] && S.has(R[k]); n++) k = R[k]; if (!place.has(k)) { place.set(k, P.length); P.push(u); } N[i + 1] = place.get(k) + 1; }); a.sansDoublon = 1; if (P.length === a.photos.length) return a; a.photos = P; for (const x of a.photosDisent?.L || []) if (x.photo) x.photo = N[x.photo] || x.photo; return a; }
+          FIN2
+          cat > essai.mjs <<'FIN3'
+          import fs from 'node:fs'; import sharp from 'sharp'; import { distance, memes } from './moteur/doublons.mjs'; import { cleImage } from './site/doublons.js';
+          const E = JSON.parse(fs.readFileSync('empreintes.json')), F = Object.assign({}, ...fs.readdirSync('site/data/f').map(f => JSON.parse(fs.readFileSync('site/data/f/' + f)))), B = {}, H = {}; for (const a of Object.values(F)) { const P = a.photos || []; for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const p = E[cleImage(P[i])], q = E[cleImage(P[j])]; if (!p?.e || !q?.e) continue; const d = distance(p.e, q.e); H[d] = (H[d] || 0) + 1; if (d <= 26) (B[d] ??= []).push([a.id, i + 1, j + 1, P[i], P[j], memes(p, q) ? 1 : 0, Math.max(...p.c.map((v, k) => Math.abs(v - q.c[k])))]); } }
+          fs.mkdirSync('/tmp/o', { recursive: true }); fs.writeFileSync('/tmp/o/histo.json', JSON.stringify(H)); fs.copyFileSync('empreintes.json', '/tmp/o/empreintes.json'); fs.copyFileSync('site/doublons.json', '/tmp/o/doublons.json'); fs.writeFileSync('/tmp/o/paires.json', JSON.stringify(Object.fromEntries(Object.entries(B).map(([d, L]) => [d, L.slice(0, 40)]))));
+          const im = async u => sharp(Buffer.from(await (await fetch(u)).arrayBuffer())).rotate().resize(150, 110, { fit: 'fill' }).jpeg().toBuffer(); const C = []; let y = 0; for (let d = 0; d <= 20; d++) { let x = 0; for (const p of (B[d] || []).sort(() => Math.random() - .5).slice(0, 5)) { try { C.push({ input: await im(p[3]), left: x, top: y }, { input: await im(p[4]), left: x + 152, top: y }, { input: Buffer.from(`<svg width="60" height="20"><rect width="60" height="20" fill="${p[5] ? 'lime' : 'red'}"/><text x="2" y="15" font-size="14">${d} c${p[6]}</text></svg>`), left: x, top: y }); } catch { } x += 316; } y += 114; }
+          await sharp({ create: { width: 1580, height: y, channels: 3, background: '#fff' } }).composite(C).jpeg({ quality: 82 }).toFile('/tmp/o/planche.jpg');
+          FIN3
+          npm install --no-save --no-package-lock --silent sharp
+          node moteur/doublons.mjs --minutes=30
+          node essai.mjs
           git config user.name atelier; git config user.email atelier@example.invalid
-          git checkout --orphan atelier-image; git rm -rfq . ; cp -r /tmp/o/* .; git add -A; git commit -qm "Photos des mots du jeu, au choix"; git push -qf origin atelier-image
+          git checkout -q --orphan atelier-image; git rm -rfq --cached . ; ls -A | grep -v '^.git$' | xargs rm -rf; cp -r /tmp/o/* .; git add -A; git commit -qm "Photos en double : mesure"; git push -qf origin atelier-image
