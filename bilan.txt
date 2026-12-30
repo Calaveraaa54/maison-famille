@@ -1,0 +1,5 @@
+Photos comparées 7941, illisibles 342, restantes 0. Doublons 863 dans 186 annonces sur 2982. Disparues 280. {
+  'media.studio-net.fr 404': 270,
+  'www.century21.fr 404': 10,
+  'imagesv2.fnaim.fr fetch failed': 62
+}
