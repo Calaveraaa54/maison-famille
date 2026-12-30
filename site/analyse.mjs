@@ -1,7 +1,7 @@
 // Cerveau commun : utilisé par le robot (Node) ET par le site (navigateur).
 // Règle de conduite : ce que l'annonce ne dit pas reste « à vérifier », jamais inventé.
-import { decider } from './chiffres.js?v=14';
-import { honorairesDe, questionFrais } from './frais.js?v=14';
+import { decider } from './chiffres.js?v=15';
+import { honorairesDe, questionFrais } from './frais.js?v=15';
 export const sansAccent = (t = '') => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/œ/g, 'oe').replace(/[’‘`´]/g, "'").replace(/[\u00a0\u202f\u2009]/g, ' ');
 // Texte prêt pour les règles : accents retirés, « m2 » et milliers unifiés.
@@ -252,7 +252,7 @@ export function analyser(a, cfg, ctx = {}) {
     cr.push(crit('trajet', 'Trajet équitable', 6, v, v >= .8 ? OUI : v >= .4 ? PART : NON, `${e < 60 ? e + ' min' : Math.floor(e / 60) + ' h ' + String(e % 60).padStart(2, '0')} d'écart entre le foyer le plus proche et le plus loin.`)); }
   else cr.push(crit('trajet', 'Trajet équitable', 6, .5, INC, 'Commune non reconnue : trajet non calculé.'));
 
-  if (trouve(t, /\bviager\b/)) red.push('Vente en viager');
+  if (trouve(t, /\bviager\b|jouissance viagere|vente a terme (?:occupee?|libre)|droit d'usage et d'habitation|nue[- ]propriete/)) red.push('Vente en viager');
   if (trouve(t, /sous (?:compromis|offre|promesse)|(?:non|plus) disponible|deja vendue?\b|(?:maison|bien|est) vendue?\s*(?:[!*]|par notre|$)/, /etre vendu|autre/)) red.push('Déjà vendue ou sous compromis');
   if (/^\s*(?:terrain(?! (?:avec|\+|et) )|appartement|immeuble|local|garage|parking|duplex|studio|hangar)/.test(norme(a.titre || ''))) red.push('Ce n\'est pas une maison');
 
