@@ -1,5 +1,5 @@
 // L'imposteur : l'affichage. La partie vit dans l'espace privé de la famille ; chacun joue quand il veut, l'écran reprend toujours là où en est la manche.
-import { PAIRES } from './jeu-mots.js?v=29'; import { lire, verifier, attendus, etapeN, cleEtape, fichier, duo, tirerDuo, PROTO, ETAPES, MIN } from './jeu-moteur.js?v=29';
+import { PAIRES } from './jeu-mots.js?v=30'; import { lire, verifier, attendus, etapeN, cleEtape, fichier, duo, tirerDuo, PROTO, ETAPES, MIN } from './jeu-moteur.js?v=30';
 const lu = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, poser = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } }, calme = () => matchMedia('(prefers-reduced-motion:reduce)').matches, vibre = v => { try { navigator.vibrate?.(v); } catch { } };
 // Petits sons fabriqués sur place, très doux ; un bouton les coupe.
 let AC = null; const sonOn = () => lu('jeu-son', 1), SONS = { carte: [[392, 0, .09], [587, .07, .16]], mot: [[523, 0, .1], [784, .08, .22]], note: [[659, 0, .12]], bon: [[587, 0, .1], [880, .08, .2]], louche: [[311, 0, .12], [233, .1, .26]], roule: [[110, 0, .3], [117, .3, .3], [123, .6, .3], [131, .9, .3], [139, 1.2, .3], [147, 1.5, .5]], fam: [[523, 0, .2], [659, .13, .2], [784, .26, .2], [1047, .39, .7]], cou: [[440, 0, .25], [415, .2, .25], [349, .4, .3], [294, .62, .8]] };
