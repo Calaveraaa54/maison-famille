@@ -67,6 +67,8 @@ export const nombre = () => [PRIVE.tous, ...PRIVE.pour.map(z => z?.m)].flatMap(m
 const bon = L => Array.isArray(L) ? L.filter(t => typeof t === 'string' && t.length < 220) : [];
 export const privees = (k, p) => { const n = plat(p); return [bon(PRIVE.pour.find(z => n && bon(z.n).some(m => n === m || n.startsWith(m + ' ') || n.startsWith(m + '-')))?.m?.[k]), bon(PRIVE.tous[k])]; };
 // Les blagues ajoutées depuis un profil : utilisées tout de suite, là où leur auteur l'a voulu, et plus souvent les premiers jours.
+// Les autres prénoms d'une même personne, tels que la famille les connaît : jamais écrits dans le code public.
+export const surnoms = p => { const n = plat(p); return PRIVE.pour.find(z => n && Array.isArray(z?.n) && z.n.some(m => n === m || n.startsWith(m + ' ') || n.startsWith(m + '-')))?.n || []; };
 export const LIEUX = { partout: 'Un peu partout', jeu: 'Dans le jeu', coeur: 'Sur un coup de cœur', message: 'Dans les messages' };
 const OU = { jeuCarte: ['jeu'], jeuEcrit: ['jeu'], jeuDuel: ['jeu'], jeuTuto: ['jeu'], accueil: ['partout'], coeur: ['partout', 'coeur'], commun: ['partout', 'coeur'], message: ['partout', 'message'], reponse: ['partout', 'message'], idee: ['partout'], jeuPret: ['jeu'], jeuAttente: ['partout', 'jeu'], jeuAvis: ['jeu'], jeuVote: ['partout', 'jeu'], jeuVoteAttente: ['jeu'], sUn: ['jeu'], sPlusieurs: ['jeu'], sCru: ['jeu'], vContre: ['jeu'], vMoi: ['jeu'] };
 let AJOUTS = []; export function ajouts(L) { AJOUTS = L.filter(x => typeof x?.t === 'string' && x.t.trim() && x.t.length < 260); }

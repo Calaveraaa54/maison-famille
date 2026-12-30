@@ -117,7 +117,7 @@ Un micro-ondes
 Un grille-pain|toaster
 Une poêle|crepe|crepiere
 Une casserole|marmite
-Une fourchette
+Une fourchette|couvert
 Un couteau
 Un tire-bouchon
 Une bouteille|bouteille de vin
@@ -143,7 +143,7 @@ Un raisin|grappe|raisins
 Une cheminée|feu de cheminee|cheminee qui fume
 Une tour Eiffel|tour eiffel|paris
 Un château|chateau fort|chateau
-Un moulin|moulin a vent|eolienne
+Un moulin|moulin a vent|eolienne|ventilateur
 Un igloo
 Une île déserte|ile
 Un volcan|eruption

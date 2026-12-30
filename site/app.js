@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=40';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=40'; import * as FT from './famille.js?v=40';
-import { melanger, surLbc } from './melange.js?v=40';
-import { monter as monterCiel } from './vueciel.js?v=40';
-import { rever, embleme } from './songe.js?v=40';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=40';
-import { creerJeu } from './jeu.js?v=40';
-import { GUIDE, MANUEL } from './textes.js?v=40';
-import * as AL from './alertes.js?v=40';
-import * as HU from './humour.js?v=40';
-import * as LB from './lbc.js?v=40'; import * as LX from './lieux.js?v=40';
-import * as IN from './infos.js?v=40';
-import * as CM from './comparer.js?v=40'; import { poserEmojis } from './emojis.js?v=40'; poserEmojis(); import { creerVite } from './vite.js?v=40'; import { creerPatate, aimants } from './patate.js?v=40'; import * as RX from './reactions.js?v=40'; import * as FL from './filtres.js?v=40'; import { affinerFrais } from './frais.js?v=40';
+import { analyser } from './analyse.mjs?v=41';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=41'; import * as FT from './famille.js?v=41';
+import { melanger, surLbc } from './melange.js?v=41';
+import { monter as monterCiel } from './vueciel.js?v=41';
+import { rever, embleme } from './songe.js?v=41';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=41';
+import { creerJeu } from './jeu.js?v=41';
+import { GUIDE, MANUEL } from './textes.js?v=41';
+import * as AL from './alertes.js?v=41';
+import * as HU from './humour.js?v=41';
+import * as LB from './lbc.js?v=41'; import * as LX from './lieux.js?v=41';
+import * as IN from './infos.js?v=41';
+import * as CM from './comparer.js?v=41'; import { poserEmojis } from './emojis.js?v=41'; poserEmojis(); import { creerVite } from './vite.js?v=41'; import { creerPatate, aimants } from './patate.js?v=41'; import * as RX from './reactions.js?v=41'; import * as FL from './filtres.js?v=41'; import { affinerFrais } from './frais.js?v=41';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -597,7 +597,7 @@ const versJ = s => (L, t, c) => { if (L.length) AL.prevenirLes(L, 'jeux', { t, c
 // Les questions sur la famille ne sont que dans l'espace privé, avec ses blagues.
 const priveesJ = (L, k = 'rapide') => HU.actif() ? [...new Set([...HU.privees(k, '')[1], ...L.flatMap(n => HU.privees(k, n)[0])])] : [];
 const VITE = creerVite({ ...OJ, pousser: versJ('vite'), privees: priveesJ });
-const PATATE = creerPatate({ ...OJ, pousser: versJ('patate'), privees: priveesJ, tracer: (id, x) => FT.tracer(id, x), trait: id => br('msgs', id) }); F.trait = () => PATATE.trait();
+const PATATE = creerPatate({ ...OJ, pousser: versJ('patate'), privees: priveesJ, tracer: (id, x) => FT.tracer(id, x), trait: id => br('msgs', id), surnoms: HU.surnoms }); F.trait = () => PATATE.trait();
 const carteJeu = () => { const r = JEU.resume(); return `<section class="jxc${r.go ? ' go' : ''}" aria-label="Les jeux de la famille"><img src="decor/nuit.webp" alt="" loading="lazy"><div class="jxt"><small>Le jeu de la famille</small><b>Le faux cousin</b><span>${h(r.t)}</span></div><button class="jxb" data-jeu>${h(r.b)}</button></section>`; };
 const cartePatate = () => { const r = PATATE.resume(); return `<section class="pxc${r.go ? ' go' : ''}" aria-label="Le jeu de dessin"><figure class="pfe"><span class="pai"></span><svg viewBox="0 0 64 64" class="ppt" aria-hidden="true"><path d="M20 9c12-6 28 0 34 14 5 12 1 27-12 32-13 4-28 1-33-12C4 31 8 15 20 9Z"/><circle cx="25" cy="27" r="3.2"/><circle cx="42" cy="26" r="3.2"/><path class="b" d="M25 38c5 6 13 6 18-1"/></svg></figure><div class="pxt"><small>Le jeu de dessin</small><b aria-label="On dirait une patate">${aimants('On dirait')}<br>${aimants('une patate')}</b><span>${h(r.t)}</span></div><button class="pxb" data-patate>${h(r.b)}</button></section>`; };
 const carteVite = () => { const r = VITE.resume(); return `<section class="vxc${r.go ? ' go' : ''}" aria-label="Le jeu de rapidité"><i></i><div class="vxt"><small>Le jeu de rapidité</small><b>Le dernier débarrasse</b><span>${h(r.t)}</span></div><button class="vxb" data-vite>${h(r.b)}</button></section>`; };
