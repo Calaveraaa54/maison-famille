@@ -1,11 +1,11 @@
-import { analyser } from './analyse.mjs?v=15';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto } from './famille.js?v=15';
-import { GUIDE, MANUEL } from './textes.js?v=15';
-import * as AL from './alertes.js?v=15';
-import * as HU from './humour.js?v=15';
-import * as LB from './lbc.js?v=15'; import * as LX from './lieux.js?v=15';
-import * as IN from './infos.js?v=15';
-import * as CM from './comparer.js?v=15';
+import { analyser } from './analyse.mjs?v=16';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto } from './famille.js?v=16';
+import { GUIDE, MANUEL } from './textes.js?v=16';
+import * as AL from './alertes.js?v=16';
+import * as HU from './humour.js?v=16';
+import * as LB from './lbc.js?v=16'; import * as LX from './lieux.js?v=16';
+import * as IN from './infos.js?v=16';
+import * as CM from './comparer.js?v=16';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -60,7 +60,7 @@ const vues = id => Object.entries(br('vues', id)).sort((a, b) => a[1] - b[1]).ma
 const msgs = () => Object.entries(br('msgs')).map(([id, s]) => ({ id, ...J(s) })).filter(m => m.par).sort((a, b) => a.t - b.t), offres = () => Object.entries(br('offres')).map(([id, s]) => { const o = J(s); return o?.par && o.par !== 'leboncoin' ? offre(id, o) : null; }).filter(Boolean).sort((a, b) => b.o.t - a.o.t);
 // Annonces Leboncoin consultées une à une et notées : elles rejoignent les autres. Une maison déjà suivie chez une agence reçoit seulement le lien en plus.
 let LX0 = null; async function joindreL(D) { if (!LX0) try { const r = await fetch('lbc.json', { cache: 'no-cache' }); LX0 = r.ok ? (await r.json()).maisons : []; } catch { return D; }
-  for (const a of LX0) { if (D.annonces.some(x => x.id === a.id)) continue; const j = LB.jumelle({ prix: a.couts.prix, surface: a.faits.surface, titre: a.commune, cp: a.cp }, D.annonces, plat); if (j) { if (!j.liens.some(l => l.url === a.liens[0].url)) j.liens = [...j.liens, a.liens[0]]; j.jl = a.liens[0]; } else D.annonces.push(a); } return D; }
+  for (const a of LX0) { if (D.annonces.some(x => x.id === a.id)) continue; const j = LB.jumelle({ prix: a.couts.prix, surface: a.faits.surface, terrain: a.faits.terrain, titre: a.commune, cp: a.cp }, D.annonces, plat); if (j) { if (!j.liens.some(l => l.url === a.liens[0].url)) j.liens = [...j.liens, a.liens[0]]; j.jl = a.liens[0]; } else D.annonces.push(a); } return D; }
 // Alertes Leboncoin reçues par courriel : rangées à part, sans note tant que le texte complet n'a pas été lu.
 const alertesL = () => Object.entries(br('offres')).map(([id, s]) => { const o = J(s); return o?.par === 'leboncoin' && !o.etat ? offre(id, { ...LB.lireTexte(o.texte), ...o }) : null; }).filter(a => a && (!a.o.prix || a.o.prix <= D.criteres.prixMax)).sort((a, b) => b.o.t - a.o.t);
 let RV = null;

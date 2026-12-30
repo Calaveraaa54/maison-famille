@@ -138,3 +138,13 @@ test('Leboncoin : le texte caché pour lecteurs d\'écran (prix répété, prix 
 import { bonLieu } from './reve.mjs';
 test('rêve : la commune doit être celle du lien', () => { assert.ok(bonLieu({ commune: 'La Celle-sur-Nièvre', liens: [{ url: 'https://www.safti.fr/annonces/achat/maison/la-celle-sur-nievre-58700/1' }] })); assert.ok(bonLieu({ commune: 'Saint-Pierre', liens: [{ url: 'https://x.fr/maison-st-pierre-90m2' }] })); assert.ok(!bonLieu({ commune: 'Chef-Boutonne', liens: [{ url: 'https://www.safti.fr/annonces/achat/maison/loubille-79110/2' }] })); });
 test('vente occupée avec jouissance viagère : écartée', () => { const x = A(IDEAL + ' Vente à Terme occupée avec jouissance viagère à vie.'); assert.ok(x.redhibitoires.includes('Vente en viager')); });
+
+test('jumelle Leboncoin : même prix, même commune et même terrain, surface comptée autrement', async () => {
+  const { jumelle } = await import('../site/lbc.js'), plat = x => x.toLowerCase(), A = [{ commune: 'Saint-Palais', cp: '03370', couts: { prix: 109000 }, faits: { surface: 144, terrain: 1612 } }];
+  assert.ok(jumelle({ prix: 109000, surface: 158, terrain: 1610, titre: 'Saint-Palais', cp: '03370' }, A, plat)); assert.equal(jumelle({ prix: 109000, surface: 158, terrain: 2600, titre: 'Saint-Palais', cp: '03370' }, A, plat), null);
+});
+
+test('jumelle Leboncoin : deux villages du même code postal ne sont jamais confondus', async () => {
+  const { jumelle } = await import('../site/lbc.js'), plat = x => x.toLowerCase(), A = [{ commune: 'Saint-Sauvier', cp: '03370', couts: { prix: 109000 }, faits: { surface: 94, terrain: 2839 } }];
+  assert.equal(jumelle({ prix: 109800, surface: 95, terrain: 2962, titre: 'Saint-Désiré', cp: '03370' }, A, plat), null);
+});
