@@ -1,11 +1,11 @@
 // Programme principal : node moteur/veille.mjs [--deps=03] [--fiches=400] [--minutes=50] [--hors-ligne] [--source=id]
 import fs from 'node:fs'; import { createHash } from 'node:crypto';
 import { page, json } from './reseau.mjs'; import { sources } from './sources.mjs';
-import { lireListe, lirePlan, lireFiche, decode, trancherPrix } from './lecture.mjs';
+import { prise, lireListe, lirePlan, lireFiche, decode, trancherPrix } from './lecture.mjs';
 import { vraiLieu, chargerCommunes, chargerVentes, comparables, trajets, risques, zones, lire } from './reperes.mjs';
 import { dateAnnonce, histoPrix, mesuresDpe, dpeOfficiel, alentours } from './enquete.mjs'; import { analyser, anciennete, sansAccent, extraireFaits, memeTexte, creux, norme } from '../site/analyse.mjs'; import { honorairesDe } from '../site/frais.js'; import { alerter } from './alertes.mjs'; import * as CIEL from '../site/ciel.js'; import { bilanPhotos } from './photos.mjs'; import { coter, secteurs, ligne } from './cote.mjs'; import { controler } from './controle.mjs'; import { compact, deplie, ficheDe, aGarder } from './releves.mjs';
 const arg = (n, d) => process.argv.find(x => x.startsWith(`--${n}=`))?.split('=')[1] ?? (process.argv.includes('--' + n) ? true : d);
-const cfg = lire('config.json'), deps = arg('deps', cfg.departements.join(',')).split(','), fin = Date.now() + arg('minutes', 50) * 6e4, maxFiches = +arg('fiches', 1500);
+const cfg = lire('config.json'), deps = arg('deps', cfg.departements.join(',')).split(','), fin = Date.now() + arg('minutes', 50) * 6e4, maxFiches = +arg('fiches', 3500);
 const jour = new Date().toISOString().slice(0, 10), B = lire('donnees/base.json', { annonces: {}, sante: {} }), T = lire('prive/textes.json', {});
 const A = B.annonces, premier = !Object.keys(A).length, HORS = cfg.criteres.prixMax * 1.03;
 const sauver = () => { fs.mkdirSync('prive', { recursive: true }); fs.writeFileSync('donnees/base.json', JSON.stringify(B)); fs.writeFileSync('prive/textes.json', JSON.stringify(T)); };
@@ -66,7 +66,7 @@ if (!arg('hors-ligne')) {
   // Description jamais lue ou photos parasites (logos du site) : la fiche est relue.
   for (const a of Object.values(A)) if (!a.retiree && (a.fiche && creux(T[a.url]) || (a.photos || []).some(parasite)) && (a.essais || 0) < 4) a.refaire = true;
   // Fiches lues avant la lecture complète des galeries (une seule photo gardée) : relues une fois, les maisons déjà retenues d'abord.
-  const GAL = /paruvendu|fnaim|iadfrance|century21/, retenues = new Set((lire('site/data/annonces.json')?.annonces || []).filter(x => x.avis !== 'ecartee').flatMap(x => x.liens.map(l => l.url)));
+  const GAL = /paruvendu|fnaim|iadfrance|century21/, retenues = new Set((lire('site/data/annonces.json')?.annonces || []).filter(x => x.avis !== 'ecartee').flatMap(x => x.liens.map(l => l.url))), fortes = new Set((lire('site/data/annonces.json')?.annonces || []).filter(x => ['pepite', 'etudier'].includes(x.avis)).flatMap(x => x.liens.map(l => l.url)));
   for (const a of Object.values(A)) if (!a.retiree && a.fiche && !a.gal && GAL.test(a.src + a.url) && (a.photos || []).length < 4 && (a.essais || 0) < 4) a.refaire = true;
   // Chiffres jamais relevés endroit par endroit : la fiche est relue, les maisons retenues d'abord.
   for (const a of Object.values(A)) if (!a.retiree && a.fiche && !a.rel && !a.src.startsWith('notaires') && retenues.has(a.url) && (a.essais || 0) < 4) a.refaire = true;
@@ -76,9 +76,9 @@ if (!arg('hors-ligne')) {
   const petite = a => cfg.reve && !a.fiche && (a.surface || +norme(a.liste || '').match(/(\d{2,3}) ?m²/)?.[1] || 999) < 80;
   const plausible = a => !a.retiree && !petite(a) && (!a.prix || a.prix <= HORS) && (!a.insee || !a.src.startsWith('notaires') || deps.includes(a.insee.slice(0, 2)));
   const promet = a => cfg.reve ? (a.terrain >= 1400 ? 2 : a.terrain ? -2 : 0) + (a.chambres >= 4 ? 1 : 0) + (/ferme|longere|grange|dependance/.test(norme(a.liste || '')) ? 1 : 0) : 0;
-  const urls = Object.values(A).filter(a => plausible(a) && (!a.fiche || a.refaire || !T[a.url] || (Date.parse(jour) - Date.parse(a.fiche)) / 864e5 >= (SRC.get(a.src)?.prixListe === false ? 2 : retenues.has(a.url) ? 6 : 21))).filter(a => !arg('retenues') || a.refaire && retenues.has(a.url)).sort((a, b) => (retenues.has(b.url) && !!b.refaire) - (retenues.has(a.url) && !!a.refaire) || promet(b) - promet(a) || (a.essais || 0) - (b.essais || 0) || !!T[a.url] - !!T[b.url] || (a.fiche || '').localeCompare(b.fiche || '')).slice(0, maxFiches);
+  const urls = Object.values(A).filter(a => plausible(a) && (!a.fiche || a.refaire || !T[a.url] || (Date.parse(jour) - Date.parse(a.fiche)) / 864e5 >= (SRC.get(a.src)?.prixListe === false ? 2 : fortes.has(a.url) ? 1 : retenues.has(a.url) ? 3 : 21))).filter(a => !arg('retenues') || a.refaire && retenues.has(a.url)).sort((a, b) => (retenues.has(b.url) && !!b.refaire) - (retenues.has(a.url) && !!a.refaire) || promet(b) - promet(a) || (a.essais || 0) - (b.essais || 0) || !!T[a.url] - !!T[b.url] || (a.fiche || '').localeCompare(b.fiche || '')).slice(0, maxFiches);
   const g = Map.groupBy(urls, a => new URL(a.url).host); console.log('Fiches à lire :', urls.length, [...g].map(([h, l]) => h + ' ' + l.length).join(', '));
-  let lues = 0, err = 0; const ecarts = {}; const bloque = new Set();
+  let lues = 0, err = 0, vendues = 0; const ecarts = {}; const bloque = new Set();
   await Promise.all([...g].map(async ([h, l]) => { for (const a of l) { if (Date.now() > fin || bloque.has(h)) break; try {
     if (a.src.startsWith('notaires')) {
       const id = a.url.match(/(\d+)$/)?.[1], r = await page(`https://www.immobilier.notaires.fr/pub-services/inotr-www-annonces/v1/annonces/${id}`, 1500); if (r.statut === 404) { a.retiree = jour; continue; } if (r.statut !== 200) throw new Error('HTTP ' + r.statut);
@@ -92,10 +92,10 @@ if (!arg('hors-ligne')) {
     if (a.prix && Math.abs(a.prix - p) > 1) ecarts[src] = (ecarts[src] || 0) + 1;
     const x0 = {}; const slug = s.commune && a.url.match(s.commune)?.[1]; const c = com.trouver([f.cp && !slug ? f.cp + ' ' + f.titre : null, slug, a.url, f.titre, f.titrePage, a.liste, f.texte.slice(0, 300)], s.dep || '03'); if (c) a.insee = c.insee;
     const dt = dateAnnonce(r.texte, r.url), hp = histoPrix(r.texte), md = mesuresDpe(r.texte, f.page || f.texte); if (hp.length > 1 && hp.at(-1)[1] === p) x0.passe = hp; if (dt) { x0.mise = a.mise && a.mise < dt.date ? a.mise : dt.date; x0.misePar = dt.preuve; } if (md) { x0.kwh = md.kwh; x0.ges = md.ges; }
-    noter(a.url, { id: a.src }, { ...x0, correction, prix: p, titre: src.startsWith('notaires') ? a.titre : s.titreListe ? (a.liste || f.titre).slice(0, 90) : f.titre, texte: f.texte, fiche: true, photos: f.photos.length ? f.photos : a.photos, dpe: f.dpe, ...f.faits, rel: compact(f.rel), ...(ficheDe(f.rel, 'surface') ? { surface: ficheDe(f.rel, 'surface') } : {}), ...(ficheDe(f.rel, 'chambres') ? { chambres: ficheDe(f.rel, 'chambres') } : {}), prix: p, ...(src.startsWith('notaires') ? { surface: a.surface, terrain: a.terrain } : {}) }); a.fiche = jour; a.gal = 1; delete a.refaire; if (++lues % 100 === 0) { console.log('  fiches lues', lues); sauver(); }
+    noter(a.url, { id: a.src }, { ...x0, correction, prix: p, titre: src.startsWith('notaires') ? a.titre : s.titreListe ? (a.liste || f.titre).slice(0, 90) : f.titre, texte: f.texte, fiche: true, photos: f.photos.length ? f.photos : a.photos, dpe: f.dpe, ...f.faits, rel: compact(f.rel), ...(ficheDe(f.rel, 'surface') ? { surface: ficheDe(f.rel, 'surface') } : {}), ...(ficheDe(f.rel, 'chambres') ? { chambres: ficheDe(f.rel, 'chambres') } : {}), prix: p, ...(src.startsWith('notaires') ? { surface: a.surface, terrain: a.terrain } : {}) }); a.fiche = jour; const pr = prise(r.texte); if (pr) { if (!a.prise) vendues++; a.prise ??= jour; a.priseMot = pr; } else delete a.prise; a.gal = 1; delete a.refaire; if (++lues % 100 === 0) { console.log('  fiches lues', lues); sauver(); }
   } catch (e) { err++; a.essais = (a.essais || 0) + 1; if (e.code === 'REFUS') bloque.add(h); } } }));
   if (Object.keys(ecarts).length) console.log('Prix de liste corrigés par la fiche :', ecarts);
-  console.log(`Fiches lues ${lues}, erreurs ${err}`, [...bloque].join(' ')); sauver();
+  console.log(`Fiches lues ${lues}, erreurs ${err}, vendues ou sous compromis repérées ${vendues}`, [...bloque].join(' ')); sauver();
 }
 
 // Analyse, dédoublonnage et publication
@@ -113,6 +113,9 @@ const pareil = (a, b) => { const s = ecartOk(a.surface, b.surface, 3, 0), t = ec
   return memeTexte(a.texte, b.texte) && p <= .1 || p <= .01 && ecartOk(a.surface, b.surface, 3, .08) && ecartOk(a.terrain, b.terrain, 10, .05) || a.prix === b.prix && (ecartOk(a.surface, b.surface, 3, .2) && ecartOk(a.terrain, b.terrain, 10, .25) || ecartOk(a.surface, b.surface, 3, .3) && ecartOk(a.terrain, b.terrain, 10, .02) && a.terrain > 1000) && Math.abs((a.chambres || 0) - (b.chambres || 0)) <= 1 || p <= .04 && (s === true && t !== false && Math.abs((a.chambres || b.chambres || 0) - (b.chambres || a.chambres || 0)) <= 1 || t === true && s !== false && a.surface && b.surface || sansAccent(a.texte).slice(0, 160) === sansAccent(b.texte).slice(0, 160) && a.texte.length > 160); };
 const idxPrix = new Map(); // même prix et même texte dans deux communes : même maison
 for (const x of pre.sort((p, q) => q.a.texte.length - p.a.texte.length)) { const a = x.a, k2 = a.surface && a.terrain > 300 && [a.prix, a.surface, a.terrain].join('|'), g = (idx.get(a.insee) || []).find(g => g.some(y => pareil(a, y.a))) || (k2 && idx2.get(k2)) || (idxPrix.get(a.prix) || []).find(g => ecartOk(a.surface, g[0].a.surface, 3, 0) !== false && memeTexte(a.texte, g[0].a.texte)); if (g) g.push(x); else { const n = [x]; groupes.push(n); idx.set(a.insee, [...(idx.get(a.insee) || []), n]); idxPrix.set(a.prix, [...(idxPrix.get(a.prix) || []), n]); if (k2) idx2.set(k2, n); } }
+// Une maison sous offre, sous compromis ou vendue sur un seul site l'est partout, même si un autre site la montre encore : tout le groupe est retiré.
+const prisesU = new Set(); for (let k = groupes.length - 1; k >= 0; k--) if (groupes[k].some(y => A[y.a.url]?.prise)) { for (const y of groupes[k]) prisesU.add(y.a.url); groupes.splice(k, 1); }
+for (const a of Object.values(A)) if (a.prise && !a.retiree) prisesU.add(a.url); fs.writeFileSync('site/data/prises.json', JSON.stringify({ maj: new Date().toISOString(), urls: [...prisesU] })); console.log('Annonces de maisons déjà prises, retirées :', prisesU.size);
 // Communes différentes pour la même maison : la plus petite est la vraie, la grande sert de repère aux portails.
 for (const g of groupes) { const pop = x => com.parInsee.get(x.a.insee)?.pop ?? 1e9, v = g.reduce((p, q) => pop(q) < pop(p) ? q : p); if (v.a.insee !== g[0].a.insee) g[0].a.insee = v.a.insee; }
 // Une photo vue sur trois maisons ou plus est un logo ou une publicité, jamais la maison.
@@ -157,7 +160,7 @@ for (const g of groupes) {
 // Texte momentanément absent (mémoire du robot vidée) : on garde l'analyse précédente tant que l'annonce est en ligne.
 const deja = new Set(sortie.flatMap(x => x.liens.map(l => l.url))), dejaId = new Set(sortie.map(x => x.id)); let gardees = 0;
 const anciennes = fs.existsSync('site/data/f') ? fs.readdirSync('site/data/f').flatMap(f => Object.values(lire('site/data/f/' + f, {}))) : [];
-for (const x of anciennes) if (!x.liens.some(l => deja.has(l.url)) && x.liens.some(l => A[l.url] && !A[l.url].retiree && !A[l.url].douteux && (!T[l.url] || B.montrees[x.id])) && !dejaId.has(x.id)) { const i = com.liste.find(c => c.nom === x.commune && c.dep === x.dep)?.insee; if (x.liens.some(l => A[l.url]?.prix && A[l.url].prix !== l.prix)) continue; sortie.push({ ...x, nouveau: false, trajets: tr[i] || (x.trajets?.length === cfg.foyers.length ? x.trajets : null) }); dejaId.add(x.id); gardees++; }
+for (const x of anciennes) if (!x.liens.some(l => prisesU.has(l.url)) && !x.liens.some(l => deja.has(l.url)) && x.liens.some(l => A[l.url] && !A[l.url].retiree && !A[l.url].douteux && (!T[l.url] || B.montrees[x.id])) && !dejaId.has(x.id)) { const i = com.liste.find(c => c.nom === x.commune && c.dep === x.dep)?.insee; if (x.liens.some(l => A[l.url]?.prix && A[l.url].prix !== l.prix)) continue; sortie.push({ ...x, nouveau: false, trajets: tr[i] || (x.trajets?.length === cfg.foyers.length ? x.trajets : null) }); dejaId.add(x.id); gardees++; }
 if (gardees) console.log('Analyses précédentes gardées :', gardees);
 const ctl = controler(sortie, x => x.liens.map(l => T[l.url] || '').sort((p, q) => q.length - p.length)[0] || x.extrait, x => x.liens.map(l => A[l.url]?.surface).filter(Boolean)); console.log('Contrôle avant publication :', JSON.stringify(ctl.detail), 'retirées', ctl.retirees);
 if (ctl.grave) { console.error('ARRÊT : trop de fiches fautives, le site garde les données précédentes.'); process.exit(1); } sortie.splice(0, sortie.length, ...ctl.garde);

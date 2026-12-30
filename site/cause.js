@@ -1,5 +1,5 @@
 // Parler autour d'une table : la discussion d'un jeu. Un émoji seul s'envole sur tous les écrans, un message reste, et on peut y réagir.
-import { ouvrirR, brancher, pastilles, seulsEmojis } from './reactions.js?v=44';
+import { ouvrirR, brancher, pastilles, seulsEmojis } from './reactions.js?v=45';
 const lu = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, calme = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const VITE = ['😂', '😱', '😭', '👀', '🧽', '👏'];
 // o : ce que donne l'application. c : { d() l'écran, m() la partie, joueurs(), prets(), attendu() est-ce à moi, dedans(), sonne() }

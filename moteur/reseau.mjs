@@ -27,7 +27,7 @@ async function brut(url, opt = {}) {
   const r = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'fr', ...(opt.headers || {}) }, signal: AbortSignal.timeout(40000), redirect: 'follow' });
   const buf = Buffer.from(await r.arrayBuffer());
   const cs = (r.headers.get('content-type') || '').match(/charset=([\w-]+)/i)?.[1] || buf.subarray(0, 2000).toString('latin1').match(/charset=["']?([\w-]+)/i)?.[1] || 'utf-8';
-  let texte; try { texte = new TextDecoder(cs).decode(buf); } catch { texte = buf.toString('utf8'); }
+  let texte; try { texte = new TextDecoder(cs).decode(buf); } catch { texte = buf.toString('utf8'); } if ((texte.match(/\ufffd/g) || []).length > 8) texte = new TextDecoder('windows-1252').decode(buf);
   if (f && r.status === 200) { fs.mkdirSync('prive/pages', { recursive: true }); fs.writeFileSync(f, zlib.gzipSync(JSON.stringify({ statut: r.status, url: r.url, texte }))); }
   return { statut: r.status, url: r.url, texte };
 }

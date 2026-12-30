@@ -47,6 +47,12 @@ export function sources(deps) {
     lbi('partenaires', 'Immo Partenaires', 'https://www.immopartenaires.fr', 'Vichy'),
     { ...lbi('actice', 'Actice Immobilier', 'https://www.immobilier-vichy.fr', 'Vichy'), commune: /\/vente\/\d+-[^/]+\/\d+-([^/]+)\//, re: /\/vente\/\d+-[^/]+\/\d+-[^/]+\/[^/]+\/\d+-(?:maison|propriete|villa|ferme|longere)/ }
   );
+  // Orpi publie toutes ses maisons par département, agences locales comprises. Les Clefs de chez moi rassemble des centaines de petites agences, commune par commune.
+  const ORPI = { '03': 'allier', '63': 'puy-de-dome', '23': 'la-creuse-et-gueret', '15': 'cantal', '19': 'correze', '87': 'haute-vienne', '43': 'haute-loire' };
+  for (const d of deps) if (DEP[d]) {
+    L.push({ id: 'orpidep-' + d, nom: 'Orpi', type: 'réseau', dep: d, pages: n => `https://www.orpi.com/annonces-immobilieres-${ORPI[d]}/vente-maison/${n > 1 ? '?page=' + n : ''}`, re: /annonce-vente-maison/, maxPages: 30, prixListe: false, commune: /-t\d+-(.+-\d{5})-/ });
+    L.push({ id: 'clefs-' + d, nom: 'Les Clefs de chez moi', type: 'portail', dep: d, pages: () => `https://www.lesclefsdechezmoi.fr/achat-immobilier/${DEP[d].s}/`, re: new RegExp(`/achat-immobilier/${DEP[d].s}/[^/]+/maisons/maison-[^/]+-\\d+\\.html$`), maxPages: 1, communes: new RegExp(`/achat-immobilier/${DEP[d].s}/[^/]+/maisons/$`), commune: /\/achat-immobilier\/[^/]+\/([^/]+)\/maisons\// });
+  }
   // Petites agences de terrain, lues sur leur propre site.
   const local = (d, ...S) => { if (deps.includes(d)) L.push(...S.map(s => ({ ...s, dep: d }))); }, cello = (id, nom, site, page, ville) => ({ ...seo(id, nom, `${site}/fr/${page}`, /\/fr\/propriete\/vente\+(?:maison|ferme|propriete|villa|batiment)/), commune: /vente\+[^+]+\+([^+]+)\+/, ville, maxPages: 40 });
   local('03', lbi('landrieve', 'Cabinet Landrieve', 'https://www.cabinet-landrieve.com', 'Montluçon'), { ...seo('jfg', 'JFG Immobilier', 'https://www.jfg-immobilier.fr/a-vendre/maisons-villas/1', /\/\d+-[^/]+\.html$/), ville: 'Montluçon', maxPages: 1 });
@@ -54,5 +60,8 @@ export function sources(deps) {
   local('23', { ...seo('creusoise', 'Agence Creusoise', 'https://www.agencecreusoise.com/ventes/', /\/description\/\d+$/), ville: 'Aubusson', maxPages: 1 }, lbi('iza', 'IZA-IMO', 'https://www.iza-imo.fr', 'Guéret'), cello('marcon', 'Marcon Immobilier', 'https://marcon-immobilier.com', 'tous-nos-biens', 'Aubusson'));
   local('19', { ...lbi('blayez', 'Blayez Immobilier', 'https://www.blayez-immobilier.fr', 'Tulle, Ussel, Meymac'), maxPages: 40 }, { ...lbi('immo19', 'Immo19', 'https://www.immodu19.fr', 'Égletons, Ussel, Seilhac'), maxPages: 20 }, lbi('itineraires', 'Itinéraires Immobilier', 'https://www.itineraires-immobilier.fr', 'Brive-la-Gaillarde'));
   local('87', lbi('reactive', 'Réactive Immo', 'https://www.reactive-immo.fr', 'Le Dorat'), { ...seo('manon', 'Les Clefs de Manon', 'https://www.lesclefsdemanon.com/achat', /\/bien\/\d+-/), prixListe: false, ville: 'Bessines-sur-Gartempe', maxPages: 1 }, cello('aln', 'ALN Immobilier', 'https://alnimmobilier.fr', 'ventes', 'Saint-Yrieix-la-Perche'));
+  local('23', { ...lbi('cendrillon', 'Cendrillon Immobilier', 'https://www.cendrillonimmobilier.com', 'Bourganeuf'), maxPages: 20 }, lbi('naudon', 'Agence Naudon', 'https://www.naudon-immobilier.fr', 'La Souterraine'));
+  local('03', { ...lbi('fch', 'FCH Immobilier', 'https://www.fchimmobilier.com', 'Bellerive-sur-Allier'), pages: n => `https://www.fchimmobilier.com/vente/maisons/${n}`, re: /\/vente\/03-allier\/[^/]+\/1-maison\/(?:t\d+\/)?\d+-/, commune: /\/vente\/03-allier\/\d+-([^/]+)\// });
+  local('19', { ...seo('laforet-brive', 'Laforêt Brive', 'https://www.laforet.com/agence-immobiliere/brive/acheter', /\/acheter\/[^/]+\/maison-/), ville: 'Brive-la-Gaillarde', maxPages: 8 });
   return L;
 }
