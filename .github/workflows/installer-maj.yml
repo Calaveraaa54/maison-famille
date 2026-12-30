@@ -16,17 +16,21 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp envoi/code.tar.xz app.tar.xz
-          echo "91bd69fc04d02d91dd40f196fb972cba201366426ee8808bc27e1aa1f8abc295  app.tar.xz" | sha256sum -c
+          echo "8076b359e9452377ad355863e47379e05ab6a7ea084a4a9110ff07d8ee236a8e  app.tar.xz" | sha256sum -c
           mkdir neuf; tar -xJf app.tar.xz -C neuf
           mkdir -p neuf/site/jeu/mots; for t in envoi/duos-*.tar; do tar -xf "$t" -C neuf/site/jeu/mots; done
           cd site-en-ligne; git rev-parse HEAD
           # Le code est remplacé, les annonces en ligne restent celles du robot.
           mkdir ../garde; cp -r site/data ../garde/data; [ -f site/reve.json ] && cp site/reve.json ../garde/ || true
+          [ -f site/doublons.json ] && cp site/doublons.json ../garde/ || true
           rm -rf moteur site config.json; cp -r ../neuf/moteur ../neuf/site ../neuf/config.json .
           rm -rf site/data; cp -r ../garde/data site/data; [ -f site/reve.json ] || cp ../garde/reve.json site/ 2>/dev/null || true
+          # Photos en double : le résultat de la dernière comparaison, s'il existe.
+          [ -f ../garde/doublons.json ] && cp ../garde/doublons.json site/ || true
+          if git fetch -q origin atelier-image; then for f in empreintes.json site/doublons.json; do git show "FETCH_HEAD:$(basename $f)" > ../x.json 2>/dev/null && [ ! -s "$f" ] && cp ../x.json "$f" || true; done; fi
           node --test moteur/essais.test.mjs
           git config user.name maison-famille; git config user.email maison@example.invalid
-          git add -A moteur site config.json
+          git add -A moteur site config.json; [ -f empreintes.json ] && git add empreintes.json || true
           git commit -q -m "Nouvelle version de l'application"
           git push -q origin main
           gh workflow run publier.yml --ref main -R "$GITHUB_REPOSITORY"
