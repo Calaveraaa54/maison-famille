@@ -3,7 +3,7 @@
 // Les thèmes drôles : ils sortent en premier.
 const R = `
 Le lama~Le chameau~Un seul crache quand on le contrarie. Non, les deux.
-Le nasique~L'éléphant de mer~Même nez que tonton après l'apéro.
+Le nasique~L'éléphant de mer~Les deux ont du mal à boire dans un verre.
 Le chihuahua~Le bouledogue~L'un aboie. L'autre ronfle.
 Le komondor~La serpillière~On en a déjà rincé un par erreur.
 Le caniche~Le mouton~Un seul a payé pour cette coupe.
@@ -159,14 +159,14 @@ Le cygne#oiseau~Le signe#panneau
 Le seau#eau~Le saut#sport
 Le porc#animal~Le port#bateaux
 Le chêne#arbre~La chaîne#métal
-Le bar#poisson~Le bar#boire~Tonton n'a hésité qu'une seconde.
+Le bar#poisson~Le bar#boire~Un seul des deux se pêche.
 Les lentilles#manger~Les lentilles#yeux~Trente ans que quelqu'un pose cette question à table.
 Courir#sport~Courir#magasin~L'un fait perdre du poids. L'autre, de l'argent.
 Le carrefour#route~Carrefour#magasin~Dans les deux, on tourne en rond et on s'énerve.
 La pomme#fruit~La pomme#téléphone~Une seule coûte mille euros et se casse en tombant.
 Le puma#animal~Puma#baskets~Les deux courent vite. Une seule est en promotion.
 Le jaguar#animal~La Jaguar#voiture~Les deux boivent beaucoup.
-Mars#planète~Le Mars#chocolat~Un seul des deux est habitable par tonton.
+Mars#planète~Le Mars#chocolat~Un seul des deux tient dans la poche.
 Au champ#agriculture~Auchan#magasin~Dans les deux cas, on revient avec des poireaux.
 L'escargot~La tortue
 Le poker~La belote~Un seul se joue en silence.

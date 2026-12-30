@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=45';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=45'; import * as FT from './famille.js?v=45';
-import { melanger, surLbc } from './melange.js?v=45';
-import { monter as monterCiel } from './vueciel.js?v=45';
-import { rever, embleme } from './songe.js?v=45';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=45';
-import { creerJeu } from './jeu.js?v=45';
-import { GUIDE, MANUEL } from './textes.js?v=45';
-import * as AL from './alertes.js?v=45';
-import * as HU from './humour.js?v=45';
-import * as LB from './lbc.js?v=45'; import * as LX from './lieux.js?v=45';
-import * as IN from './infos.js?v=45';
-import * as CM from './comparer.js?v=45'; import { poserEmojis } from './emojis.js?v=45'; poserEmojis(); import { creerVite } from './vite.js?v=45'; import { creerPatate, aimants } from './patate.js?v=45'; import { creerExcuse } from './excuse.js?v=45'; import { creerInvitations } from './inviter.js?v=45'; import { tirer } from './tirer.js?v=45'; import * as RX from './reactions.js?v=45'; import * as FL from './filtres.js?v=45'; import { affinerFrais } from './frais.js?v=45';
+import { analyser } from './analyse.mjs?v=46';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=46'; import * as FT from './famille.js?v=46';
+import { melanger, surLbc } from './melange.js?v=46';
+import { monter as monterCiel } from './vueciel.js?v=46';
+import { rever, embleme } from './songe.js?v=46';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=46';
+import { creerJeu } from './jeu.js?v=46';
+import { GUIDE, MANUEL } from './textes.js?v=46';
+import * as AL from './alertes.js?v=46';
+import * as HU from './humour.js?v=46';
+import * as LB from './lbc.js?v=46'; import * as LX from './lieux.js?v=46';
+import * as IN from './infos.js?v=46'; import { pasMaison } from './genre.js?v=46';
+import * as CM from './comparer.js?v=46'; import { poserEmojis } from './emojis.js?v=46'; poserEmojis(); import { creerVite } from './vite.js?v=46'; import { creerPatate, aimants } from './patate.js?v=46'; import { creerExcuse } from './excuse.js?v=46'; import { creerInvitations } from './inviter.js?v=46'; import { tirer } from './tirer.js?v=46'; import * as RX from './reactions.js?v=46'; import * as FL from './filtres.js?v=46'; import { affinerFrais } from './frais.js?v=46';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -69,7 +69,7 @@ const msgs = () => Object.entries(br('msgs')).map(([id, s]) => ({ id, ...J(s) })
 // Deux annonces reconnues comme la même maison : les cœurs, avis et messages de l'ancienne suivent la nouvelle, rien ne se perd.
 let ALIAS = new Map(), demenage = null; const poserAlias = D => { const I = new Set(D.annonces.map(a => a.id)); ALIAS = new Map(D.annonces.flatMap(a => (a.anc || []).filter(x => !I.has(x)).map(x => [x, a.id]))); };
 function demenager() { if (!D || demenage === D.maj || F.partage && !F.recu) return; demenage = D.maj; for (const [a, b] of ALIAS) { for (const x of ['fav', 'cache']) for (const k of Object.keys(br('profils'))) { const v = br(x, k)[a]; if (v != null) { if (br(x, k)[b] == null) ecrire(`${x}/${k}/${b}`, v); ecrire(`${x}/${k}/${a}`, null); } } for (const x of ['avis', 'pris']) for (const [k, v] of Object.entries(br(x, a))) { if (br(x, b)[k] == null) ecrire(`${x}/${b}/${k}`, v); ecrire(`${x}/${a}/${k}`, null); } } }
-let LX0 = null; async function joindreL(D) { try { const r = await fetch('doublons.json', { cache: 'no-cache' }); if (r.ok) reglerDoublons(await r.json()); } catch { } let PR = null; for (const u of ['data/prises.json', 'prises0.json']) if (!PR) try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) PR = (await r.json()).urls; } catch { } if (PR) { const S = new Set(PR); D.annonces = D.annonces.filter(a => !(a.liens || []).some(l => S.has(l.url))); } D.annonces.forEach(dedoublonner); FL.reglerTrajets(D); poserAlias(D); D.annonces = D.annonces.filter(a => { const cp = String(a.titre || '').match(/\((\d{5})\)\s*$/)?.[1]; return !cp || cp.slice(0, 2) === String(a.dep); }); /* jamais une maison placée dans le mauvais département */ if (!LX0) try { const r = await fetch('lbc.json', { cache: 'no-cache' }); LX0 = r.ok ? (await r.json()).maisons : []; } catch { return D; }
+let LX0 = null; async function joindreL(D) { try { const r = await fetch('doublons.json', { cache: 'no-cache' }); if (r.ok) reglerDoublons(await r.json()); } catch { } let PR = null; for (const u of ['data/prises.json', 'prises0.json']) if (!PR) try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) PR = (await r.json()).urls; } catch { } if (PR) { const S = new Set(PR); D.annonces = D.annonces.filter(a => !(a.liens || []).some(l => S.has(l.url))); } D.annonces = D.annonces.filter(a => !pasMaison({ titre: a.titre, urls: (a.liens || []).map(l => l.url), texte: a.extrait })); D.annonces.forEach(dedoublonner); FL.reglerTrajets(D); poserAlias(D); D.annonces = D.annonces.filter(a => { const cp = String(a.titre || '').match(/\((\d{5})\)\s*$/)?.[1]; return !cp || cp.slice(0, 2) === String(a.dep); }); /* jamais une maison placée dans le mauvais département */ if (!LX0) try { const r = await fetch('lbc.json', { cache: 'no-cache' }); LX0 = r.ok ? (await r.json()).maisons : []; } catch { return D; }
   for (const a of LX0) { if (D.annonces.some(x => x.id === a.id)) continue; const j = LB.jumelle({ prix: a.couts.prix, surface: a.faits.surface, terrain: a.faits.terrain, titre: a.commune, cp: a.cp }, D.annonces, plat); if (j) { if (!j.liens.some(l => l.url === a.liens[0].url)) j.liens = [...j.liens, a.liens[0]]; j.jl = a.liens[0]; } else D.annonces.push(a); } FL.reglerTrajets(D); return D; }
 // Alertes Leboncoin reçues par courriel : rangées à part, sans note tant que le texte complet n'a pas été lu.
 const alertesL = () => Object.entries(br('offres')).map(([id, s]) => { const o = J(s); return o?.par === 'leboncoin' && !o.etat ? offre(id, { ...LB.lireTexte(o.texte), ...o }) : null; }).filter(a => a && (!a.o.prix || a.o.prix <= D.criteres.prixMax)).sort((a, b) => b.o.t - a.o.t);

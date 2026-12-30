@@ -19,7 +19,7 @@ const A = [
   ['x-inondation', 'Tu as laissé couler le bain. Trois jours.', 'Le syndic', 'Il y a des canards dans le hall !', 'Vous avez toujours dit que l\'immeuble manquait de vie.', 'J\'ai voulu créer une vue sur mer.'],
   ['x-caddie', 'Tu fais une course de caddies dans le parking. Tu mènes de deux longueurs.', 'Le vigile', 'Vous avez quel âge ?', 'La promo sur le beurre finit dans une minute.', 'Il a une roue folle. Moi, je me contente de suivre.'],
   ['x-fumee', 'Tu as déclenché l\'alarme incendie. En plein mariage. Pendant le « oui ».', 'Le maire', 'Qui a fait ça ?', 'C\'est l\'amour. Il était brûlant.', 'Je croyais que c\'était le bouton pour s\'y opposer.'],
-  ['x-poulet', 'Tu arrives à un enterrement. Déguisé en poulet.', 'La veuve', 'Vous connaissiez mon mari ?', 'Il me devait un œuf.', 'Le carton disait : tenue légère. J\'ai mis des plumes.'],
+  ['x-poulet', 'Tu arrives à un mariage chic. Déguisé en poulet.', 'La mariée', 'On se connaît ?', 'Il me devait un œuf.', 'Le carton disait : tenue légère. J\'ai mis des plumes.'],
   ['x-chevre', 'Il y a une chèvre dans ton salon. Elle mange le canapé.', 'Ta moitié', 'Pourquoi il y a une chèvre ?', 'L\'annonce disait : tondeuse écologique, livraison comprise.', 'C\'est elle qui a un bail. Nous, on sous-loue.'],
   ['x-raton', 'Tu as ouvert ta valise à l\'aéroport. Un raton laveur en est sorti.', 'La douane', 'Vous avez quelque chose à déclarer ?', 'Il s\'appelle Pressing. Il s\'occupe de mes chemises.', 'Ah, voilà pourquoi mon sac pesait 23 kilos.'],
   ['x-poubelle', 'Tu es coincé dans une poubelle. La tête en bas.', 'L\'éboueur', 'Ça va, là-dedans ?', 'J\'ai jeté mes clés, puis mes chances.', 'Je fais mon tri de l\'intérieur.'],
@@ -38,7 +38,7 @@ const A = [
   ['le-komondor', 'On t\'a demandé de passer la serpillière. Tu as passé le chien.', 'La voisine', 'Rendez-moi Prosper !', 'Il adore l\'eau. Et regardez comme ça brille.', 'Sur l\'étiquette, il y avait marqué : microfibre.'],
   ['le-pangolin', 'Tu as dit que tu avais un artichaut allergique aux caresses. Le vétérinaire a des questions.', 'Le vétérinaire', 'C\'est un pangolin, ça.', 'Il s\'est roulé en boule quand j\'ai sorti la vinaigrette.', 'Je l\'ai acheté au rayon légumes. Il a suivi.'],
   ['le-gorille', 'Tu as échangé ta place au bureau avec un gorille. Personne n\'a rien vu pendant un mois.', 'La DRH', 'Vous étiez où, tout ce temps ?', 'En télétravail. Lui, il gérait le présentiel.', 'Ses rapports étaient meilleurs que les miens.'],
-  ['la-perruque', 'Tu as aspiré la perruque de tonton. Au milieu du dessert.', 'Tonton', 'Ma… !', 'Je croyais qu\'un hérisson t\'attaquait.', 'Elle est mieux là. Elle a trouvé de la famille.'],
+  ['la-perruque', 'Tu as aspiré la perruque du voisin. Au milieu du dessert.', 'Le voisin', 'Ma… !', 'Je croyais qu\'un hérisson t\'attaquait.', 'Elle est mieux là. Elle a trouvé de la famille.'],
   ['le-dentier', 'Tu as croqué une pomme avec le dentier de papi.', 'Papi', 'Ch\'est à qui, ch\'est dents ?', 'Je le rode. Il est encore sous garantie.', 'Il était tout seul dans son verre. Il s\'ennuyait.'],
   ['le-coussin-peteur', 'Un bruit terrible. En plein conseil de famille. Tout le monde te regarde.', 'Le notaire', 'Pardon ?', 'C\'est le parquet. Il a mangé du cassoulet.', 'Je voulais détendre l\'atmosphère. Elle s\'est détendue.'],
   ['le-papier-toilette', 'Tu as acheté 400 rouleaux de papier toilette. La voiture ne rentre plus au garage.', 'Ta moitié', 'On est deux.', 'Tu m\'avais dit de prendre ce qu\'il fallait. J\'ai prévu large.', 'C\'est un placement. Regarde les cours.'],
@@ -70,4 +70,4 @@ const A = [
 export const AFFAIRES = A.map(([p, t, a, q, c, z]) => ({ p, t, a, q, c: [c, z] }));
 export const cle = s => s.t.slice(0, 34);
 // Le mot à glisser dans son excuse : court, facile à taper, impossible à placer sérieusement.
-export const MOTS = 'raclette tonton brocoli mamie licorne slip moustache fromage pigeon camembert banane trottinette clown patate chaussette cornichon yaourt dinosaure facteur tortue saucisse Belgique pyjama requin moquette caniche piscine lundi aspirateur fantôme poney ketchup orteil dentiste hamster trampoline biscotte cousin raviolis perruque canard Pologne nombril plombier escargot tartiflette karaoké bretelles autruche jacuzzi'.split(' ');
+export const MOTS = 'raclette ballon brocoli mamie licorne slip moustache fromage pigeon camembert banane trottinette clown patate chaussette cornichon yaourt dinosaure facteur tortue saucisse Belgique pyjama requin moquette caniche piscine lundi aspirateur fantôme poney ketchup orteil dentiste hamster trampoline biscotte cousin raviolis perruque canard Pologne nombril plombier escargot tartiflette karaoké bretelles autruche jacuzzi'.split(' ');

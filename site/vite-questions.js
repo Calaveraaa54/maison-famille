@@ -1,5 +1,5 @@
 // Les questions du « Dernier débarrasse ». Une par ligne : question|bonne réponse|fausse|fausse. La bonne est toujours écrite en premier ici, puis mélangée.
-import { graine, melanger } from './vite-moteur.js?v=45';
+import { graine, melanger } from './vite-moteur.js?v=46';
 const Q = `
 De quelle couleur est le cheval blanc d'Henri IV, un jour où il est propre ?|Blanc|Henri|Quatre
 Combien de pattes a un chien qui en a quatre ?|Quatre|Le chien|Demande au chien
@@ -65,7 +65,7 @@ Combien de « oui » dans « oui oui non oui » ?|Trois|Deux|Non
 Chat, chien, lapin. Qui n'est pas dans la liste ?|La girafe|Le chien|Le lapin
 Il reste 3 % de batterie. Il reste combien ?|3 %|97 %|Une prise, vite
 Le plus important dans un jambon-beurre sans jambon ?|Le beurre|Le jambon|Le regret
-Qui a des moustaches et miaule ?|Le chat|Tonton|Le concombre
+Qui a des moustaches et miaule ?|Le chat|Le facteur|Le concombre
 Tu es au rez-de-chaussée et tu descends. Tu arrives…|À la cave|Au deuxième|Sur le toit
 Quel bruit fait un silence ?|Aucun|Chut !|Boum
 Dans « 1, 2, 3, soleil », qu'est-ce qui vient en quatrième ?|Soleil|4|Lune
