@@ -2,10 +2,11 @@
 const DEP = {
   '03': { s: 'allier', c21: 'd-03_allier' }, '63': { s: 'puy-de-dome', c21: 'd-63_puy_de_dome' },
   '23': { s: 'creuse', c21: 'd-23_creuse' }, '15': { s: 'cantal', c21: 'd-15_cantal' },
-  '19': { s: 'correze', c21: 'd-19_correze' }, '87': { s: 'haute-vienne', c21: 'd-87_haute_vienne' }
+  '19': { s: 'correze', c21: 'd-19_correze' }, '87': { s: 'haute-vienne', c21: 'd-87_haute_vienne' },
+  '43': { s: 'haute-loire', c21: 'd-43_haute_loire' }
 };
 // « Fais-moi rêver » : le même moteur, dans d'autres départements, avec les sources lisibles partout.
-const LOIN = { '08': 'ardennes', '12': 'aveyron', '16': 'charente', '22': 'cotes-d-armor', '24': 'dordogne', '29': 'finistere', '32': 'gers', '36': 'indre', '43': 'haute-loire', '50': 'manche', '52': 'haute-marne', '53': 'mayenne', '55': 'meuse', '56': 'morbihan', '58': 'nievre', '61': 'orne', '65': 'hautes-pyrenees', '70': 'haute-saone', '71': 'saone-et-loire', '72': 'sarthe', '79': 'deux-sevres', '86': 'vienne', '88': 'vosges', '89': 'yonne' };
+const LOIN = { '08': 'ardennes', '12': 'aveyron', '16': 'charente', '22': 'cotes-d-armor', '24': 'dordogne', '29': 'finistere', '32': 'gers', '36': 'indre', '50': 'manche', '52': 'haute-marne', '53': 'mayenne', '55': 'meuse', '56': 'morbihan', '58': 'nievre', '61': 'orne', '65': 'hautes-pyrenees', '70': 'haute-saone', '71': 'saone-et-loire', '72': 'sarthe', '79': 'deux-sevres', '86': 'vienne', '88': 'vosges', '89': 'yonne' };
 const seo = (id, nom, base, re, plus = {}) => ({ id, nom, type: 'agence', pages: n => n === 1 ? base : `${base}?page=${n}`, re, ...plus });
 const lbi = (id, nom, site, ville) => ({ id, nom, ville, type: 'agence', pages: n => `${site}/vente/${n}`, re: /^(?:https?:\/\/[^/]+)?\/vente\/\d+-[^/]+\/(?!appartement|duplex|immeuble|loft|terrain|garage|parking|commerce|local|bureau|fonds|studio)[^/]+\/(?:t\d+\/)?\d+-/, maxPages: 15, prixListe: false, commune: /\/vente\/\d+-([a-z-]+)\// });
 

@@ -1,11 +1,16 @@
 // Tous les filtres au même endroit : une règle par filtre, la même pour la liste, la carte et les nombres affichés à côté de chaque choix.
 // Règle commune : une valeur que l'annonce ne donne pas ne passe jamais un filtre qui la demande. Deux valeurs annoncées (« 3 ou 4 chambres ») : la plus favorable suffit, la carte montre les deux.
-import { surLbc } from './melange.js?v=37';
+import { surLbc } from './melange.js?v=38';
 const n0 = v => +v || 0, haut = (f, k) => Math.max(f?.[k + 'Haut'] || 0, f?.[k] || 0), oui = (a, id) => (a.criteres || []).some(c => c.id === id && c.etat === 'oui');
 export const prixDe = a => a.couts?.prix ? a.couts.prix + (a.couts.agence && (a.couts.frais === 1 || a.couts.frais?.etat === 'ensus') ? a.couts.agence : 0) : null;
 export const travauxDe = a => a.travaux?.bas != null && a.travaux.haut != null ? (a.travaux.bas + a.travaux.haut) / 2 : null;
 export const routeDe = a => a.trajets?.length ? Math.max(...a.trajets) : null;
 export const baisseDe = a => { const H = a.histo || []; return H.length > 1 && H.at(-1)[1] < H[0][1] ? H[0][1] - H.at(-1)[1] : 0; };
+// La règle de la famille, redéfinie le 30 décembre 2026 : 4 h 20 de route au plus, pour chacun des trois foyers. Au-delà, la maison est écartée, avec la raison écrite dessus.
+export const TRAJET_MAX = 260, ZONE = { nord: 46.28, sud: 45.32, ouest: 2.45, est: 3.72 }, dureeH = m => `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`;
+export function reglerTrajets(D) { const zone = a => a.lat <= ZONE.nord && a.lat >= ZONE.sud && a.lon >= ZONE.ouest && a.lon <= ZONE.est; D.zone = ZONE; let n = 0; for (const a of D.annonces) { a.zone = zone(a); const t = routeDe(a); if (t > TRAJET_MAX && !(a.redhibitoires || []).some(x => /^Trajet trop long/.test(x))) { a.redhibitoires = [...(a.redhibitoires || []), `Trajet trop long (${dureeH(t)} pour le plus loin)`]; if (a.avis !== 'ecartee') n++; a.avis = 'ecartee'; } } if (D.resume) { const V = D.annonces, r = D.resume; r.etudier = V.filter(a => a.avis === 'etudier').length; r.pepites = V.filter(a => a.avis === 'pepite').length; if (n) r.raisonsEcart = { ...r.raisonsEcart, 'Trajet trop long': (r.raisonsEcart?.['Trajet trop long'] || 0) + n }; } return n; }
+// Une annonce Leboncoin ne donne pas ses temps de route : on prend ceux de la maison connue la plus proche, à moins de 8 km.
+export function routeVoisine(a, L) { if (a.trajets?.length || !a.lat) return a; let m = 64, t = null; for (const b of L) { if (!b.trajets?.length || !b.lat) continue; const x = (b.lat - a.lat) * 111, y = (b.lon - a.lon) * 77, d = x * x + y * y; if (d < m) { m = d; t = b.trajets; } } if (t) a.trajets = t; const r = routeDe(a); if (r > TRAJET_MAX && a.o?.par === 'leboncoin') { a.redhibitoires = [...(a.redhibitoires || []), `Trajet trop long (${dureeH(r)} pour le plus loin)`]; a.avis = 'ecartee'; } return a; }
 const mitoyenne = a => (a.redhibitoires || []).includes('Maison mitoyenne') || a.ciel?.s && a.ciel.c === 'oui';
 export const joursDe = a => a.o?.t ? (Date.now() - a.o.t) / 864e5 : a.age && !a.age.inconnu ? a.age.jours : null;
 // Les cases à cocher : chacune dit exactement ce qu'elle vérifie.

@@ -1,7 +1,7 @@
 // Cerveau commun : utilisé par le robot (Node) ET par le site (navigateur).
 // Règle de conduite : ce que l'annonce ne dit pas reste « à vérifier », jamais inventé.
-import { decider } from './chiffres.js?v=37';
-import { honorairesDe, questionFrais } from './frais.js?v=37';
+import { decider } from './chiffres.js?v=38';
+import { honorairesDe, questionFrais } from './frais.js?v=38';
 export const sansAccent = (t = '') => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/œ/g, 'oe').replace(/[’‘`´]/g, "'").replace(/[\u00a0\u202f\u2009]/g, ' ');
 // Texte prêt pour les règles : accents retirés, « m2 » et milliers unifiés.
@@ -247,7 +247,8 @@ export function analyser(a, cfg, ctx = {}) {
   else if (ctx.population > 6000) cr.push(crit('isolement', 'Isolée, sans voisin collé', 12, .15, NON, `Commune de ${ctx.population.toLocaleString('fr-FR')} habitants, rien n'indique qu'elle soit isolée.`, '', q7));
   else cr.push(crit('isolement', 'Isolée, sans voisin collé', 12, te >= 5000 ? .6 : .4, INC, te >= 5000 ? 'Non précisé, mais le grand terrain est bon signe.' : 'L\'annonce ne parle pas des voisins.', '', q7));
 
-  // 8. Trajet équilibré
+  // 8. Trajet : au plus la durée fixée par la famille pour le foyer le plus loin, puis équilibré
+  if (ctx.trajets && C.trajetMax && Math.max(...ctx.trajets) > C.trajetMax) { const m = Math.max(...ctx.trajets); red.push(`Trajet trop long (${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''} pour le plus loin)`); }
   if (ctx.trajets) { const mx = Math.max(...ctx.trajets), e = mx - Math.min(...ctx.trajets); let v = e <= 60 ? 1 : e <= 90 ? .8 : e <= 120 ? .5 : e <= 180 ? .25 : 0; if (mx > 330) v *= .5;
     cr.push(crit('trajet', 'Trajet équitable', 6, v, v >= .8 ? OUI : v >= .4 ? PART : NON, `${e < 60 ? e + ' min' : Math.floor(e / 60) + ' h ' + String(e % 60).padStart(2, '0')} d'écart entre le foyer le plus proche et le plus loin.`)); }
   else cr.push(crit('trajet', 'Trajet équitable', 6, .5, INC, 'Commune non reconnue : trajet non calculé.'));

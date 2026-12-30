@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=37';
-import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=37';
-import { melanger, surLbc } from './melange.js?v=37';
-import { monter as monterCiel } from './vueciel.js?v=37';
-import { rever, embleme } from './songe.js?v=37';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=37';
-import { creerJeu } from './jeu.js?v=37';
-import { GUIDE, MANUEL } from './textes.js?v=37';
-import * as AL from './alertes.js?v=37';
-import * as HU from './humour.js?v=37';
-import * as LB from './lbc.js?v=37'; import * as LX from './lieux.js?v=37';
-import * as IN from './infos.js?v=37';
-import * as CM from './comparer.js?v=37'; import { poserEmojis } from './emojis.js?v=37'; poserEmojis(); import { creerVite } from './vite.js?v=37'; import * as RX from './reactions.js?v=37'; import * as FL from './filtres.js?v=37'; import { affinerFrais } from './frais.js?v=37';
+import { analyser } from './analyse.mjs?v=38';
+import { famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=38';
+import { melanger, surLbc } from './melange.js?v=38';
+import { monter as monterCiel } from './vueciel.js?v=38';
+import { rever, embleme } from './songe.js?v=38';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=38';
+import { creerJeu } from './jeu.js?v=38';
+import { GUIDE, MANUEL } from './textes.js?v=38';
+import * as AL from './alertes.js?v=38';
+import * as HU from './humour.js?v=38';
+import * as LB from './lbc.js?v=38'; import * as LX from './lieux.js?v=38';
+import * as IN from './infos.js?v=38';
+import * as CM from './comparer.js?v=38'; import { poserEmojis } from './emojis.js?v=38'; poserEmojis(); import { creerVite } from './vite.js?v=38'; import * as RX from './reactions.js?v=38'; import * as FL from './filtres.js?v=38'; import { affinerFrais } from './frais.js?v=38';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -69,13 +69,13 @@ const msgs = () => Object.entries(br('msgs')).map(([id, s]) => ({ id, ...J(s) })
 // Deux annonces reconnues comme la même maison : les cœurs, avis et messages de l'ancienne suivent la nouvelle, rien ne se perd.
 let ALIAS = new Map(), demenage = null; const poserAlias = D => { const I = new Set(D.annonces.map(a => a.id)); ALIAS = new Map(D.annonces.flatMap(a => (a.anc || []).filter(x => !I.has(x)).map(x => [x, a.id]))); };
 function demenager() { if (!D || demenage === D.maj || F.partage && !F.recu) return; demenage = D.maj; for (const [a, b] of ALIAS) { for (const x of ['fav', 'cache']) for (const k of Object.keys(br('profils'))) { const v = br(x, k)[a]; if (v != null) { if (br(x, k)[b] == null) ecrire(`${x}/${k}/${b}`, v); ecrire(`${x}/${k}/${a}`, null); } } for (const x of ['avis', 'pris']) for (const [k, v] of Object.entries(br(x, a))) { if (br(x, b)[k] == null) ecrire(`${x}/${b}/${k}`, v); ecrire(`${x}/${a}/${k}`, null); } } }
-let LX0 = null; async function joindreL(D) { try { const r = await fetch('doublons.json', { cache: 'no-cache' }); if (r.ok) reglerDoublons(await r.json()); } catch { } D.annonces.forEach(dedoublonner); poserAlias(D); D.annonces = D.annonces.filter(a => { const cp = String(a.titre || '').match(/\((\d{5})\)\s*$/)?.[1]; return !cp || cp.slice(0, 2) === String(a.dep); }); /* jamais une maison placée dans le mauvais département */ if (!LX0) try { const r = await fetch('lbc.json', { cache: 'no-cache' }); LX0 = r.ok ? (await r.json()).maisons : []; } catch { return D; }
-  for (const a of LX0) { if (D.annonces.some(x => x.id === a.id)) continue; const j = LB.jumelle({ prix: a.couts.prix, surface: a.faits.surface, terrain: a.faits.terrain, titre: a.commune, cp: a.cp }, D.annonces, plat); if (j) { if (!j.liens.some(l => l.url === a.liens[0].url)) j.liens = [...j.liens, a.liens[0]]; j.jl = a.liens[0]; } else D.annonces.push(a); } return D; }
+let LX0 = null; async function joindreL(D) { try { const r = await fetch('doublons.json', { cache: 'no-cache' }); if (r.ok) reglerDoublons(await r.json()); } catch { } D.annonces.forEach(dedoublonner); FL.reglerTrajets(D); poserAlias(D); D.annonces = D.annonces.filter(a => { const cp = String(a.titre || '').match(/\((\d{5})\)\s*$/)?.[1]; return !cp || cp.slice(0, 2) === String(a.dep); }); /* jamais une maison placée dans le mauvais département */ if (!LX0) try { const r = await fetch('lbc.json', { cache: 'no-cache' }); LX0 = r.ok ? (await r.json()).maisons : []; } catch { return D; }
+  for (const a of LX0) { if (D.annonces.some(x => x.id === a.id)) continue; const j = LB.jumelle({ prix: a.couts.prix, surface: a.faits.surface, terrain: a.faits.terrain, titre: a.commune, cp: a.cp }, D.annonces, plat); if (j) { if (!j.liens.some(l => l.url === a.liens[0].url)) j.liens = [...j.liens, a.liens[0]]; j.jl = a.liens[0]; } else D.annonces.push(a); } FL.reglerTrajets(D); return D; }
 // Alertes Leboncoin reçues par courriel : rangées à part, sans note tant que le texte complet n'a pas été lu.
 const alertesL = () => Object.entries(br('offres')).map(([id, s]) => { const o = J(s); return o?.par === 'leboncoin' && !o.etat ? offre(id, { ...LB.lireTexte(o.texte), ...o }) : null; }).filter(a => a && (!a.o.prix || a.o.prix <= D.criteres.prixMax)).sort((a, b) => b.o.t - a.o.t);
 let RV = null;
 const majProfil = x => { if (moi && (F.recu || !F.partage || profil(moi).nom)) ecrire('profils/' + moi, { ...profil(moi), nom: profil(moi).nom || moi, ...x, vu: Date.now() }); };
-const memoO = new Map(); function offre(id, o) { const s = JSON.stringify(o); if (memoO.get(id)?.s === s + LX.pret()) return memoO.get(id).a; const x = { titre: o.titre || '', texte: o.texte || '', prix: o.prix || undefined, surface: o.surface || undefined, terrain: o.terrain || undefined }; const a = { id: 'o-' + id, commune: o.titre || 'Maison proposée', photos: [], liens: o.url ? [{ nom: hote(o.url), url: o.url, prix: o.prix }] : [], extrait: (o.texte || '').slice(0, 280), ...(c => c && c.v === 0 ? { lat: c.lat, lon: c.lon, cp: c.cp } : {})(LX.proposer(o.titre || '', 1)[0]), ...analyser(x, { criteres: D.criteres }), o: { ...o, id } }; memoO.set(id, { s: s + LX.pret(), a }); return a; }
+const memoO = new Map(); function offre(id, o) { const s = JSON.stringify(o); if (memoO.get(id)?.s === s + LX.pret()) return memoO.get(id).a; const x = { titre: o.titre || '', texte: o.texte || '', prix: o.prix || undefined, surface: o.surface || undefined, terrain: o.terrain || undefined }; const a = { id: 'o-' + id, commune: o.titre || 'Maison proposée', photos: [], liens: o.url ? [{ nom: hote(o.url), url: o.url, prix: o.prix }] : [], extrait: (o.texte || '').slice(0, 280), ...(c => c && c.v === 0 ? { lat: c.lat, lon: c.lon, cp: c.cp } : {})(LX.proposer(o.titre || '', 1)[0]), ...analyser(x, { criteres: D.criteres }), o: { ...o, id } }; FL.routeVoisine(a, D.annonces); memoO.set(id, { s: s + LX.pret(), a }); return a; }
 const hote = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return 'le site'; } }, trouver = id0 => { const id = ALIAS.get(id0) || id0; return D.annonces.find(a => a.id === id) || offres().find(a => a.id === id) || RV?.maisons.find(a => a.id === id) || alertesL().find(a => a.id === id); };
 
 function choisirNom(force) { const L = Object.keys(br('profils')); $('qui').innerHTML = `<form id="fq"><div style="text-align:center;display:grid;gap:8px"><h2>Qui êtes-vous ?</h2><p class="doux" style="margin:auto">Votre prénom suffit. Vous retrouvez tout, sur tous vos appareils.</p></div>${L.length ? `<div class="noms">${L.map(k => `<button type="button" data-k="${h(k)}">${av(k, 64)}${h(nomDe(k))}</button>`).join('')}</div>` : ''}<div style="display:flex;gap:10px"><input class="in" id="nom" maxlength="24" autocomplete="given-name" placeholder="${L.length ? 'Un autre prénom' : 'Prénom'}" aria-label="Prénom"><button class="bt p">Entrer</button></div>${F.partage ? '' : `<p class="pt">${i('alerte', 's')} ${F.refus ? 'Ce lien familial n\'est plus valable.' : 'Pour voir ce que font les autres, ouvrez le lien privé de la famille.'}</p>`}${moi && !force ? '<button type="button" class="bt" data-k="">Annuler</button>' : ''}</form>`;
@@ -226,7 +226,7 @@ const VT = { total: a => a.travaux?.bas != null && `${eu(Math.round((a.couts.pri
 const vtM = a => { const T = tris().map(k => VT[k]?.(a) || (VT[k] ? 'Non précisé' : '')).filter(Boolean); return T.length ? `<span class="vt">${T.map(t => `<i>${h(t)}</i>`).join('')}</span>` : ''; };
 const TRI = { hasard: ['Au hasard', () => null, 1], note: ['Mieux notées', a => a.note, -1], prix: ['Moins chères', FL.prixDe, 1], prixd: ['Plus chères', FL.prixDe, -1], neuf: ['Plus récentes', FL.joursDe, 1], total: ['Travaux compris', a => FL.prixDe(a) && FL.travauxDe(a) != null ? FL.prixDe(a) + FL.travauxDe(a) : null, 1], m2: ['Prix au m²', a => FL.prixDe(a) && a.faits.surface ? FL.prixDe(a) / a.faits.surface : null, 1], route: ['Route équilibrée', a => a.trajets ? Math.max(...a.trajets) + ecartT(a.trajets) / 2 : null, 1], isole: ['Plus isolées', a => isoV(a), -1], dpe: ['Bonne énergie', a => a.faits.dpe || null, 1], crits: ['Plus de critères', a => a.criteres.filter(c => c.etat === 'oui').length, -1], vieux: ['En vente depuis longtemps', FL.joursDe, -1], chambres: ['Plus de chambres', a => a.faits.chambres, -1], surface: ['Plus grandes', a => a.faits.surface, -1], terrain: ['Grand terrain', a => a.faits.terrain, -1], travaux: ['Peu de travaux', FL.travauxDe, 1], nego: ['À négocier', a => a.nego?.haut, -1], proche: ['Près du lieu cherché', a => RQ.lieu && a.lat ? LX.km(RQ.lieu, a) : null, 1], trajet: ['Même route pour tous', a => a.trajets ? ecartT(a.trajets) : null, 1] };
 const DEF = FL.VIDE, SEG = { bon: 'Pour nous', neuf: 'Nouvelles', fav: 'Mes cœurs', tout: 'Toutes' }, SPE = { ecartee: 'Annonces écartées' }, crits = () => FL.cases(FI);
-const DPT = { '03': 'Allier', 63: 'Puy-de-Dôme', 23: 'Creuse', 15: 'Cantal', 19: 'Corrèze', 87: 'Haute-Vienne' };
+const DPT = { '03': 'Allier', 63: 'Puy-de-Dôme', 23: 'Creuse', 15: 'Cantal', 19: 'Corrèze', 87: 'Haute-Vienne', 43: 'Haute-Loire' };
 // Chaque filtre : son titre, ses choix, et la façon de le dire une fois choisi.
 const CHX = () => ({ prix: ['Budget maximum', [[0, 'Tous'], ...[40, 60, 80, 100, 120, 150].map(p => [p * 1000, p + ' 000 €'])], v => 'Jusqu\'à ' + eu(v)],
   trav: ['Travaux estimés', [[0, 'Tous'], [15000, 'Moins de 15 000 €'], [30000, 'Moins de 30 000 €'], [60000, 'Moins de 60 000 €']], v => 'Travaux sous ' + eu(v)],
@@ -235,7 +235,7 @@ const CHX = () => ({ prix: ['Budget maximum', [[0, 'Tous'], ...[40, 60, 80, 100,
   dpe: ['Énergie', [['', 'Toutes'], ['C', 'C ou mieux'], ['D', 'D ou mieux'], ['E', 'E ou mieux']], v => 'Énergie ' + v + ' ou mieux'],
   terrain: ['Terrain', [[0, 'Tous'], [1000, '1 000 m² et plus'], [1500, '1 500 m² et plus'], [3000, '3 000 m² et plus'], [5000, '5 000 m² et plus'], [10000, '1 hectare et plus']], v => 'Terrain ' + (v >= 10000 ? '1 ha' : nf(v) + ' m²') + ' et plus'],
   zone: ['Secteur', [['', 'Partout'], ['z', 'Notre zone'], ...D.departements.map(d => [d, DPT[d] || d])], v => v === 'z' ? 'Notre zone' : DPT[v] || v],
-  route: ['Trajet le plus long', [[0, 'Tous'], [270, '4 h 30 au plus'], [285, '4 h 45 au plus'], [300, '5 h au plus']], v => duree(+v) + ' de route au plus'],
+  route: ['Trajet le plus long', [[0, 'Tous, 4 h 20 au plus'], [250, '4 h 10 au plus'], [240, '4 h au plus']], v => duree(+v) + ' de route au plus'],
   age: ['En vente depuis', [[0, 'Toutes'], [7, 'Moins d\'une semaine'], [30, 'Moins d\'un mois'], [-90, 'Plus de 3 mois'], [-180, 'Plus de 6 mois']], v => +v < 0 ? `En vente depuis ${-v / 30} mois et plus` : +v === 7 ? 'Moins d\'une semaine' : 'Moins d\'un mois'],
   site: ['Site de l\'annonce', [['', 'Tous les sites'], ...sitesD()], v => v] });
 const CHV = () => ({ avis: Object.keys({ ...SEG, ...SPE }), ...Object.fromEntries(Object.entries(CHX()).map(([k, x]) => [k, x[1].map(y => String(y[0]))])) });
