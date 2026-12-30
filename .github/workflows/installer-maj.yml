@@ -16,7 +16,7 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp envoi/code.tar.xz app.tar.xz
-          echo "4f18c7fafa01d3c59ef28fe13b1fc9d42a3ebd1a3703dbe19a6adeb43adb5d24  app.tar.xz" | sha256sum -c
+          echo "21ce6c4029ec02d9633438d09d848c8d0ee7b668b8c2022dec1031cdfb48671c  app.tar.xz" | sha256sum -c
           mkdir neuf; tar -xJf app.tar.xz -C neuf
           mkdir -p neuf/site/jeu/mots; for t in envoi/duos-*.tar; do tar -xf "$t" -C neuf/site/jeu/mots; done
           cd site-en-ligne; git rev-parse HEAD
@@ -26,8 +26,8 @@ jobs:
           rm -rf moteur site config.json; cp -r ../neuf/moteur ../neuf/site ../neuf/config.json .
           rm -rf site/data; cp -r ../garde/data site/data; [ -f site/reve.json ] || cp ../garde/reve.json site/ 2>/dev/null || true
           # Photos en double : le résultat de la dernière comparaison, s'il existe.
-          [ -f ../garde/doublons.json ] && cp ../garde/doublons.json site/ || true
-          if git fetch -q origin atelier-image; then for f in empreintes.json site/doublons.json; do git show "FETCH_HEAD:$(basename $f)" > ../x.json 2>/dev/null && [ ! -s "$f" ] && cp ../x.json "$f" || true; done; fi
+          [ -f site/doublons.json ] || cp ../garde/doublons.json site/ 2>/dev/null || true
+          if git fetch -q origin atelier-image; then for f in empreintes.json site/doublons.json; do git show "FETCH_HEAD:$(basename $f)" > ../x.json 2>/dev/null && { [ "$f" = empreintes.json ] || [ ! -s "$f" ]; } && cp ../x.json "$f" || true; done; fi
           node --test moteur/essais.test.mjs
           git config user.name maison-famille; git config user.email maison@example.invalid
           git add -A moteur site config.json; [ -f empreintes.json ] && git add empreintes.json || true
