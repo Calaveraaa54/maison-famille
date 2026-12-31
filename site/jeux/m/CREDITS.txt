@@ -32,3 +32,6 @@ Lama : « White Llama (Lama glama) », Bramans, Wikimedia Commons, CC BY-SA 4.0,
 Police Bodoni Moda : The Bodoni Moda Project Authors, SIL Open Font License 1.1.
 Ouverture, fond de l'accueil et schémas de Toc Toc (campagne1-*, vallee1, dossier toc/) : images calculées pour l'application. La vallée est la photographie « Vallee verte 2 » de Habere-poche, domaine public, Wikimedia Commons.
 toc/2cv-*, toc/roue : « Citroën 2CV.svg », CC0, Wikimedia Commons, couleurs modifiées.
+
+pdf/jspdf.js : jsPDF 4.2.1, James Hall et contributeurs, licence MIT (https://github.com/parallax/jsPDF)
+pdf/titre.ttf, texte.ttf, gras.ttf : mêmes polices que le site, licence OFL
