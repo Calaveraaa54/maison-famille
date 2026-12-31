@@ -12,7 +12,9 @@ async function nouvelles() {
   if (L.length === 1) { const m = L[0]; return { t: m.baisse ? `Prix en baisse à ${m.commune}` : `Nouvelle maison à ${m.commune}`, c: `${m.baisse ? `−${euro(m.baisse)} : ` : ''}${l(m)} · note ${m.note}/100`, u: '#m=' + m.id, muet: calme, s: 'n-' + m.id, img: m.photo }; }
   return { t: `${L.length} nouvelles maisons`, c: L.slice(0, 4).map(m => `${m.commune}, ${euro(m.prix)}`).join('\n') + (L.length > 4 ? '\n…' : ''), u: '#p=neuf', muet: calme, s: 'nouvelles', img: L[0].photo };
 }
-self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', e => e.waitUntil(self.clients.claim().then(() => { prep(); })));
+self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', e => e.waitUntil((async () => { await self.clients.claim();
+  // Les téléphones restés sur une vieille version sont remis à jour d'office, une seule fois, dès qu'ils rouvrent l'application.
+  const ancien = !await lire('fraisD') && (await lire('versionA') || await caches.has(COPIE)); await garder('fraisD', 1); if (ancien) for (const c of await self.clients.matchAll({ type: 'window' })) if (c.url.startsWith(self.registration.scope)) c.navigate(c.url).catch(() => { }); prep(); })()));
 self.addEventListener('push', e => e.waitUntil((async () => {
   let o = { t: 'Projet en famille', c: 'Du nouveau dans l\'application.', u: '', s: 'maison' };
   try { const j = e.data.json(); if (j.event === 'subscription_expiring') o = { t: 'Projet en famille', c: 'Ouvrez l\'application pour continuer à recevoir les alertes.', u: '', s: 'renouveler' }; else { const p = (() => { try { return JSON.parse(j.message.message); } catch { return null; } })(); o = p?.porte ? { t: `${String(p.n || 'Quelqu\'un').replace(/[^\p{L} '-]/gu, '').slice(0, 24)} veut entrer`, c: 'Sur un nouvel appareil. Ouvre l\'application pour dire oui.', u: '', s: 'porte' } : j.message.topic === await lire('nouvelles') ? await nouvelles() : await dechiffrer(j.message.message); } } catch { }
@@ -21,7 +23,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
 self.addEventListener('notificationclick', e => { e.notification.close(); const u = e.notification.data?.u || ''; e.waitUntil((async () => { const C = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), c = C.find(x => x.url.startsWith(self.registration.scope)); if (c) { await c.focus().catch(() => { }); c.postMessage({ u }); } else await self.clients.openWindow('./' + u); })()); });
 
 // ---- Versions entières ----
-// Une version se télécharge d'un bloc, à côté, sans toucher à celle qui sert. Elle prend la place à l'ouverture suivante, ou quand on actualise. Une fenêtre restée ouverte garde la sienne : ses fichiers portent son numéro. On garde les deux dernières, rien de plus.
+// Une version se télécharge d'un bloc, à côté, sans toucher à celle qui sert. À l'ouverture, on demande d'abord au site quelle est la dernière : si elle n'est pas encore ici, elle vient directement du réseau. Personne n'ouvre donc une vieille page. Une fenêtre restée ouverte garde la sienne : ses fichiers portent son numéro. On garde les deux dernières, rien de plus.
 let ACT = null, enCours = null; const BLOC = v => 'version-' + v, actif = async () => ACT ??= +(await lire('versionA')) || 0;
 async function preparer() { const n = +(await (await fetch('version.json?' + Date.now(), { cache: 'no-store' })).json()).v || 0, pret = +(await lire('versionP')) || 0; if (!n || n <= pret && await caches.has(BLOC(pret))) return pret;
   const F = await (await fetch('fichiers.json?v=' + n, { cache: 'no-store' })).json(); if (+F.v !== n) return pret; const c = await caches.open(BLOC(n)), L = [...F.L]; let rate = 0;
@@ -29,7 +31,9 @@ async function preparer() { const n = +(await (await fetch('version.json?' + Dat
   const n2 = rate ? 0 : +(await (await fetch('version.json?' + Date.now(), { cache: 'no-store' })).json()).v; if (n2 !== n) { await caches.delete(BLOC(n)); return pret; }
   await garder('versionP', n); if (!await actif()) { ACT = n; await garder('versionA', n); } return n; }
 const prep = () => enCours ??= preparer().catch(() => 0).finally(() => { enCours = null; });
-async function ouvrirV(url) { let a = await actif(); const p = +(await lire('versionP')) || 0; if (p > a) { ACT = a = p; await garder('versionA', a); for (const k of (await caches.keys()).filter(k => /^version-\d+$/.test(k)).sort((x, y) => y.slice(8) - x.slice(8)).slice(2)) await caches.delete(k); } return a ? (await caches.open(BLOC(a))).match(self.registration.scope + 'index.html') : null; }
+const vite = (p, ms) => Promise.race([p, new Promise((_, n) => setTimeout(() => n(new Error('lent')), ms))]);
+async function derniereDirecte(p) { try { const n = +(await (await vite(fetch('version.json?' + Date.now(), { cache: 'no-store' }), 1500)).json()).v || 0; if (n <= p) return null; const r = await vite(fetch('index.html?v=' + n, { cache: 'no-store' }), 4000); return r.ok && (await r.clone().text()).includes('app.js?v=' + n + '"') ? r : null; } catch { return null; } }
+async function ouvrirV(url) { let a = await actif(); const p = +(await lire('versionP')) || 0; const neuve = await derniereDirecte(Math.max(a, p)); if (neuve) return neuve; if (p > a) { ACT = a = p; await garder('versionA', a); for (const k of (await caches.keys()).filter(k => /^version-\d+$/.test(k)).sort((x, y) => y.slice(8) - x.slice(8)).slice(2)) await caches.delete(k); } return a ? (await caches.open(BLOC(a))).match(self.registration.scope + 'index.html') : null; }
 async function morceau(u) { const v = +u.searchParams.get('v') || await actif(); return v && await caches.has(BLOC(v)) ? (await caches.open(BLOC(v))).match(cleC(u.href)) : null; }
 self.addEventListener('message', e => { if (e.data?.prep) e.waitUntil(prep().then(n => e.ports[0]?.postMessage(n))); });
 
