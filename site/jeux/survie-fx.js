@@ -1,5 +1,5 @@
 // Effets de « La nuit des relous » : particules éclairées, traces au sol, projectiles, éclairs, zones. Tout est dessiné par paquets.
-import * as T from './trois.js?v=96';
+import * as T from './trois.js?v=97';
 const V = new URL(import.meta.url).searchParams.get('v') || '', tl = new T.TextureLoader(); export const image = (n, o = {}) => { const t = tl.load(`jeux/m/${n}.webp?v=${V}`); if (o.srgb !== 0) t.colorSpace = T.SRGBColorSpace; if (o.rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(o.rep, o.rep2 || o.rep); } t.anisotropy = o.ani || 4; return t; };
 const carre = () => { const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
 // ---- Nuage de particules : lumineuses (étincelles, feu, éclats) ou matière (fumée, gaz, éclaboussures) ----
