@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=83';
-import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=83'; import * as FT from './famille.js?v=83';
-import { melanger, surLbc } from './melange.js?v=83';
-import { monter as monterCiel } from './vueciel.js?v=83';
-import { rever, embleme } from './songe.js?v=83';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=83';
-import { creerJeu } from './jeu.js?v=83';
-import { GUIDE, MANUEL } from './textes.js?v=83';
-import * as AL from './alertes.js?v=83'; import * as INSTALLER from './installer.js?v=83';
-import * as HU from './humour.js?v=83';
-import * as LB from './lbc.js?v=83'; import * as VIV from './vivant.js?v=83'; import { entrer as scene, prechauffer } from './scene.js?v=83'; import { creerToc } from './toctoc.js?v=83'; import * as LOGO from './logo.js?v=83'; import * as LX from './lieux.js?v=83';
-import * as IN from './infos.js?v=83'; import { creerCourses } from './courses.js?v=83'; import { pasMaison } from './genre.js?v=83';
-import * as CM from './comparer.js?v=83'; import { poserEmojis } from './emojis.js?v=83'; poserEmojis(); import { creerVite } from './vite.js?v=83'; import { creerPatate, aimants } from './patate.js?v=83'; import { creerExcuse } from './excuse.js?v=83'; import * as SE from './seuil.js?v=83'; import { creerArcade } from './arcade.js?v=83'; import { creerSurvie } from './survie.js?v=83'; import { creerBulle } from './bulle.js?v=83'; import * as CLE from './cle.js?v=83'; import { creerInvitations } from './inviter.js?v=83'; import { tirer } from './tirer.js?v=83'; import * as RX from './reactions.js?v=83'; import * as FL from './filtres.js?v=83'; import { affinerFrais } from './frais.js?v=83';
+import { analyser } from './analyse.mjs?v=84';
+import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=84'; import * as FT from './famille.js?v=84';
+import { melanger, surLbc } from './melange.js?v=84';
+import { monter as monterCiel } from './vueciel.js?v=84';
+import { rever, embleme } from './songe.js?v=84';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=84';
+import { creerJeu } from './jeu.js?v=84';
+import { GUIDE, MANUEL } from './textes.js?v=84';
+import * as AL from './alertes.js?v=84'; import * as INSTALLER from './installer.js?v=84';
+import * as HU from './humour.js?v=84';
+import * as LB from './lbc.js?v=84'; import * as VIV from './vivant.js?v=84'; import { entrer as scene, prechauffer } from './scene.js?v=84'; import { creerToc } from './toctoc.js?v=84'; import * as LOGO from './logo.js?v=84'; import * as LX from './lieux.js?v=84';
+import * as IN from './infos.js?v=84'; import { creerCourses } from './courses.js?v=84'; import { pasMaison } from './genre.js?v=84';
+import * as CM from './comparer.js?v=84'; import { poserEmojis } from './emojis.js?v=84'; poserEmojis(); import { creerVite } from './vite.js?v=84'; import { creerPatate, aimants } from './patate.js?v=84'; import { creerExcuse } from './excuse.js?v=84'; import * as SE from './seuil.js?v=84'; import { creerArcade } from './arcade.js?v=84'; import { creerSurvie } from './survie.js?v=84'; import { creerBulle } from './bulle.js?v=84'; import * as CLE from './cle.js?v=84'; import { creerInvitations } from './inviter.js?v=84'; import { tirer } from './tirer.js?v=84'; import * as RX from './reactions.js?v=84'; import * as FL from './filtres.js?v=84'; import { affinerFrais } from './frais.js?v=84';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.

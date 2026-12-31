@@ -19,3 +19,6 @@
 @media(orientation:portrait){#seuil{background-position:50% -13dvh!important;background-size:100% auto!important;background-repeat:no-repeat!important;background-color:#1b1020!important}#seuil::before{background:linear-gradient(#1b102000 38%,#1b1020a0 54%,#1b1020 78%)}}
 .cobv.nap .nrd{width:min(76vw,330px)}.cobv.nap{align-content:start;padding-top:34px}
 .scj img{max-width:none!important;border-radius:0!important;margin:0!important}.scj .gnt{border-radius:0!important}#v-accueil .aps{position:relative}.mou{top:-55px;right:26px}
+
+/* Barre d'état restée noire : un fondu, jamais une coupure */
+html.barre body:is([data-page=accueil],[data-page=jeux],[data-page=toc])::before{content:'';position:fixed;inset:0 0 auto;height:120px;background:linear-gradient(#000,#000b 30%,#0004 68%,#0000);z-index:1;pointer-events:none}html.barre header.b{z-index:50}html.barre body:is([data-appli=maisons],[data-appli=courses]):not([data-page=accueil]):not([data-page=toc]):not(.enpage) header.b{background:#000!important;color:#fff!important;border:0!important}html.barre body[data-appli=maisons]:not([data-page=accueil]):not(.enpage) header.b>div>button:not(#moi){color:#fff}html.barre body[data-appli=maisons]:not([data-page=accueil]) header.b #acc{background:#ffffff22!important}html.barre body[data-appli=maisons] header.b::before{display:none!important}
