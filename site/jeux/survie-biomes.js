@@ -1,5 +1,5 @@
 // Les régions de la carte : tout part d'un seul plan, calculé une fois, que le sol, l'herbe, le décor et les règles lisent ensemble.
-import * as T from './trois.js?v=95'; import { rondLu } from './survie-decor.js?v=95';
+import * as T from './trois.js?v=96'; import { rondLu } from './survie-decor.js?v=96';
 const V = new URL(import.meta.url).searchParams.get('v') || '', TAU = Math.PI * 2;
 export const BORD = 100, TOUR = 140, NZ = 560;
 const ma = v => { const a = Math.sin(v) * 43758.5453; return a - Math.floor(a); }, h2 = (x, z) => ma(x * 12.9898 + z * 78.233);
