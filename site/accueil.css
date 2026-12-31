@@ -24,3 +24,6 @@ body:is([data-page=accueil],[data-page=jeux]) header{background:none!important;b
 /* Jamais de page noire : une image de la maison qui respire, le temps que tout arrive */
 html{background:#3a2530 linear-gradient(#5a3550,#c4694a 60%,#3a241c) fixed}#ouv.att>div{background-position:51% 50%;animation:att 9s ease-in-out infinite alternate!important}@keyframes att{0%{transform:scale(1.04)}100%{transform:scale(1.16) translate(-1.5%,1%)}}
 .atj{position:absolute;inset:0;overflow:hidden;background:#33202a}.atj img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;animation:att 7s ease-in-out infinite alternate}.atj::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff0 42%,#ffffff2e 50%,#fff0 58%) 0/280% 100%;animation:atl 1.7s linear infinite}@keyframes atl{0%{background-position:130% 0}100%{background-position:-40% 0}}
+
+/* Pendant le film, la page vit dans le tableau */
+html.film{overflow:hidden!important;background:#1a1014!important}html.film #ouv{z-index:1}html.film body.dansc{position:relative;z-index:2;transform-origin:0 0;will-change:transform,clip-path;opacity:0;height:100dvh;overflow:hidden;margin:0;background:#0d0b14!important;pointer-events:none}body:has(#ouv:not(.c)) main,html.film main{visibility:visible!important}
