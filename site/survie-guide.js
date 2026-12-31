@@ -1,5 +1,5 @@
 // La nuit des relous : les cartes au trésor qui se déroulent, et Ginette, la gardienne, qui explique le jeu.
-import { tire } from './survie-mots.js?v=67';
+import { tire } from './survie-mots.js?v=68';
 const TUTO = [
   { k: 'marche', t: 'Glisse ton doigt pour courir', p: 'Les flèches ou ZQSD pour courir', d: 'Moi c\'est Ginette, la gardienne. Montre voir si t\'as des jambes.', f: 'On dirait une oie, mais ça avance.' },
   { k: 'tir', t: 'Approche-toi d\'eux, tu tires tout seul', d: 'Tiens, trois voisins « juste pour cinq minutes ». Occupe-toi d\'eux.', f: 'Propre. Même ma serpillière est moins efficace.' },
