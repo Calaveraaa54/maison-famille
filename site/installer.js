@@ -14,7 +14,7 @@ export function creer(o) {
   const attendrePose = ms => pose ? Promise.resolve(true) : new Promise(f => { const t = setTimeout(() => f(!!pose), ms); att.push(() => { clearTimeout(t); f(true); }); });
   // Déjà installée, mais ouverte par le lien ? Android le dit ; pour l'iPhone, on se souvient que l'application a déjà été ouverte.
   async function deja() { try { const L = await navigator.getInstalledRelatedApps?.(); if (L?.length) return true; } catch { } return IOS && !!o.aDejaAppli(); }
-  const tel = x => `<div class="insT"><div class="insE">${x}</div></div>`, ICO = 'icone-192.png?v=7', appli = (c = '') => `<span class="insA ${c}"><img src="${ICO}" alt=""><b>En famille</b></span>`, vides = n => Array.from({ length: n }, () => '<span class="insA v"><i></i></span>').join('');
+  const tel = x => `<div class="insT"><div class="insE">${x}</div></div>`, ICO = 'icone-192.png?v=8', appli = (c = '') => `<span class="insA ${c}"><img src="${ICO}" alt=""><b>En famille</b></span>`, vides = n => Array.from({ length: n }, () => '<span class="insA v"><i></i></span>').join('');
   const SC = {
     accueil: () => tel(`<div class="insG">${vides(5)}${appli('tb')}${vides(6)}</div>`),
     bas: () => tel(`<div class="insP"><img src="jeux/m/ferme.webp" alt=""></div><div class="insB"><i></i><i></i><span class="cib">${PART}</span><i></i><i></i></div>${DOIGT}`), coin: () => tel(`<div class="insP"><img src="jeux/m/ferme.webp" alt=""></div><div class="insB c"><u></u><span class="cib">${PTS}</span></div>${DOIGT}`), haut: () => tel(`<div class="insB h"><u></u><span class="cib">${PART}</span></div><div class="insP"><img src="jeux/m/ferme.webp" alt=""></div>${DOIGT}`),
