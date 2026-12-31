@@ -1,7 +1,7 @@
 // La grande carte : le village au milieu, puis le marché, le hameau, le bois, la ferme, le glacier, le désert et le volcan. Des obstacles, des pièges, et la lumière qui tourne.
-import * as T from './trois.js?v=86'; import { fondre, hasard, degrade, toile } from './kit.js?v=86'; import { image } from './survie-fx.js?v=86'; import { rondLu } from './survie-decor.js?v=86';
-import { BORD, ETANG, OASIS, CRATERE, LIEUX, GLP, charger, textures, sol as faireSol, air as faireAir, lire, lave, glace, lieu, dedans, rive, altitude, bru } from './survie-biomes.js?v=86';
-export { BORD, ETANG, OASIS, CRATERE, LIEUX, lieu, dedans, lave, glace, lire } from './survie-biomes.js?v=86';
+import * as T from './trois.js?v=87'; import { fondre, hasard, degrade, toile } from './kit.js?v=87'; import { image } from './survie-fx.js?v=87'; import { rondLu } from './survie-decor.js?v=87';
+import { BORD, ETANG, OASIS, CRATERE, LIEUX, GLP, charger, textures, sol as faireSol, air as faireAir, lire, lave, glace, lieu, dedans, rive, altitude, bru } from './survie-biomes.js?v=87';
+export { BORD, ETANG, OASIS, CRATERE, LIEUX, lieu, dedans, lave, glace, lire } from './survie-biomes.js?v=87';
 const PI = Math.PI, V = new URL(import.meta.url).searchParams.get('v') || '';
 export async function carte(scene, R, fin = 1) {
   const acierB = new T.MeshStandardMaterial({ color: '#8d949c', roughness: .35, metalness: .9 }), merg = new T.MeshStandardMaterial({ color: '#7a2a14', roughness: .5 }), merg2 = new T.MeshStandardMaterial({ color: '#94401c', roughness: .5 }), al = hasard(20261231), g = new T.Group(), obst = [], pieges = [], lampes = [], abri = []; scene.add(g); await charger(); const tx = textures();
