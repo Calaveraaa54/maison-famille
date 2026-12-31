@@ -183,9 +183,10 @@ const R256 = {}; for (const x of sortie) (R256[x.id.slice(0, 2)] ??= {})[x.id] =
 fs.rmSync('site/data/f', { recursive: true, force: true }); fs.mkdirSync('site/data/f', { recursive: true }); for (const k in R256) fs.writeFileSync(`site/data/f/${k}.json`, JSON.stringify(R256[k]));
 console.log(resume); for (const x of sortie) if (x.avis !== 'ecartee') B.montrees[x.id] = 1; const ids1 = new Set(sortie.map(x => x.id)); for (const id in B.montrees) if (!ids1.has(id) && !Object.values(A).some(a => a.id === id && !a.retiree)) delete B.montrees[id];
 // Ce que le téléphone lit quand il est réveillé : les maisons vraiment nouvelles et les baisses, pour nos critères seulement.
-const DF = 'site/data/dernieres.json', bonnes = new Map(sortie.filter(x => ['pepite', 'etudier'].includes(x.avis) && x.couts).map(x => [x.id, x])), debut = !B.publies, t0 = Date.now(), carte = (x, plus) => ({ id: x.id, t: t0, commune: x.commune, prix: x.couts.prix, surface: x.faits.surface || null, terrain: x.faits.terrain || null, note: x.note, photo: x.photos[0], ...plus });
+const DF = 'site/data/dernieres.json', bonnes = new Map(sortie.filter(x => ['pepite', 'etudier'].includes(x.avis) && x.couts).map(x => [x.id, x])), elargi = B.route !== cfg.criteres.trajetMax, debut = !B.publies || elargi, t0 = Date.now(), carte = (x, plus) => ({ id: x.id, t: t0, commune: x.commune, prix: x.couts.prix, surface: x.faits.surface || null, terrain: x.faits.terrain || null, note: x.note, photo: x.photos[0], ...plus });
 const der = lire(DF, { maisons: [] }).maisons.filter(m => bonnes.has(m.id) && t0 - m.t < 7 * 864e5).map(m => ({ ...m, note: bonnes.get(m.id).note, prix: bonnes.get(m.id).couts.prix }));
 B.publies ??= {}; for (const [id, x] of bonnes) { const p = B.publies[id], n = x.couts.prix; if (p == null) { if (!debut && x.nouveau) der.push(carte(x)); } else if (n < p - 400) { const i = der.findIndex(m => m.id === id); if (i >= 0) der.splice(i, 1); der.push(carte(x, { baisse: p - n })); } B.publies[id] = n; }
 fs.writeFileSync(DF, JSON.stringify({ maj: t0, maisons: der.sort((p, q) => q.t - p.t).slice(0, 40) })); console.log('À annoncer :', der.filter(m => m.t === t0).length);
-if (!arg('hors-ligne') || arg('alertes')) await alerter(sortie, B, premier, jour);
+if (!arg('hors-ligne') || arg('alertes')) await alerter(sortie, B, premier, jour, elargi);
+B.route = cfg.criteres.trajetMax;
 sauver();

@@ -9,7 +9,7 @@
     "terrainMin": 1500,
     "terrainElimine": 800,
     "chambresMin": 4,
-    "trajetMax": 270,
+    "trajetMax": 290,
     "seuilPepite": 80,
     "seuilEtudier": 65
   },
@@ -47,7 +47,8 @@
     "42",
     "43",
     "87",
-    "15"
+    "15",
+    "24"
   ],
   "departementsVoisins": [
     "18",
@@ -57,7 +58,6 @@
     "71",
     "46",
     "16",
-    "24",
     "86",
     "12"
   ]

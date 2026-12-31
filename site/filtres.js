@@ -1,18 +1,17 @@
 // Tous les filtres au même endroit : une règle par filtre, la même pour la liste, la carte et les nombres affichés à côté de chaque choix.
 // Règle commune : une valeur que l'annonce ne donne pas ne passe jamais un filtre qui la demande. Deux valeurs annoncées (« 3 ou 4 chambres ») : la plus favorable suffit, la carte montre les deux.
-import { surLbc } from './melange.js?v=89';
+import { surLbc } from './melange.js?v=90';
 const n0 = v => +v || 0, haut = (f, k) => Math.max(f?.[k + 'Haut'] || 0, f?.[k] || 0), oui = (a, id) => (a.criteres || []).some(c => c.id === id && c.etat === 'oui');
 export const prixDe = a => a.couts?.prix ? a.couts.prix + (a.couts.agence && (a.couts.frais === 1 || a.couts.frais?.etat === 'ensus') ? a.couts.agence : 0) : null;
 export const travauxDe = a => a.travaux?.bas != null && a.travaux.haut != null ? (a.travaux.bas + a.travaux.haut) / 2 : null;
 export const routeDe = a => a.trajets?.length ? Math.max(...a.trajets) : null;
 export const baisseDe = a => { const H = a.histo || []; return H.length > 1 && H.at(-1)[1] < H[0][1] ? H[0][1] - H.at(-1)[1] : 0; };
-// La règle de la famille : 4 h 20 de route environ, au plus, pour chacun des trois foyers. « À dix minutes près, ça n'a pas d'importance » (31 décembre 2026) : 4 h 30 calculées passent donc.
-// « Un peu plus loin » (4 h 50) n'est montré que si on le demande : Souvigny, Bourbon ou Moulins sont à 4 h 40 de Lombers.
-export const TRAJET_MAX = 270, TRAJET_LOIN = 290, ZONE = { nord: 46.28, sud: 45.32, ouest: 2.45, est: 3.72 }, dureeH = m => `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`;
+// La règle de la famille, élargie le 31 décembre 2026 : jusqu'à 4 h 50 de route pour chacun des trois foyers. Vérifié sur 9 280 communes : au-delà des départements suivis et du nord de la Dordogne, aucune ne convient aux trois.
+// Le filtre « Trajet le plus long » permet de resserrer à 4 h 30, 4 h 10 ou 4 h.
+export const TRAJET_MAX = 290, ZONE = { nord: 46.28, sud: 45.32, ouest: 2.45, est: 3.72 }, dureeH = m => `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`;
 let limite = TRAJET_MAX; export const limiteRoute = () => limite; const LONG = /^Trajet trop long/;
-export function reglerTrajets(D, max = limite) { limite = max; const zone = a => a.lat <= ZONE.nord && a.lat >= ZONE.sud && a.lon >= ZONE.ouest && a.lon <= ZONE.est, S = D.criteres || {}; D.zone = ZONE; let n = 0; D.plusLoin = 0;
+export function reglerTrajets(D, max = limite) { limite = max; const zone = a => a.lat <= ZONE.nord && a.lat >= ZONE.sud && a.lon >= ZONE.ouest && a.lon <= ZONE.est, S = D.criteres || {}; D.zone = ZONE; let n = 0;
   for (const a of D.annonces) { a.zone = zone(a); const t = routeDe(a); if (t == null) continue; const R = a.redhibitoires || [], long = R.some(x => LONG.test(x)), autres = R.filter(x => !LONG.test(x)), avis = autres.length ? 'ecartee' : a.note >= (S.seuilPepite || 80) ? 'pepite' : a.note >= (S.seuilEtudier || 65) ? 'etudier' : 'moyenne';
-    if (t > TRAJET_MAX && t <= TRAJET_LOIN && (avis === 'pepite' || avis === 'etudier')) D.plusLoin++;
     if (t > max) { if (!long) { a.redhibitoires = [...R, `Trajet trop long (${dureeH(t)} pour le plus loin)`]; if (a.avis !== 'ecartee') n++; a.avis = 'ecartee'; } } else if (long) { a.redhibitoires = autres; a.avis = avis; } }
   if (D.resume) { const V = D.annonces, r = D.resume; r.etudier = V.filter(a => a.avis === 'etudier').length; r.pepites = V.filter(a => a.avis === 'pepite').length; if (n) r.raisonsEcart = { ...r.raisonsEcart, 'Trajet trop long': (r.raisonsEcart?.['Trajet trop long'] || 0) + n }; } return n; }
 // Une annonce Leboncoin ne donne pas ses temps de route : on prend ceux de la maison connue la plus proche, à moins de 8 km.

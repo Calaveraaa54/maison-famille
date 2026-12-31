@@ -1,6 +1,6 @@
 // On dirait une patate : les règles, sans affichage. Chacun dessine trois fois. Le trait est horodaté : on peut le suivre en direct, ou le revoir plus tard à la même vitesse, avec les mêmes 20 secondes.
 // Évènements : tpret {m, v} · tlance {m, g, L} · tgo {m, i, w} · tmot {m, i, x} · ttr {m, i, ms} trouvé · trate {m, i} · tsif {m, i} coup de sifflet · tpasse {m, i, q} · tclore {m} · tbilan {m, …} · tchat {x}.
-import { graine, melanger } from './vite-moteur.js?v=89';
+import { graine, melanger } from './vite-moteur.js?v=90';
 export { graine }; export const MINP = 2, MAXP = 8, TOURS = 3, DUREE = 20000, SILENCE = 24 * 36e5;
 export const points = ms => Math.max(1, 10 - Math.floor(ms / 2000));
 export const ordreDe = (g, L) => melanger([...L].sort(), graine(g + '|ordre'));

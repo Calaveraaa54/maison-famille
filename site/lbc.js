@@ -1,5 +1,5 @@
 // Leboncoin : l'application ne lit pas ce site (il l'interdit aux robots). Elle ouvre la bonne recherche, et range les alertes que Leboncoin envoie lui-même par courriel.
-export const DEPS_LBC = [['3', 'Allier'], ['63', 'Puy-de-Dôme'], ['23', 'Creuse'], ['15', 'Cantal'], ['19', 'Corrèze'], ['87', 'Haute-Vienne']];
+export const DEPS_LBC = [['3', 'Allier'], ['63', 'Puy-de-Dôme'], ['23', 'Creuse'], ['15', 'Cantal'], ['19', 'Corrèze'], ['87', 'Haute-Vienne'], ['42', 'Loire'], ['43', 'Haute-Loire']];
 export const recherche = (deps, c, particuliers) => `https://www.leboncoin.fr/recherche?category=9&locations=${deps.map(d => 'd_' + d).join(',')}&real_estate_type=1&price=min-${c.prixMax}&square=80-max&land_plot_surface=1400-max${particuliers ? '&owner_type=private' : ''}&sort=time&order=desc`;
 // Même maison déjà suivie par le robot chez une agence : même prix à 1 % près, même surface à 3 m² près, même commune ou même code postal.
 // Même maison : même prix à 1 % près, même commune (le code postal seul ne suffit pas, il couvre plusieurs villages), et une taille ou un terrain qui concorde. Deux terrains très différents : ce n'est pas elle.
