@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=92';
-import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=92'; import * as FT from './famille.js?v=92';
-import { melanger, surLbc } from './melange.js?v=92';
-import { monter as monterCiel } from './vueciel.js?v=92';
-import { rever, embleme } from './songe.js?v=92';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=92';
-import { creerJeu } from './jeu.js?v=92';
-import { GUIDE, MANUEL } from './textes.js?v=92';
-import * as AL from './alertes.js?v=92'; import * as INSTALLER from './installer.js?v=92';
-import * as HU from './humour.js?v=92';
-import * as LB from './lbc.js?v=92'; import * as VIV from './vivant.js?v=92'; import { entrer as scene, prechauffer } from './scene.js?v=92'; import { creerToc } from './toctoc.js?v=92'; import { bonhomme } from './toc-logo.js?v=92'; import * as LOGO from './logo.js?v=92'; import * as LX from './lieux.js?v=92';
-import * as IN from './infos.js?v=92'; import { creerCourses } from './courses.js?v=92'; import { pasMaison } from './genre.js?v=92';
-import * as CM from './comparer.js?v=92'; import { poserEmojis } from './emojis.js?v=92'; poserEmojis(); import { creerVite } from './vite.js?v=92'; import { creerPatate, aimants } from './patate.js?v=92'; import { creerExcuse } from './excuse.js?v=92'; import * as SE from './seuil.js?v=92'; import { creerArcade } from './arcade.js?v=92'; import { creerSurvie } from './survie.js?v=92'; import { creerBulle } from './bulle.js?v=92'; import * as CLE from './cle.js?v=92'; import { creerInvitations } from './inviter.js?v=92'; import { tirer } from './tirer.js?v=92'; import * as RX from './reactions.js?v=92'; import * as FL from './filtres.js?v=92'; import { affinerFrais } from './frais.js?v=92';
+import { analyser } from './analyse.mjs?v=93';
+import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=93'; import * as FT from './famille.js?v=93';
+import { melanger, surLbc } from './melange.js?v=93';
+import { monter as monterCiel } from './vueciel.js?v=93';
+import { rever, embleme } from './songe.js?v=93';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=93';
+import { creerJeu } from './jeu.js?v=93';
+import { GUIDE, MANUEL } from './textes.js?v=93';
+import * as AL from './alertes.js?v=93'; import * as INSTALLER from './installer.js?v=93';
+import * as HU from './humour.js?v=93';
+import * as LB from './lbc.js?v=93'; import * as VIV from './vivant.js?v=93'; import { entrer as scene, prechauffer } from './scene.js?v=93'; import { creerToc } from './toctoc.js?v=93'; import { bonhomme } from './toc-logo.js?v=93'; import * as LOGO from './logo.js?v=93'; import * as LX from './lieux.js?v=93';
+import * as IN from './infos.js?v=93'; import { creerCourses } from './courses.js?v=93'; import { pasMaison } from './genre.js?v=93';
+import * as CM from './comparer.js?v=93'; import { poserEmojis } from './emojis.js?v=93'; poserEmojis(); import { creerVite } from './vite.js?v=93'; import { creerPatate, aimants } from './patate.js?v=93'; import { creerExcuse } from './excuse.js?v=93'; import * as SE from './seuil.js?v=93'; import { creerArcade } from './arcade.js?v=93'; import { creerSurvie } from './survie.js?v=93'; import { creerBulle } from './bulle.js?v=93'; import * as CLE from './cle.js?v=93'; import { creerInvitations } from './inviter.js?v=93'; import { tirer } from './tirer.js?v=93'; import * as RX from './reactions.js?v=93'; import * as FL from './filtres.js?v=93'; import { affinerFrais } from './frais.js?v=93';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
