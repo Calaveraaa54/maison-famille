@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: node --test moteur/essais.test.mjs
+      - run: npm i --no-save --silent playwright@1.56 && npx playwright install --with-deps webkit > /dev/null && node moteur/safari.mjs
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: site1
