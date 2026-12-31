@@ -1,5 +1,5 @@
 // Les questions du « Dernier débarrasse ». Une par ligne : question|bonne réponse|fausse|fausse. La bonne est toujours écrite en premier ici, puis mélangée.
-import { graine, melanger } from './vite-moteur.js?v=91';
+import { graine, melanger } from './vite-moteur.js?v=92';
 const Q = `
 De quelle couleur est le cheval blanc d'Henri IV, un jour où il est propre ?|Blanc|Henri|Quatre
 Combien de pattes a un chien qui en a quatre ?|Quatre|Le chien|Demande au chien
