@@ -6,7 +6,7 @@
   R.append(o); o.className = 'film';
   function poser() { if (!o || fini || !app || !film) return; fini = 1; R.classList.add('pose'); setTimeout(ote, 1250); }
   window.pret = function () { app = 1; poser(); };
-  if (vu || matchMedia('(prefers-reduced-motion:reduce)').matches) { V.remove(); o.lastChild.remove(); window.pret = function () { ote(); }; setTimeout(function () { window.pret(); }, 7000); return; }
+  if (vu || matchMedia('(prefers-reduced-motion:reduce)').matches) { R.classList.add('film'); V.remove(); o.lastChild.remove(); window.pret = function () { ote(); }; setTimeout(function () { window.pret(); }, 7000); return; }
   R.classList.add('film'); V.poster = 'jeux/m/lac-' + n + '.webp'; V.src = 'jeux/m/lac-' + n + '.mp4';
   function arrive() { film = 1; poser(); }
   function suit() { if (!o || film) return; if (V.duration && V.currentTime > V.duration - .34) return arrive(); requestAnimationFrame(suit); }
