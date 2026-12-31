@@ -25,3 +25,4 @@ SOFTWARE.
 Une partie des gestes : Quaternius (https://quaternius.com), CC0 1.0, domaine public.
 Sons : collection « game-sound-effects », enregistrements CC0 1.0 (Kenney et autres), domaine public.
 Matières, décors, armes et effets : fabriqués pour cette application.
+Emballages du supermarche (emballages.webp) : marques inventees, photos d aliments de Wikimedia Commons, deja utilisees dans le jeu de l imposteur.

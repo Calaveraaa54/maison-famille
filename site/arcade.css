@@ -60,4 +60,4 @@
 .aca{background:linear-gradient(#0000,color-mix(in srgb,var(--ae) 62%,#0000) 30%,color-mix(in srgb,var(--ae) 94%,#0000) 62%)}.aca h1,.acha b{font-weight:800;text-shadow:0 3px 26px #0006;padding:0}
 .asc,.acs{-webkit-text-stroke:0;text-shadow:0 3px 18px #0009,0 0 3px #0007}.ahud .asm small{color:#ffd23f}.amot span{background:#140f1ee0;color:#fff;border-radius:18px;box-shadow:none;font-size:clamp(17px,4.6vw,20px)}.apo span{background:#ffffff1a}.apo .n1{background:var(--ac);color:#fff}.ar-caddie .apo .n1,.ar-teint .apo .n1{color:var(--ae)}.ar-teint .apo .n1{background:#ffdf3b}
 .apo button,.ape button{pointer-events:auto}.acd{text-shadow:0 6px 40px #0008}
-@media(min-width:760px){.aca{background:linear-gradient(90deg,color-mix(in srgb,var(--ae) 94%,#0000),color-mix(in srgb,var(--ae) 66%,#0000) 55%,#0000)}.aca h1{align-self:flex-start;text-align:left;margin-left:-.04em!important}}
+@media(min-width:760px){.aca{background:linear-gradient(90deg,color-mix(in srgb,var(--ae) 94%,#0000),color-mix(in srgb,var(--ae) 66%,#0000) 55%,#0000)}.aca h1{align-self:flex-start;text-align:left;margin-left:-.04em!important;padding:0!important}}
