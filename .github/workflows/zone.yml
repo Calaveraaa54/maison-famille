@@ -1,0 +1,13 @@
+name: Calcul des trajets
+on: { push: { branches: [zone-calcul] } }
+permissions: { contents: write }
+jobs:
+  z:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node z.mjs
+      - run: |
+          rm -rf .github; git config user.name c; git config user.email c@users.noreply.github.com; git checkout -b zone-resultat; git add -A; git commit -qm temps; git push -f origin zone-resultat
