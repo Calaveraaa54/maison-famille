@@ -2,6 +2,7 @@
 (function () {
   var FILM = 1, o = document.getElementById('ouv'), R = document.documentElement, n = innerWidth > innerHeight ? 'l' : 'p', app = 0, fini = 0, vu, debut = performance.now(), lance = 0, bout = 0, V = null, doux = !!window.LEGER || matchMedia('(prefers-reduced-motion:reduce)').matches, h = new Date().getHours();
   try { vu = sessionStorage.getItem('ouv'); sessionStorage.setItem('ouv', 1); } catch (e) { }
+  var A = document.getElementById('avantouv'); if (A) A.remove();
   R.dataset.h = h < 6 || h >= 21 ? 'nuit' : h < 10 ? 'matin' : h < 18 ? 'jour' : 'soir';
   var D = document.createElement('div'); D.id = 'decor'; document.body.after(D);
   window.DECOR = { relance: function () { } };

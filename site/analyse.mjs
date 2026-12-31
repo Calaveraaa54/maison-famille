@@ -1,7 +1,7 @@
 // Cerveau commun : utilisé par le robot (Node) ET par le site (navigateur).
 // Règle de conduite : ce que l'annonce ne dit pas reste « à vérifier », jamais inventé.
-import { decider } from './chiffres.js?v=87';
-import { honorairesDe, questionFrais } from './frais.js?v=87';
+import { decider } from './chiffres.js?v=88';
+import { honorairesDe, questionFrais } from './frais.js?v=88';
 export const sansAccent = (t = '') => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/œ/g, 'oe').replace(/[’‘`´]/g, "'").replace(/[\u00a0\u202f\u2009]/g, ' ');
 // Texte prêt pour les règles : accents retirés, « m2 » et milliers unifiés.
