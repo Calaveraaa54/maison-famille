@@ -21,3 +21,4 @@ html.kb .ttm0{bottom:auto!important;top:var(--py,0px)!important;height:var(--ph)
 @media(prefers-reduced-motion:reduce){html.kbf header.b nav,body.enpage>#conv[data-page][open]{animation:none}#bulc,#acc{transition:none}}
 /* Sous une page courte, le fond continue jusqu'en bas : plus de bande d'une autre couleur */
 html:has(body[data-page]:not([data-page=accueil],[data-page=jeux],[data-page=toc])){background:var(--fond)}body[data-page]:not([data-page=accueil]){min-height:calc(100lvh + var(--trou,0px))}
+#v-toc{max-width:none!important;width:100%!important;margin:0!important}

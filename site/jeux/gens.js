@@ -1,6 +1,6 @@
 // De vraies personnes et de vrais animaux, animés : corps Microsoft Rocketbox (licence MIT), gestes Rocketbox et Quaternius (CC0).
 // Chaque modèle est dessiné en une seule fois pour toute une foule ; les squelettes sont calculés ici et passés à la carte graphique dans une texture.
-import * as T from './trois.js?v=97';
+import * as T from './trois.js?v=98';
 const V = new URL(import.meta.url).searchParams.get('v') || '', M = new Map(), un = (k, f) => { if (!M.has(k)) M.set(k, f().catch(e => { M.delete(k); throw e; })); return M.get(k); };
 const TY = { I16: Int16Array, U16: Uint16Array, I8: Int8Array, U8: Uint8Array };
 async function lire(nom) { const r = await fetch(`jeux/m/${nom}.bin?v=${V}`); if (!r.ok) throw new Error(nom); const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); for (const [k, [t, o, l]] of Object.entries(h.b)) h[k] = new TY[t](b, 4 + n + o, l); return h; }
