@@ -1,5 +1,5 @@
 // L'allure des animaux, patte par patte : calculée, parce qu'aucune poule n'a voulu porter la combinaison de captation.
-import * as T from './trois.js?v=76';
+import * as T from './trois.js?v=77';
 const q0 = new T.Quaternion(), ax = new T.Vector3(), ay = new T.Vector3(), PI = Math.PI, PAT = [[['L_Thigh', 'R_UpperArm'], 0], [['R_Thigh', 'L_UpperArm'], PI]];
 export function prepare(c, nom) { if (c.pat) return c; const o = /Bird/.test(nom), i = n => c.os.indexOf(n); c.oiseau = o; c.pat = []; for (const [L, f] of PAT) for (const n of L) if (i(n) >= 0 && !(o && /Arm/.test(n))) c.pat.push([i(n), f, i(n[0] + (/Thigh/.test(n) ? '_Calf' : '_Forearm'))]); c.cou = i('Neck'); c.tete = i('Head'); c.queue = i('Tail'); c.ailes = o ? [[i('L_UpperArm'), 1], [i('R_UpperArm'), -1]] : []; return c; }
 // a : phase, amp : ampleur du pas, x.ailes : battement 0 à 1, x.cou : coup de bec, x.tangue : roulis

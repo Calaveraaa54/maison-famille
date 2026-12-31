@@ -1,5 +1,5 @@
 // Le magasin : de vrais emballages (photos libres, marques inventées), des rayonnages en métal, des vitrines froides, un carrelage qui reflète.
-import * as T from './trois.js?v=76'; import * as K from './kit.js?v=76';
+import * as T from './trois.js?v=77'; import * as K from './kit.js?v=77';
 const V = new URL(import.meta.url).searchParams.get('v') || '', PI = Math.PI, M = (c, r = .5, m = 0) => K.mat(c, r, m);
 const charge = (u, m) => new T.TextureLoader().loadAsync(`${u}?v=${V}`).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; });
 export const EMB = await charge('jeux/m/emballages.webp');
