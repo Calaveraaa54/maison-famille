@@ -27,3 +27,6 @@ Sons : collection « game-sound-effects », enregistrements CC0 1.0 (Kenney et a
 Matières, décors, armes et effets : fabriqués pour cette application.
 Emballages du supermarche (emballages.webp) : marques inventees, photos d aliments de Wikimedia Commons, deja utilisees dans le jeu de l imposteur.
 Musique et une partie des sons du jeu de survie : composes pour cette application avec les instruments FluidR3 GM (Frank Wen), convertis par le projet midi-js-soundfonts, licence Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Maison au bord du lac : photo Pexels n 28165428 (licence Pexels), retouchee. Porte au lierre, tables, marches, ingredients : photos Unsplash versees sur Wikimedia Commons, CC0 1.0.
+Lama : « White Llama (Lama glama) », Bramans, Wikimedia Commons, CC BY-SA 4.0, detoure et integre au decor. Agneau : « Sheep in a field in Alsager 02 », Dominic Nelson, Wikimedia Commons, CC BY-SA 4.0, detoure et integre. Ces decors composes sont partages sous CC BY-SA 4.0.
+Police Bodoni Moda : The Bodoni Moda Project Authors, SIL Open Font License 1.1.
