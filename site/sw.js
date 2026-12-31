@@ -20,10 +20,25 @@ self.addEventListener('push', e => e.waitUntil((async () => {
 })()));
 self.addEventListener('notificationclick', e => { e.notification.close(); const u = e.notification.data?.u || ''; e.waitUntil((async () => { const C = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), c = C.find(x => x.url.startsWith(self.registration.scope)); if (c) { await c.focus().catch(() => { }); c.postMessage({ u }); } else await self.clients.openWindow('./' + u); })()); });
 
+// ---- Versions entières ----
+// Une version se télécharge d'un bloc, à côté, sans toucher à celle qui sert. Elle ne prend la place qu'à une ouverture de l'application. On garde les deux dernières, rien de plus.
+let ACT = null, enCours = null; const BLOC = v => 'version-' + v, actif = async () => ACT ??= +(await lire('versionA')) || 0;
+async function preparer() { const n = +(await (await fetch('version.json?' + Date.now(), { cache: 'no-store' })).json()).v || 0, pret = +(await lire('versionP')) || 0; if (!n || n <= pret && await caches.has(BLOC(pret))) return pret;
+  const F = await (await fetch('fichiers.json?v=' + n, { cache: 'no-store' })).json(); if (+F.v !== n) return pret; const c = await caches.open(BLOC(n)), L = [...F.L]; let rate = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => { for (let f; !rate && (f = L.pop());) { const k = new URL(f, self.registration.scope).href; if (await c.match(k)) continue; const r = await fetch(k + '?v=' + n, { cache: 'reload' }).catch(() => null); if (r?.ok) await c.put(k, r); else rate = 1; } }));
+  const n2 = rate ? 0 : +(await (await fetch('version.json?' + Date.now(), { cache: 'no-store' })).json()).v; if (n2 !== n) { await caches.delete(BLOC(n)); return pret; }
+  await garder('versionP', n); if (!await actif()) { ACT = n; await garder('versionA', n); } return n; }
+const prep = () => enCours ??= preparer().catch(() => 0).finally(() => { enCours = null; });
+async function ouvrirV(url) { let a = await actif(); const p = +(await lire('versionP')) || 0; if (p > a) { const C = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).filter(c => c.url.startsWith(self.registration.scope)); if (!C.length || url.searchParams.has('maj') || !a) { ACT = a = p; await garder('versionA', a); for (const k of (await caches.keys()).filter(k => /^version-\d+$/.test(k)).sort((x, y) => y.slice(8) - x.slice(8)).slice(2)) await caches.delete(k); } } return a ? (await caches.open(BLOC(a))).match(self.registration.scope + 'index.html') : null; }
+async function morceau(u) { const v = +u.searchParams.get('v') || await actif(); return v && await caches.has(BLOC(v)) ? (await caches.open(BLOC(v))).match(cleC(u.href)) : null; }
+self.addEventListener('message', e => { if (e.data?.prep) e.waitUntil(prep().then(n => e.ports[0]?.postMessage(n))); });
+
 // Sans réseau, l'application s'ouvre quand même : le réseau d'abord, la dernière copie sinon. Les versions restent donc toujours à jour.
 const COPIE = 'appli-1', cleC = u => { const x = new URL(u); x.search = ''; x.hash = ''; return x.href; };
 self.addEventListener('fetch', e => { const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || r.headers.has('range')) return; const ici = u.origin === self.location.origin && u.href.startsWith(self.registration.scope) && !/\/(data\/f|jeu\/mots)\//.test(u.pathname), leaf = u.host === 'cdn.jsdelivr.net' && u.pathname.includes('leaflet'); if (!ici && !leaf) return;
-  e.respondWith((async () => { const c = await caches.open(COPIE), k = cleC(u.href), v = u.searchParams.get('v'), exact = ici && v ? await c.match(u.href) : null; if (exact) return exact; // un fichier numéroté ne change jamais : aucune attente
+  if (ici && r.mode === 'navigate' && /\/(index\.html)?$/.test(u.pathname)) e.waitUntil(new Promise(f => setTimeout(f, 6e3)).then(prep));
+  e.respondWith((async () => { try { const x = !ici ? null : r.mode === 'navigate' ? /\/(index\.html)?$/.test(u.pathname) ? await ouvrirV(u) : null : /(version|fichiers)\.json$/.test(u.pathname) ? null : await morceau(u); if (x) return x; } catch { }
+    const c = await caches.open(COPIE), k = cleC(u.href), v = u.searchParams.get('v'), exact = ici && v ? await c.match(u.href) : null; if (exact) return exact; // un fichier numéroté ne change jamais : aucune attente
     const net = fetch(r).then(s => { if (s.ok || leaf && s.type === 'opaque') e.waitUntil((async () => { try { const x = s.clone(), y = v ? s.clone() : null; await c.put(k, x); if (y && ici) { for (const q of await c.keys()) if (q.url !== u.href && q.url !== k && cleC(q.url) === k) await c.delete(q); await c.put(u.href, y); } } catch { } })()); return s; });
     const vieux = await c.match(k); if (vieux && !v && !u.searchParams.has('frais') && r.mode !== 'navigate' && /\.(webp|png|jpe?g|svg|woff2|mp4|bin)$/.test(u.pathname)) { e.waitUntil(net.catch(() => { })); return vieux; } // une image déjà vue s'affiche tout de suite
     try { return await Promise.race([net, new Promise((_, n) => setTimeout(() => n(new Error('lent')), u.searchParams.has('frais') ? 9e4 : vieux && !v ? 1800 : 2e4))]); } catch (x) { net.catch(() => { }); return vieux || (r.mode === 'navigate' ? await c.match(self.registration.scope) || await c.match(self.registration.scope + 'index.html') : null) || fetch(r); } })()); });

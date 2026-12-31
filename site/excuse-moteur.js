@@ -1,6 +1,6 @@
 // C'est pas moi ! : les règles, sans affichage. Quatre affaires. Pour chacune : tout le monde écrit son excuse, puis tout le monde vote. La dernière compte double.
 // Évènements : epret {m, v} · elance {m, g, L, Q, W, s} · emot {m, i, x, ms} l'excuse · evote {m, i, c, r} j'y crois, quel culot · epasse {m, i, q} · eclore {m} · ebilan {m, …} · echat {x}.
-import { graine, melanger } from './vite-moteur.js?v=79';
+import { graine, melanger } from './vite-moteur.js?v=80';
 export { graine }; export const MINE = 2, NA = 4, MAXC = 140, SILENCE = 24 * 36e5, CHIEN = 'le-chien', CHAT = 'le-chat', BETES = [CHIEN, CHAT], TEMPS = [15, 30];
 const plat = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const propre = x => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, MAXC);
