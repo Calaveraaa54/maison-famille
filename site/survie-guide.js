@@ -1,5 +1,5 @@
 // La nuit des relous : les cartes au trésor qui se déroulent, et Ginette, la gardienne, qui explique le jeu.
-import { besoin } from './survie-regles.js?v=93';
+import { besoin } from './survie-regles.js?v=94';
 // Une étape, une seule chose à faire. La consigne d'abord, en grand ; la réplique de Ginette à part, en petit.
 const TUTO = [
   { k: 'marche', t: 'Pose ton doigt et glisse pour courir', p: 'Flèches ou ZQSD pour courir', d: 'Montre voir si t\'as des jambes.' },

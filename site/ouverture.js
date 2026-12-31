@@ -1,29 +1,53 @@
-// L'ouverture : la maison au bord du lac, en été. On glisse sur l'eau, on remonte l'allée, la porte s'ouvre, on entre, et la vallée s'offre derrière la baie. Puis la même maison, un peu floue, devient le fond de l'accueil. Aucun animal, aucune fleur sur la porte, aucun feu : voir ERREURS.md avant d'y toucher.
+// L'ouverture : la maison au bord du lac. On glisse sur l'eau vers elle, puis elle vient se ranger dans la case « Notre maison ». Ni vidéo ni attente : une seule image nette et son relief, calculés en direct par le téléphone. Validé : campagne d'été, lac, maison de pierre. Lire ERREURS.md avant d'y toucher.
 (function () {
-  var FILM = 1, DUREE = 3600, o = document.getElementById('ouv'), R = document.documentElement, n = innerWidth > innerHeight ? 'l' : 'p', app = 0, fini = 0, saute = 0, lance = 0, bout = 0, V = null, doux = !!window.LEGER || matchMedia('(prefers-reduced-motion:reduce)').matches, h = new Date().getHours();
-  // L'iPhone garde la mémoire de la page même quand on ferme l'application : s'y fier faisait sauter le film à chaque ouverture (31/12, 20 h 11). On ne le saute plus qu'au retour d'une mise à jour, ou si la page vient de se recharger.
+  var RELIEF = {"p":{"W":1440,"H":3120,"f":2166.2,"fB":1440.0,"mx":0.040816,"recul":11.0,"R":[[0.995184,-0.012445,-0.097231],[-0.098024,-0.126345,-0.987131],[-0.0,0.991908,-0.126957]],"haut":0.4,"part":1.5,"parh":0.7,"cy":0.5,"lat":0},"l":{"W":2600,"H":1464,"f":2166.2,"fB":1440.0,"mx":0.040816,"recul":11.0,"R":[[0.995184,-0.012445,-0.097231],[-0.098024,-0.126345,-0.987131],[-0.0,0.991908,-0.126957]],"haut":0.4,"part":0.84,"parh":1.5,"cy":0.5,"lat":0}};
+  var o = document.getElementById('ouv'), R = document.documentElement, app = 0, fini = 0, saute = 0, h = new Date().getHours(), doux = !!window.LEGER || matchMedia('(prefers-reduced-motion:reduce)').matches, T0 = 0, prete = 0, G = null, DM = 0;
+  // L'iPhone garde la mémoire de la page même application fermée : on ne saute l'ouverture qu'au retour d'une mise à jour, ou si la page vient de se recharger.
   try { var r = JSON.parse(sessionStorage.getItem('retour') || 'null'), der = +localStorage.getItem('ouvT') || 0; saute = !!(r && Date.now() - r.t < 6e4) || Date.now() - der < 3000; localStorage.setItem('ouvT', Date.now()); if (!saute) sessionStorage.removeItem('ong'); } catch (e) { }
   var A = document.getElementById('avantouv'); if (A) A.remove();
-  R.dataset.h = h < 6 || h >= 21 ? 'nuit' : h < 10 ? 'matin' : h < 18 ? 'jour' : 'soir';
+  var H = R.dataset.h = window.HEURE || (h < 6 || h >= 21 ? 'nuit' : h < 10 ? 'matin' : h < 18 ? 'jour' : 'soir'), n = innerWidth > innerHeight ? 'l' : 'p';
   var D = document.createElement('div'); D.id = 'decor'; document.body.after(D);
   window.DECOR = { relance: function () { } };
-  function finir() { if (!o || fini) return; fini = 1; R.classList.add('pose'); R.classList.remove('film'); o.classList.add('ouvfin'); setTimeout(function () { if (V) { if (V.pause) V.pause(); V.removeAttribute('src'); if (V.load) V.load(); if (V.u) URL.revokeObjectURL(V.u); V = null; } o.remove(); o = null; }, 1350); setTimeout(function () { R.classList.remove('pose'); }, 1800); }
-  function voir() { if (app && bout) finir(); }
-  window.pret = function () { app = 1; voir(); };
-  R.classList.add('film');
-  setTimeout(function () { app = bout = 1; voir(); }, 12000);
-  if (saute || doux) { bout = 1; o.classList.add('vite'); return; }
-  // Dernier recours : ni vidéo ni images animées. On avance doucement vers la maison et on entre.
-  function sans() { if (lance || bout) return; lance = 1; o.classList.add('ouvav'); setTimeout(function () { bout = 1; voir(); }, 1500); }
-  function pose(b, x) { x.u = URL.createObjectURL(b); x.src = x.u; o.append(x); V = x; }
-  function lire(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }); }
-  // Batterie faible : l'iPhone refuse toute vidéo sans appui. Le même film existe en image animée, qu'il accepte toujours.
-  var sec = 0; function secours() { if (lance || bout || sec) return; sec = 1; if (V) { V.remove(); V = null; } lire('jeux/m/campagne' + FILM + '-' + n + 'a.webp').then(function (b) { if (lance || bout) return; var x = new Image(); x.alt = ''; x.onload = function () { if (lance || bout) return; lance = 1; x.classList.add('la'); setTimeout(function () { bout = 1; voir(); }, DUREE - 150); }; x.onerror = sans; pose(b, x); }).catch(sans); }
-  setTimeout(sans, 4200); setTimeout(function () { bout = 1; voir(); }, 9000);
-  lire('jeux/m/campagne' + FILM + '-' + n + '.mp4').then(function (b) {
-    if (lance || bout) return; var v = document.createElement('video'); v.muted = v.defaultMuted = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto';
-    v.onplaying = function () { if (lance) { v.pause(); return; } lance = 1; v.classList.add('la'); }; v.onended = function () { bout = 1; voir(); }; v.ontimeupdate = function () { if (app && v.duration && v.currentTime > v.duration - .28) { bout = 1; voir(); } }; v.onerror = secours;
-    pose(b, v); var p = v.play(); if (p) p.catch(secours); setTimeout(function () { if (!lance) secours(); }, 1200);
-  }).catch(secours);
-  o.onclick = function () { if (app) { bout = 1; voir(); } };
+  function oter() { window.OUVFIN = Date.now(); if (o) { o.remove(); o = null; } R.classList.remove('film'); setTimeout(function () { R.classList.remove('pose'); }, 900); if (G) { var x = G.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); G = null; } }
+  function fondu() { if (!o || fini) return; fini = 1; R.classList.add('pose'); R.classList.remove('film'); o.classList.add('ouvfin'); setTimeout(oter, 700); }
+  window.pret = function () { app = 1; if (saute || doux || !prete && performance.now() > 2500) fondu(); };
+  R.classList.add('film'); setTimeout(function () { app = 1; fondu(); }, 12000);
+  if (saute || doux) { o.classList.add('vite'); if (saute) o.style.background = 'none'; return; } // après une mise à jour, on garde le fond de l'accueil : rien ne clignote
+  o.onclick = function () { if (app) DM = DM || performance.now(); };
+  // ---- Le relief ----
+  var P = RELIEF[n], c = document.createElement('canvas'), g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
+  function sans() { prete = 0; setTimeout(function f() { if (app) fondu(); else setTimeout(f, 80); }, 700); }
+  if (!g) return sans();
+  var FS = 'precision highp float;uniform sampler2D a,z;uniform vec2 S,W;uniform vec4 V,Q;uniform vec3 C,X,Y,N;uniform float F,M,vh,t,rd,op,he;' +
+    'float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}' +
+    'vec2 uv(vec3 p){return vec2(p.x/p.z*F/W.x+.5,.5-p.y/p.z*F/W.y);}float pr(vec2 u){float k=texture2D(z,u).r;return 1./max(k*k*M,.012);}' +
+    'void main(){vec2 p=vec2(gl_FragCoord.x,S.y-gl_FragCoord.y);vec2 q=abs(p-Q.xy)-Q.zw+rd;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-rd;float al=clamp(.5-d,0.,1.)*op;if(al<=0.){gl_FragColor=vec4(0.);return;}' +
+    'vec3 r=vec3((p.x-V.x)/V.z,-(p.y-V.y)/V.z,1.);float l=32.;vec2 u;for(int i=0;i<9;i++){u=uv(C+l*r);l=max(pr(clamp(u,.001,.999))-C.z,.4);}u=uv(C+l*r);' +
+    // L'eau vit : de vraies rides, calculées sur la surface du lac, plus calmes au loin.
+    'float dz=r.x*X.z+r.y*Y.z-N.z;if(dz<-.002&&texture2D(z,u).g>.5){float L=he/-dz;vec2 w=vec2(r.x*X.x+r.y*Y.x-N.x,r.x*X.y+r.y*Y.y-N.y)*L+V.w*vec2(0.,1.);float k=ns(w*vec2(1.1,3.2)+vec2(t*.5,t*.9))+.5*ns(w*vec2(2.7,8.)-vec2(t*.8,-t*1.4))-.75;u.y+=k*min(.0075,.05/(L+3.));u.x+=k*.0012;}' +
+    'vec3 e=texture2D(a,clamp(u,.0005,.9995)).rgb;gl_FragColor=vec4(e*al,al);}';
+  var pg = g.createProgram(), ok = [[g.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [g.FRAGMENT_SHADER, FS]].every(function (x) { var s = g.createShader(x[0]); g.shaderSource(s, x[1]); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) { console.warn(g.getShaderInfoLog(s)); return false; } g.attachShader(pg, s); return true; });
+  if (!ok) return sans(); g.linkProgram(pg); g.useProgram(pg); G = g; g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pg, 0, 'p'); g.vertexAttribPointer(g.getAttribLocation(pg, 'p'), 2, g.FLOAT, false, 0, 0);
+  var U = function (k) { return g.getUniformLocation(pg, k); }, reste = 2;
+  [['a', 'jeux/m/lac2-' + n + '-' + H + '.webp'], ['z', 'jeux/m/relief2-' + n + '.webp']].forEach(function (x, k) { var i = new Image(); i.decoding = 'async'; i.onerror = sans; i.onload = function () { if (!G) return; g.activeTexture(g.TEXTURE0 + k); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, i); [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(function (q) { g.texParameteri(g.TEXTURE_2D, q[0], q[1]); }); g.uniform1i(U(x[0]), k); if (!--reste) partir(); }; i.src = x[1]; });
+  var E = P.R, dr = [E[0][0], E[1][0], E[2][0]], hau = [E[0][1], E[1][1], E[2][1]], arr = [E[0][2], E[1][2], E[2][2]];
+  function doucement(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * x * (x * (6 * x - 15) + 10); }
+  function partir() { prete = 1; o.append(c); requestAnimationFrame(image); }
+  // La case d'arrivée : la même image, prise du point où notre avancée se termine. La maison s'y pose exactement.
+  function cible() { var b = document.querySelector('#v-accueil .ap.a1'), i = b && b.querySelector('.dfl>span:first-child img'); if (!b || !i || document.body.dataset.page !== 'accueil' || scrollY > 4) return null; var r = b.getBoundingClientRect(); if (r.width < 50) return null; var w = b.offsetWidth, hh = b.offsetHeight, k = Math.max(w / 1200, hh / 960); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: w, h: hh, r: parseFloat(getComputedStyle(b).borderRadius) || 32, f: P.fB * k, cx: r.left + r.width / 2 + (960 - 930) * k, cy: r.top + r.height / 2 + (540 - 540) * k }; }
+  function image(m) {
+    if (!o || !G) return; T0 = T0 || m; var w = o.clientWidth, hh = o.clientHeight, d = Math.min(devicePixelRatio || 1, w > 700 ? 1.5 : 2.5), t = (m - T0) / 1000;
+    if (c.width !== Math.round(w * d) || c.height !== Math.round(hh * d)) { c.width = Math.round(w * d); c.height = Math.round(hh * d); g.viewport(0, 0, c.width, c.height); }
+    if (!DM && app && t > .62) DM = m; if (!DM && t > 8) return fondu();
+    // On avance tout de suite, sans temps mort ; si l'application n'est pas prête, on continue de glisser très doucement.
+    var s = 1 - Math.pow(1 - Math.min(1, t / 1.5), 2.6), q = DM ? (m - DM) / 720 : 0; s = s * .93; if (DM) { s = s + (1 - s) * doucement(q * 1.15); }
+    var j = DM ? cible() : null; if (DM && !j) return fondu(); if (DM && !fini) { fini = 1; R.classList.add('pose', 'range'); R.classList.remove('film'); }
+    var e = doucement(q), pl = { x: w / 2, y: hh / 2, w: w, h: hh, r: 0, f: Math.max(w * P.part, hh * P.parh) , cx: w / 2, cy: hh * P.cy }, mi = function (a, b) { return a + (b - a) * e; }, k = function (n1) { return mi(pl[n1], j ? j[n1] : 0); };
+    if (!j) { e = 0; }
+    var rec = P.recul * s, lat = Math.sin(s * 3.14159) * .0 + (1 - s) * P.lat, C = [dr[0] * lat + dr[1] * rec, hau[0] * lat + hau[1] * rec, -(arr[0] * lat + arr[1] * rec)];
+    g.uniform2f(U('S'), c.width, c.height); g.uniform2f(U('W'), P.W, P.H); g.uniform1f(U('F'), P.f); g.uniform1f(U('M'), P.mx); g.uniform1f(U('t'), t); g.uniform1f(U('he'), P.haut);
+    g.uniform4f(U('V'), k('cx') * d, k('cy') * d, k('f') * d, rec); g.uniform4f(U('Q'), k('x') * d, k('y') * d, k('w') / 2 * d + (e < .01 ? 9 : 0), k('h') / 2 * d + (e < .01 ? 9 : 0)); g.uniform1f(U('rd'), k('r') * d); g.uniform3f(U('C'), C[0], C[1], C[2]); g.uniform3f(U('X'), dr[0], dr[1], dr[2]); g.uniform3f(U('Y'), hau[0], hau[1], hau[2]); g.uniform3f(U('N'), arr[0], arr[1], arr[2]);
+    g.uniform1f(U('op'), q > 1 ? Math.max(0, 1 - (q - 1) / .26) : 1); g.drawArrays(g.TRIANGLES, 0, 3); if (e > 0) o.style.background = 'none';
+    if (q > 1.28) { oter(); R.classList.remove('range'); return; } requestAnimationFrame(image);
+  }
 })();

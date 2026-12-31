@@ -1,5 +1,5 @@
 // L'image finale : halo de lumière autour de ce qui brille, contraste de cinéma, bords assombris, léger grain. S'éteint tout seul si l'appareil fatigue.
-import * as T from './trois.js?v=93';
+import * as T from './trois.js?v=94';
 const V = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 export function finition(R, o = {}) { const type = T.HalfFloatType, c = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), q = new T.Mesh(new T.PlaneGeometry(2, 2)), s = new T.Scene(); q.frustumCulled = false; s.add(q); let A = null, B = [], w = 0, h = 0, actif = 1; const M = (f, un) => new T.ShaderMaterial({ vertexShader: V, fragmentShader: f, uniforms: un, depthTest: false, depthWrite: false, toneMapped: false });
   const clair = M('varying vec2 u;uniform sampler2D t;uniform vec2 p;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 d=vec2(float(i&1),float(i>>1))-.5;vec3 k=min(texture2D(t,u+d*p*2.).rgb,vec3(12.));float l=max(k.r,max(k.g,k.b));c+=k*smoothstep(.85,1.7,l);}gl_FragColor=vec4(c*.25,1.);}', { t: { value: null }, p: { value: new T.Vector2() } });
