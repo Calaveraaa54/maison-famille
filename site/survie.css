@@ -101,3 +101,6 @@
 #srv .tP{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 58px);font:700 16px/1 var(--titre);min-height:44px;padding:0 14px;background:#140a1e99!important;border-radius:4px;pointer-events:auto}
 .tC{top:calc(max(12px,env(safe-area-inset-top)) + 112px)}
 @media(max-height:520px){.tC{top:12px}.tB{bottom:84px}.hO{top:calc(max(12px,env(safe-area-inset-top)) + 58px)}}
+/* Regarder une partie sans y jouer */
+.svDx{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(400px,100%)}.svDx .svk{width:100%;font-size:19px!important;padding-inline:8px!important}
+#srv[data-vu] :is(.hP,.hG,.hD,.svj,.hO){display:none!important}.svW{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:2px;padding:70px 16px max(22px,calc(env(safe-area-inset-bottom) + 10px));background:linear-gradient(#1b102600,#1b1026d9 62%);pointer-events:none}.svW>span{font-size:17px;opacity:.85}.svW>b{font:700 32px/1.1 var(--titre)}.svW>div{display:flex;align-items:center;gap:12px;margin-top:12px;pointer-events:auto}.svW .svk{width:auto;min-width:190px;min-height:58px}.svW .svr{flex:none}

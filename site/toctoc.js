@@ -1,4 +1,4 @@
-import { creerPages } from './toc-pages.js?v=90'; import { bonhomme } from './toc-logo.js?v=90';
+import { creerPages } from './toc-pages.js?v=91'; import { bonhomme } from './toc-logo.js?v=91';
 // Toc Toc : on fait défiler les maisons. Vers le bas, la suivante ; sur le côté, une question par page (toc-pages.js). Une maison déjà vue ne revient qu'à la toute fin, et il n'y a pas de fin.
 export function creerToc(O) {
   const { h, i, eu, nf, duree, haM, av, nomDe, moi, br, ecrire, toast, DP, site, baisse, secours, CO } = O, J = s => { try { return typeof s === 'string' ? JSON.parse(s) : s; } catch { return null; } };
