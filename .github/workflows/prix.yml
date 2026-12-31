@@ -1,0 +1,32 @@
+name: Prix des courses
+on:
+  schedule:
+    - cron: '23 4 3 * *'  # le 3 de chaque mois
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+concurrency: { group: prix, cancel-in-progress: false }
+jobs:
+  prix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Relire les relevés publics et mettre à jour les prix
+        run: |
+          pip install -q duckdb
+          python3 moteur/prix/calcul.py | tail -c 600
+          python3 moteur/prix/fusion.py
+          node --test moteur/courses.test.mjs
+      - name: Enregistrer et publier
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp site/courses/ingredients.json site/courses/enseignes.json /tmp/
+          git config user.name maison-famille; git config user.email maison@example.invalid
+          for essai in 1 2 3; do
+            git fetch -q --depth 1 origin main; git reset -q --hard FETCH_HEAD; cp /tmp/ingredients.json /tmp/enseignes.json site/courses/
+            git add site/courses; git diff --cached --quiet && exit 0
+            git commit -q -m 'Mise à jour des prix'; git push -q origin HEAD:main && break || sleep 20
+          done
+          gh workflow run publier.yml --ref main -R "$GITHUB_REPOSITORY"
