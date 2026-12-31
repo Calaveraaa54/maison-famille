@@ -1,0 +1,93 @@
+## https://polyhaven.com/robots.txt 200 # https://www.robotstxt.org/robotstxt.html
+
+# Everything here is CC0 and meant to be found - by search engines, by AI answer
+# engines, and by anything else that wants to point people at free assets.
+#
+# Looking for asset data or download links? The whole library is in our free public
+# API, which is far easier to work with than this site's HTML: https://api.polyhaven.com
+# See https://polyhaven.c
+## https://api.polyhaven.com/robots.txt 404 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /robots.txt
+Example script: https://polyhaven.com/our-api#example-script</pre>
+</body>
+</html>
+
+## https://ambientcg.com/robots.txt 200 User-agent: *
+Allow: /
+
+User-agent: *
+Disallow: /hx/
+
+Sitemap: https://ambientCG.com/sitemap.xml
+## https://kenney.nl/robots.txt 200 User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Amazonbot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+U
+## https://opengameart.org/robots.txt 200 #
+# robots.txt
+#
+# This file is to prevent the crawling and indexing of certain parts
+# of your site by web crawlers and spiders run by sites like Yahoo!
+# and Google. By telling these "robots" where not to go on your site,
+# you save bandwidth and server resources.
+#
+# This file will be ignored unless it is at the root of your host:
+# Used:    http://example.com/robots.txt
+# Ignored: http://examp
+## https://bigsoundbank.com/robots.txt 200 # Robots.txt optimisé pour bigsoundbank.com
+# Stratégie IA : les fichiers audio sont hors d'atteinte (Disallow: /UPLOAD/
+# s'applique à tous les robots, IA comprises). Le contenu des pages et la
+# boutique restent ouverts : on veut être trouvé, cité et visité.
+# Le détail de cette politique est expliqué aux IA dans /ai.txt (voir ai.php).
+# Dernière mise à jour: 2026-12-24
+#
+# AI assistants and scr
+models 522
+textures 879
+hdris 1088
+SON zombie | File:De-Zombie.ogg | CC BY-SA 3.0 | 16477 | https://upload.wikimedia.org/wikipedia/commons/7/75/De-Zombie.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:De-Zombies.ogg | CC BY-SA 3.0 | 21858 | https://upload.wikimedia.org/wikipedia/commons/d/d1/De-Zombies.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:Zombie moan.ogg | Public domain | 21554 | https://upload.wikimedia.org/wikipedia/commons/e/e0/Zombie_moan.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:Nl-zombies.ogg | CC BY-SA 3.0 | 15000 | https://upload.wikimedia.org/wikipedia/commons/f/f0/Nl-zombies.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:Zombie Chase (ISRC USUAN1100005).mp3 | CC BY 3.0 | 5847232 | https://upload.wikimedia.org/wikipedia/commons/3/30/Zombie_Chase_%28ISRC_USUAN1100005%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:Zombie Hoodoo (ISRC USUAN1100004).mp3 | CC BY 3.0 | 3581367 | https://upload.wikimedia.org/wikipedia/commons/1/17/Zombie_Hoodoo_%28ISRC_USUAN1100004%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:The Zombie Dandies - Halloween Again.ogg | CC BY 4.0 | 5062172 | https://upload.wikimedia.org/wikipedia/commons/2/2b/The_Zombie_Dandies_-_Halloween_Again.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:En-au-zombie out.ogg | CC BY-SA 4.0 | 18402 | https://upload.wikimedia.org/wikipedia/commons/c/c3/En-au-zombie_out.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:The Gaming Death Podcast Episode 80 Neo Zombie Musiocolypse (IA TheGamingDeathPodcastEpisode80NeoZombieMusiocolypse).mp3 | CC0 | 97318791 | https://upload.wikimedia.org/wikipedia/commons/6/69/The_Gaming_Death_Podcast_Episode_80_Neo_Zombie_Musiocolypse_%28IA_TheGamingDeathPodcastEpisode80NeoZombieMusiocolypse%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:TCLP 2010-12-01 The Zombie Apocalypse (IA Tclp2010-12-01TheZombieApocalypse).mp3 | CC BY-SA 3.0 us | 26870211 | https://upload.wikimedia.org/wikipedia/commons/c/c3/TCLP_2010-12-01_The_Zombie_Apocalypse_%28IA_Tclp2010-12-01TheZombieApocalypse%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:De-Zombie2.ogg | CC BY-SA 4.0 | 17668 | https://upload.wikimedia.org/wikipedia/commons/5/50/De-Zombie2.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:De-Philosophischer Zombie-article.ogg | CC BY-SA 4.0 | 13601195 | https://upload.wikimedia.org/wikipedia/commons/1/13/De-Philosophischer_Zombie-article.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:De-Zombie-Biene.ogg | CC BY-SA 4.0 | 20813 | https://upload.wikimedia.org/wikipedia/commons/0/06/De-Zombie-Biene.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:De-Zombie-Bienen.ogg | CC BY-SA 4.0 | 20410 | https://upload.wikimedia.org/wikipedia/commons/5/51/De-Zombie-Bienen.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:Nl-Zombie.ogg | CC BY-SA 3.0 | 20296 | https://upload.wikimedia.org/wikipedia/commons/9/94/Nl-Zombie.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:LL-Q1860 (eng)-Paul2520-zombie cell.wav | CC0 | 104724 | https://upload.wikimedia.org/wikipedia/commons/d/db/LL-Q1860_%28eng%29-Paul2520-zombie_cell.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:LL-Q1860 (eng)-Flame, not lame-zombie master.wav | CC0 | 155180 | https://upload.wikimedia.org/wikipedia/commons/2/2b/LL-Q1860_%28eng%29-Flame%2C_not_lame-zombie_master.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:Nl-zombie-economieën.ogg | CC0 | 21982 | https://upload.wikimedia.org/wikipedia/commons/f/f1/Nl-zombie-economie%C3%ABn.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:Zombie-Gutteral-Sounds.ogg | CC BY-SA 4.0 | 143409 | https://upload.wikimedia.org/wikipedia/commons/8/87/Zombie-Gutteral-Sounds.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+SON zombie | File:Nl-zombie-economie.ogg | CC0 | 22260 | https://upload.wikimedia.org/wikipedia/commons/c/c7/Nl-zombie-economie.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+dog bark growl https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Aaudio%20dog%20bark%20growl&prop=imageinfo&iiprop=url|size|extmetadata 429
+off key singing https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Aaudio%20off%20key%20singing&prop=imageinfo&iiprop=url|size|extmetadata 429
+plate breaking https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Aaudio%20plate%20breaking&prop=imageinfo&iiprop=url|size|extmetadata 429
+crowd cheering https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Aaudio%20crowd%20cheering&prop=imageinfo&iiprop=url|size|extmetadata 429
+shopping cart https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Aaudio%20shopping%20cart&prop=imageinfo&iiprop=url|size|extmetadata 429
+punch https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Aaudio%20punch&prop=imageinfo&iiprop=url|size|extmetadata 429
+coin https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=filetype%3Aaudio%20coin&prop=imageinfo&iiprop=url|size|extmetadata 429
