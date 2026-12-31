@@ -1,5 +1,5 @@
 // Boîte à outils commune aux jeux en 3D : formes arrondies, matières, personnages à la tête des joueurs, particules, sons.
-import * as T from './trois.js'; export { T };
+import * as T from './trois.js?v=67'; export { T };
 // Hasard partagé : la même graine donne la même carte à tout le monde.
 export const hasard = g => { let a = (g >>> 0) || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 export const borne = (v, a, b) => Math.max(a, Math.min(b, v)), mel = (a, b, k) => a + (b - a) * k, doux = (a, b, v, dt) => a + (b - a) * (1 - Math.exp(-v * dt));

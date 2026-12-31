@@ -26,3 +26,4 @@ Une partie des gestes : Quaternius (https://quaternius.com), CC0 1.0, domaine pu
 Sons : collection « game-sound-effects », enregistrements CC0 1.0 (Kenney et autres), domaine public.
 Matières, décors, armes et effets : fabriqués pour cette application.
 Emballages du supermarche (emballages.webp) : marques inventees, photos d aliments de Wikimedia Commons, deja utilisees dans le jeu de l imposteur.
+Musique et une partie des sons du jeu de survie : composes pour cette application avec les instruments FluidR3 GM (Frank Wen), convertis par le projet midi-js-soundfonts, licence Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/).
