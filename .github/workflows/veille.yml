@@ -8,7 +8,7 @@ concurrency: { group: veille, cancel-in-progress: false }
 jobs:
   veille:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 340
     environment: { name: github-pages, url: '${{ steps.site1.outputs.page_url || steps.site2.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
