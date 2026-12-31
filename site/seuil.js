@@ -1,11 +1,11 @@
 // Le seuil : une seule famille, un seul espace, quel que soit l'appareil. Sans la clé de la famille, on ne crée rien à côté : on se fait ouvrir.
 // Deux façons d'entrer sur un appareil neuf : un appareil déjà connecté répond « Oui, c'est lui », ou on colle le lien privé de la famille.
 // La clé ne circule jamais en clair : l'appareil neuf fabrique une paire de clés, et celui qui répond chiffre pour lui seul.
-import { slug } from './famille.js?v=70'; import { relais } from './relais.js?v=70';
-const NTFY = 'https://ntfy.sh', PORTE = 'maison-famille-calaveraaa54/porte-7k2q9x', REP = 'maison-famille-calaveraaa54/reponse-7k2q9x/', enc = new TextEncoder(), dec = new TextDecoder(), b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), oct = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
+import { slug } from './famille.js?v=71'; import { relais } from './relais.js?v=71'; import { facteur } from './alertes.js?v=71';
+const PORTE = 'maison-famille-calaveraaa54/porte-7k2q9x', REP = 'maison-famille-calaveraaa54/reponse-7k2q9x/', enc = new TextEncoder(), dec = new TextDecoder(), b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), oct = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, CODE = /^[\w-]{20,64}$/, numero = async k => { const x = await sha(enc.encode("numero|" + k)); return 10 + (x[0] * 256 + x[1]) % 90; }, sujet = async k => [...await sha(enc.encode('reponse|' + k))].slice(0, 16).map(x => x.toString(16).padStart(2, '0')).join('');
 const secret = async (pr, pub) => crypto.subtle.deriveKey({ name: 'ECDH', public: await crypto.subtle.importKey('raw', oct(pub), EC, false, []) }, pr, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-const publier = (topic, x) => fetch(NTFY + '/', { method: 'POST', body: JSON.stringify({ topic, message: JSON.stringify(x) }) }).then(r => r.ok).catch(() => false), J = s => { try { return JSON.parse(s); } catch { return null; } };
+const publier = (topic, x) => facteur({ topic, message: JSON.stringify(x) }).then(() => true, () => false), J = s => { try { return JSON.parse(s); } catch { return null; } };
 export const valide = c => CODE.test(c || '');
 // ---- L'appareil neuf frappe à la porte ----
 export async function frapper(nom, suite) { const p = await crypto.subtle.generateKey(EC, false, ['deriveKey']), k = b64(await crypto.subtle.exportKey('raw', p.publicKey)), n = await numero(k), id = await sujet(k), t0 = Date.now(), demande = JSON.stringify({ n: nom.slice(0, 24), k, t: t0 }); let fini = 0, R = null, bat = 0;
