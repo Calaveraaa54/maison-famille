@@ -11,10 +11,13 @@ const poser = (chemin, val) => { const p = chemin.split('/').filter(Boolean); if
 const adresse = c => `${famille.base}/familles/${famille.code}/${c}.json`;
 const garder = () => ecrireL('arbre', famille.arbre);
 
+// La clé est aussi rangée hors du stockage habituel : certains téléphones vident l'un et pas l'autre, et l'icône épinglée peut la retrouver là.
+async function reserve(c) { try { const b = await caches.open('famille-cle'), u = new URL('cle-locale', location.href.split('#')[0]).href; if (c) { await b.put(u, new Response(c)); navigator.storage?.persist?.().catch(() => { }); return c; } const r = await b.match(u), t = r ? await r.text() : ''; return /^[\w-]{20,64}$/.test(t) ? t : ''; } catch { return ''; } }
+export function rejoindre(code, nom) { ecrireL('code', code); ecrireL('arbre', {}); ecrireL('attente', []); try { localStorage.removeItem('moi'); sessionStorage.setItem('prenom', nom || ''); } catch { } reserve(code).finally(() => { const u = new URL(location.href); u.searchParams.set('r', Date.now().toString(36)); u.hash = 'f=' + code; location.replace(u.href); }); }
 export async function demarrer(ecoute) {
   famille.ecoute = ecoute; famille.arbre = lireL('arbre', {});
   try { famille.base = (await (await fetch('famille.json', { cache: 'no-cache' })).json()).base.replace(/\/$/, ''); } catch { }
-  const f = params().get('f'); if (f && /^[\w-]{20,64}$/.test(f)) ecrireL('code', f); famille.code = lireL('code', '');
+  const f = params().get('f'); if (f && /^[\w-]{20,64}$/.test(f)) ecrireL('code', f); famille.code = lireL('code', ''); if (!famille.code) { const c = await reserve(); if (c) { ecrireL('code', c); famille.code = c; } } else reserve(famille.code);
   famille.partage = !!(famille.base && famille.code); if (!famille.partage) return;
   // Appareil qui connaît déjà la famille : affichage immédiat, le direct arrive ensuite. Premier passage : 5 s au plus.
   await new Promise(fin => {
