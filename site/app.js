@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=65';
-import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=65'; import * as FT from './famille.js?v=65';
-import { melanger, surLbc } from './melange.js?v=65';
-import { monter as monterCiel } from './vueciel.js?v=65';
-import { rever, embleme } from './songe.js?v=65';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=65';
-import { creerJeu } from './jeu.js?v=65';
-import { GUIDE, MANUEL } from './textes.js?v=65';
-import * as AL from './alertes.js?v=65';
-import * as HU from './humour.js?v=65';
-import * as LB from './lbc.js?v=65'; import * as LX from './lieux.js?v=65';
-import * as IN from './infos.js?v=65'; import { creerCourses } from './courses.js?v=65'; import { pasMaison } from './genre.js?v=65';
-import * as CM from './comparer.js?v=65'; import { poserEmojis } from './emojis.js?v=65'; poserEmojis(); import { creerVite } from './vite.js?v=65'; import { creerPatate, aimants } from './patate.js?v=65'; import { creerExcuse } from './excuse.js?v=65'; import * as SE from './seuil.js?v=65'; import { creerArcade } from './arcade.js?v=65'; import { creerSurvie } from './survie.js?v=65'; import { creerBulle } from './bulle.js?v=65'; import * as CLE from './cle.js?v=65'; import { creerInvitations } from './inviter.js?v=65'; import { tirer } from './tirer.js?v=65'; import * as RX from './reactions.js?v=65'; import * as FL from './filtres.js?v=65'; import { affinerFrais } from './frais.js?v=65';
+import { analyser } from './analyse.mjs?v=66';
+import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=66'; import * as FT from './famille.js?v=66';
+import { melanger, surLbc } from './melange.js?v=66';
+import { monter as monterCiel } from './vueciel.js?v=66';
+import { rever, embleme } from './songe.js?v=66';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=66';
+import { creerJeu } from './jeu.js?v=66';
+import { GUIDE, MANUEL } from './textes.js?v=66';
+import * as AL from './alertes.js?v=66';
+import * as HU from './humour.js?v=66';
+import * as LB from './lbc.js?v=66'; import * as LX from './lieux.js?v=66';
+import * as IN from './infos.js?v=66'; import { creerCourses } from './courses.js?v=66'; import { pasMaison } from './genre.js?v=66';
+import * as CM from './comparer.js?v=66'; import { poserEmojis } from './emojis.js?v=66'; poserEmojis(); import { creerVite } from './vite.js?v=66'; import { creerPatate, aimants } from './patate.js?v=66'; import { creerExcuse } from './excuse.js?v=66'; import * as SE from './seuil.js?v=66'; import { creerArcade } from './arcade.js?v=66'; import { creerSurvie } from './survie.js?v=66'; import { creerBulle } from './bulle.js?v=66'; import * as CLE from './cle.js?v=66'; import { creerInvitations } from './inviter.js?v=66'; import { tirer } from './tirer.js?v=66'; import * as RX from './reactions.js?v=66'; import * as FL from './filtres.js?v=66'; import { affinerFrais } from './frais.js?v=66';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -650,7 +650,7 @@ const met = n => `${n.toLocaleString('fr-FR')} m`, plu = (n, a) => `${n} ${a}${n
   { k: 'cavale', n: 'Poulet en cavale', titre: 'Poulet<br>en cavale', phrase: 'Tout le restaurant te court après. Laisse-les plonger, et ne sois plus là.', court: 'Une poule, tout un restaurant', unite: n => plu(n, 'point'), depart: 'Cours !', fond: '#5f8f3f', haut: .19, gestes: ['touche'], main: 'glisse', apres: 2300, regle: ['Glisse pour courir, touche pour t\'envoler', 'Un cercle rouge ? Il va plonger : esquive, ou passe au-dessus. Plus tu les fais tomber, plus tes points se multiplient. Le piment te rend invincible.'] },
   { k: 'caddie', n: 'Caddie infernal', titre: 'Caddie<br>infernal', phrase: 'Un caddie sans freins, un magasin sans fin, et toi accroché derrière.', court: 'Un supermarché, zéro frein', unite: met, depart: 'Roule !', fond: '#1b3fd0', haut: .37, gestes: ['gauche', 'droite', 'haut', 'bas'], main: 'glisse', regle: ['Glisse le doigt', 'Flèches jaunes au sol : saute, vers le haut. Flèches bleues : baisse-toi, vers le bas. Plus grand que toi, un client, ou allée rouge : change d\'allée. Sur les congélateurs, tu peux rouler.'] },
   { k: 'pizza', n: 'La dernière part', titre: 'La dernière<br>part', phrase: 'Tout le monde sur la même pizza. Il n\'y en aura pas pour tout le monde.', court: 'Pousse les autres de la pizza', unite: n => plu(n, 'point'), depart: 'Vise !', fond: '#ff9a3d', gestes: [], main: 'vise', apres: 1900, regle: ['Tire, puis lâche', 'Comme un lance-pierre : tire en arrière pour viser, lâche pour foncer. Tout le monde part en même temps, et la pizza perd ses parts.'] },
-  { k: 'pile', n: 'Haute vaisselle', titre: 'Haute<br>vaisselle', phrase: 'Empile les assiettes sur sa tête, de la cuisine jusqu\'à la Lune. Ce qui dépasse casse.', court: 'Empile jusqu\'à la Lune', unite: n => plu(n, 'assiette'), depart: 'Empile !', fond: '#1d3f8f', gestes: ['touche'], main: 'touche', apres: 3600, regle: ['Touche pour poser', 'L\'assiette passe au-dessus de la pile : touche quand elle est bien au milieu. Ce qui dépasse casse.'] },
+  { k: 'pile', n: 'Haute vaisselle', titre: 'Haute<br>vaisselle', phrase: 'Empile toute la porcelaine du restaurant sur un seul plateau, de la terrasse jusqu\'à la Lune.', court: 'Empile jusqu\'à la Lune', unite: n => plu(n, 'assiette'), depart: 'Empile !', fond: '#1d3f8f', gestes: ['touche'], main: 'touche', apres: 3600, regle: ['Touche pour poser', 'L\'assiette passe au-dessus de la pile : touche quand elle est bien au milieu. Ce qui dépasse casse.'] },
   { k: 'teint', n: 'Ton sur ton', titre: 'Ton<br>sur ton', phrase: 'Une couleur s\'affiche. Tu as quinze secondes pour trouver la même chez toi, et la prendre en photo.', court: 'La chasse aux couleurs', unite: n => plu(n, 'point'), depart: 'Ouvre l\'œil !', fond: '#4f8c3c', gestes: [], main: 'vise', apres: 250, regle: ['Trouve la même', 'Le caméléon change de couleur. Cours dans la maison, vise n\'importe quoi de cette couleur, remplis le petit rond et déclenche. Le plus proche gagne la manche. Il y en a cinq.'] }
 ].map(J => ({ k: J.k, n: J.n, o: creerArcade({ ...OJ, couleur: teinte, photo: avImg, tracer: (id, x) => FT.tracer(id, x), trait: id => { const v = br('msgs', id); return typeof v === 'string' ? v : null; }, ecrire: (id, x) => ecrire('msgs/' + id, x), rafraichir: () => { if (onglet === 'jeux') pageJeux(); } }, J) }));
 ARC.unshift({ k: 'survie', n: 'La nuit des relous', o: creerSurvie({ ...OJ, couleur: teinte, tracer: (id, x) => FT.tracer(id, x), trait: id => { const v = br('msgs', id); return typeof v === 'string' ? v : null; }, cles: p => Object.keys(br('msgs')).filter(k => k.startsWith(p)), ecrire: (id, x) => ecrire('msgs/' + id, x), privees: k => HU.actif() ? HU.privees(k, '')[1] : [], rafraichir: () => { if (onglet === 'jeux') pageJeux(); else BUL?.maj(); } }) });

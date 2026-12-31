@@ -3,6 +3,7 @@ import * as T from './trois.js'; import * as K from './kit.js';
 const V = new URL(import.meta.url).searchParams.get('v') || '', PI = Math.PI, M = (c, r = .5, m = 0) => K.mat(c, r, m);
 const charge = (u, m) => new T.TextureLoader().loadAsync(`${u}?v=${V}`).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; });
 export const EMB = await charge('jeux/m/emballages.webp');
+export const fumee = await charge('jeux/m/fumee.webp');
 // ---- Les produits : 0 à 15 des boîtes, 16 à 23 des conserves, 24 à 27 des bouteilles, 28 à 31 des bocaux ----
 const caseUV = (g, i) => { const u = g.attributes.uv, x = i % 8, y = i >> 3; for (let k = 0; k < u.count; k++) u.setXY(k, (u.getX(k) * .992 + .004 + x) / 8, (u.getY(k) * .992 + .004 + 3 - y) / 4); return g; };
 const boiteG = (() => { const g = new T.BoxGeometry(.36, .5, .16), u = g.attributes.uv; for (let k = 0; k < 24; k++) { const f = k >> 2; if (f < 2) u.setX(k, .01 + u.getX(k) * .05); else if (f < 4) u.setXY(k, .02 + u.getX(k) * .9, .965 + u.getY(k) * .02); } return g; })();
