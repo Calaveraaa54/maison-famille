@@ -1,4 +1,5 @@
 {
+  "minutes": 85,
   "criteres": {
     "prixMax": 150000,
     "travauxMax": 60000,
@@ -8,16 +9,56 @@
     "terrainMin": 1500,
     "terrainElimine": 800,
     "chambresMin": 4,
-    "trajetMax": 260,
+    "trajetMax": 270,
     "seuilPepite": 80,
     "seuilEtudier": 65
   },
   "foyers": [
-    { "id": "A", "nom": "Ris-Orangis (91)", "lat": 48.6537, "lon": 2.4161 },
-    { "id": "B", "nom": "Paulhan (34)", "lat": 43.538, "lon": 3.457 },
-    { "id": "C", "nom": "Lombers (81)", "lat": 43.817, "lon": 2.1457 }
+    {
+      "id": "A",
+      "nom": "Ris-Orangis (91)",
+      "lat": 48.6537,
+      "lon": 2.4161
+    },
+    {
+      "id": "B",
+      "nom": "Paulhan (34)",
+      "lat": 43.538,
+      "lon": 3.457
+    },
+    {
+      "id": "C",
+      "nom": "Lombers (81)",
+      "lat": 43.817,
+      "lon": 2.1457
+    }
   ],
-  "zoneFavorite": { "nord": 46.28, "sud": 45.32, "ouest": 2.45, "est": 3.72 },
-  "departements": ["03", "63", "23", "15", "19", "87", "43"],
-  "departementsVoisins": ["18", "36", "42", "48", "58", "71", "46", "16", "24", "86"]
+  "zoneFavorite": {
+    "nord": 46.28,
+    "sud": 45.32,
+    "ouest": 2.45,
+    "est": 3.72
+  },
+  "departements": [
+    "63",
+    "03",
+    "23",
+    "19",
+    "42",
+    "43",
+    "87",
+    "15"
+  ],
+  "departementsVoisins": [
+    "18",
+    "36",
+    "48",
+    "58",
+    "71",
+    "46",
+    "16",
+    "24",
+    "86",
+    "12"
+  ]
 }

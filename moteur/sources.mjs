@@ -3,7 +3,7 @@ const DEP = {
   '03': { s: 'allier', c21: 'd-03_allier' }, '63': { s: 'puy-de-dome', c21: 'd-63_puy_de_dome' },
   '23': { s: 'creuse', c21: 'd-23_creuse' }, '15': { s: 'cantal', c21: 'd-15_cantal' },
   '19': { s: 'correze', c21: 'd-19_correze' }, '87': { s: 'haute-vienne', c21: 'd-87_haute_vienne' },
-  '43': { s: 'haute-loire', c21: 'd-43_haute_loire' }
+  '43': { s: 'haute-loire', c21: 'd-43_haute_loire' }, '42': { s: 'loire', c21: 'd-42_loire' }
 };
 // « Fais-moi rêver » : le même moteur, dans d'autres départements, avec les sources lisibles partout.
 const LOIN = { '08': 'ardennes', '12': 'aveyron', '16': 'charente', '22': 'cotes-d-armor', '24': 'dordogne', '29': 'finistere', '32': 'gers', '36': 'indre', '50': 'manche', '52': 'haute-marne', '53': 'mayenne', '55': 'meuse', '56': 'morbihan', '58': 'nievre', '61': 'orne', '65': 'hautes-pyrenees', '70': 'haute-saone', '71': 'saone-et-loire', '72': 'sarthe', '79': 'deux-sevres', '86': 'vienne', '88': 'vosges', '89': 'yonne' };
@@ -48,8 +48,12 @@ export function sources(deps) {
     { ...lbi('actice', 'Actice Immobilier', 'https://www.immobilier-vichy.fr', 'Vichy'), commune: /\/vente\/\d+-[^/]+\/\d+-([^/]+)\//, re: /\/vente\/\d+-[^/]+\/\d+-[^/]+\/[^/]+\/\d+-(?:maison|propriete|villa|ferme|longere)/ }
   );
   // Orpi publie toutes ses maisons par département, agences locales comprises. Les Clefs de chez moi rassemble des centaines de petites agences, commune par commune.
-  const ORPI = { '03': 'allier', '63': 'puy-de-dome', '23': 'la-creuse-et-gueret', '15': 'cantal', '19': 'correze', '87': 'haute-vienne', '43': 'haute-loire' };
+  const ORPI = { '03': 'allier', '63': 'puy-de-dome', '23': 'la-creuse-et-gueret', '15': 'cantal', '19': 'correze', '87': 'haute-vienne', '43': 'haute-loire', '42': 'loire' };
   for (const d of deps) if (DEP[d]) {
+    // Réseaux et franchises lus par département. Leur règlement pour les robots est vérifié à chaque passage.
+    for (const [id, nom, site] of [['capi', 'Capifrance', 'https://www.capifrance.fr'], ['optim', 'OptimHome', 'https://www.optimhome.com']]) L.push({ id: id + '-' + d, nom, type: 'réseau', dep: d, pages: n => `${site}/fr/immobilier/vente/maison/${DEP[d].s}${n > 1 ? '?page=' + n : ''}`, re: /\/fr\/immobilier\/vente\/maison\/[^/]+\/[^/]+\/\d+$/, maxPages: 15, prixListe: false, commune: /\/vente\/maison\/([^/]+)\// });
+    L.push({ id: 'guyhoquet-' + d, nom: 'Guy Hoquet', type: 'réseau', dep: d, pages: () => `https://www.guy-hoquet.com/achat-immobilier/${DEP[d].s}/maison-vendre`, re: /\/achat-vente\/maison-\d+-pieces?-[^/]+-\d{5}-/, maxPages: 1, prixListe: false, commune: /\/maison-\d+-pieces?-(.+-\d{5})-/ });
+    L.push({ id: 'ladresse-' + d, nom: "L'Adresse", type: 'réseau', dep: d, pages: n => `https://www.ladresse.com/recherche/achat/maison/${DEP[d].s}-${d}${n > 1 ? '?page=' + n : ''}`, re: /\/annonce\/achat\/maison\/[^/]+-\d{5}\/\d+$/, maxPages: 6, prixListe: false, commune: /\/achat\/maison\/([^/]+-\d{5})\// });
     L.push({ id: 'orpidep-' + d, nom: 'Orpi', type: 'réseau', dep: d, pages: n => `https://www.orpi.com/annonces-immobilieres-${ORPI[d]}/vente-maison/${n > 1 ? '?page=' + n : ''}`, re: /annonce-vente-maison/, maxPages: 30, prixListe: false, commune: /-t\d+-(.+-\d{5})-/ });
     L.push({ id: 'clefs-' + d, nom: 'Les Clefs de chez moi', type: 'portail', dep: d, pages: () => `https://www.lesclefsdechezmoi.fr/achat-immobilier/${DEP[d].s}/`, re: new RegExp(`/achat-immobilier/${DEP[d].s}/[^/]+/maisons/maison-[^/]+-\\d+\\.html$`), maxPages: 1, communes: new RegExp(`/achat-immobilier/${DEP[d].s}/[^/]+/maisons/$`), commune: /\/achat-immobilier\/[^/]+\/([^/]+)\/maisons\// });
   }
