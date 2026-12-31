@@ -18,3 +18,9 @@ body:is([data-page=accueil],[data-page=jeux]) header{background:none!important;b
 @media(prefers-reduced-motion:reduce){.amb,#v-accueil .vv .pl,#v-jeux .gim{animation:none}}
 #v-accueil .ap>.vv{inset:0;display:block;text-shadow:none}#v-accueil .hhb{margin-top:clamp(2px,1.2dvh,22px)}
 @media(min-width:900px){#v-jeux{display:grid;grid-template-columns:minmax(380px,460px) 1fr;column-gap:26px;align-items:start}#v-jeux .tete{grid-column:1/-1}.gune{grid-column:1;grid-row:2/6;height:min(74dvh,640px);position:sticky;top:84px;margin:0}.gune b{font-size:58px}#v-jeux>:is(.gjt,.gj){grid-column:2}#v-jeux .gjt{margin-top:0}#v-jeux .gj{margin-bottom:26px}}
+
+@media(min-width:900px) and (max-width:1240px){#v-jeux{grid-template-columns:minmax(330px,40%) 1fr}#v-jeux .gj{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px}#v-jeux .gj .g0{grid-column:auto!important;height:auto!important;aspect-ratio:1.18!important}}
+
+/* Jamais de page noire : une image de la maison qui respire, le temps que tout arrive */
+html{background:#3a2530 linear-gradient(#5a3550,#c4694a 60%,#3a241c) fixed}#ouv.att>div{background-position:32% 60%;animation:att 9s ease-in-out infinite alternate!important}@keyframes att{0%{transform:scale(1.04)}100%{transform:scale(1.16) translate(-1.5%,1%)}}
+.atj{position:absolute;inset:0;overflow:hidden;background:#33202a}.atj img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;animation:att 7s ease-in-out infinite alternate}.atj::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff0 42%,#ffffff2e 50%,#fff0 58%) 0/280% 100%;animation:atl 1.7s linear infinite}@keyframes atl{0%{background-position:130% 0}100%{background-position:-40% 0}}
