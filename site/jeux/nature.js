@@ -1,5 +1,5 @@
 // La nature des circuits : ciel, feuillages, herbe, sols. Les feuilles sont de vraies petites feuilles découpées, l'herbe ondule, la terre a du grain et du relief.
-import * as K from './kit.js?v=138';
+import * as K from './kit.js?v=139';
 const { T } = K, PI = Math.PI, IMG = {}, V0 = new URL(import.meta.url).searchParams.get('v') || '';
 export const image = n => IMG[n] ||= new Promise((ok, ko) => { const i = new Image(); i.onload = () => { IMG[n] = i; ok(i); }; i.onerror = () => { delete IMG[n]; ko(new Error(n)); }; i.src = n.includes('/') ? n : `jeux/k/t/${n}.webp?v=${V0}`; });
 const TX = {}; const tex = (n, coul) => TX[n] ||= (() => { const t = new T.Texture(IMG[n]); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; t.minFilter = T.LinearMipmapLinearFilter; if (coul) t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; return t; })();

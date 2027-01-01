@@ -1,7 +1,7 @@
 // Ton sur ton : une couleur remplit l'écran, on cherche la même chez soi et on la prend en photo. Le plus proche gagne la manche.
 // L'écran est une peinture vivante, teinte de la couleur demandée ; la caméra est une fenêtre posée dedans, et la pastille coupée en deux compare en direct.
 // La mesure se fait dans le téléphone (couleur.js), sans aucun service extérieur.
-import { rvb, hex, lab, deLab, ecart, note, dominante, COULEURS, nommer, tirage } from './couleur.js?v=138';
+import { rvb, hex, lab, deLab, ecart, note, dominante, COULEURS, nommer, tirage } from './couleur.js?v=139';
 let X, T, K, t, mat, el, parti, t0, man = -1, phase = '', tir = [], res = {}, tot = 0, dernS, photo, dit = {}, finie, G = {}, tv, pl, vague = 0, vagueV = 0, multi = 1, multiV = 1, teA, teB, cA, cB, demo;
 const REV = 3.5, CH = 25, h = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), maj = s => s[0].toUpperCase() + s.slice(1), encre = c => lab(rvb(c))[0] > 69 ? '#16161d' : '#ffffff', qs = s => el?.querySelector(s), qa = s => [...(el?.querySelectorAll(s) || [])], pct = n => Math.round(n);
 // ---- La caméra : ouverte une fois, gardée pour toutes les manches, coupée dès qu'on quitte le jeu. ----
