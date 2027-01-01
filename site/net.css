@@ -47,3 +47,7 @@ body:not([data-page]){background:none!important}
 .cipr{display:flex;gap:10px;align-items:flex-start;margin:0;padding:13px 15px;border-radius:18px;background:var(--gris);line-height:1.5}.cipr small{display:block;color:var(--doux)}.cipr svg{margin-top:3px}#ploin{margin-top:18px}#ploin:empty{display:none}
 .vlr.gau{transform:translate(calc(-100% + 5px),-50%);flex-direction:row-reverse}.vlr.chz.gau{padding:5px 7px 5px 11px}
 .leaflet-container img.leaflet-tile{width:256.6px!important;height:256.6px!important}
+
+/* Emblèmes : un trait fin sur la photo, une pastille d'émail dans l'en-tête */
+#v-accueil .vt .embt{padding:0;background:none;border-radius:0;display:block;width:38px;height:38px;margin-bottom:4px;color:#fff;filter:drop-shadow(0 1px 5px #0008)}.embs{display:block;width:100%;height:100%}.embs .pl{fill:currentColor;stroke:none}.embs .lum{stroke:#ffcf87}#v-accueil .ap.a1 .embt{width:44px;height:44px}
+.embp{position:relative;display:grid;place-items:center;flex:none;width:46px;height:46px;padding:7px;border-radius:15px;color:#fdf6e8;background:radial-gradient(120% 110% at 28% 8%,#3d8a7c,#175048 58%,#0c332e);box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 1px 0 #ffffff59,0 4px 14px #0006}.embp .lum{fill:#ffc56b;stroke:#ffe2ac}.embp.lue .lum{animation:lueur 1.1s ease-out}@keyframes lueur{30%{filter:drop-shadow(0 0 7px #ffc56b) brightness(1.35)}}

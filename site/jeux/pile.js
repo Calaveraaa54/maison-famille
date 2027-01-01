@@ -1,5 +1,5 @@
 // Haute vaisselle : une nature morte qui monte jusqu'à la Lune. Vraie porcelaine calculée en studio, empilée à la main, dessinée à plat.
-import * as SO from './sons.js?v=119';
+import * as SO from './sons.js?v=120';
 export const plat = 1; // ce jeu se dessine sur sa propre toile, sans moteur 3D
 const V = new URL(import.meta.url).searchParams.get('v') || '', PI = Math.PI, al = Math.random, bor = (x, a, b) => x < a ? a : x > b ? b : x, mel = (a, b, t) => a + (b - a) * t, vers = (a, b, v, dt) => a + (b - a) * (1 - Math.exp(-v * dt)), SIN = Math.sin(13 * PI / 180), COS = Math.cos(13 * PI / 180);
 const FORMES = [['plate', .30], ['creuse', .39], ['bol', .60], ['plat', .25], ['feston', .34]], MOTIFS = ['delft', 'or', 'basque', 'jardin', 'gres'], POIDS = [0, 0, 0, 1, 1, 2, 3, 3, 4, 4], R0 = 1, NID = .80; // NID : une assiette se niche un peu dans celle du dessous

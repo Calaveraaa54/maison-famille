@@ -1,5 +1,5 @@
 // Affichage de la vue du ciel dans une fiche : maison entourée, terrain éclairé, distance au voisin, et placement à la main par la famille.
-import * as C from './ciel.js?v=119'; import { poserVilles, autourDe } from './villes.js?v=119';
+import * as C from './ciel.js?v=120'; import { poserVilles, autourDe } from './villes.js?v=120';
 const W = (l, f) => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/${f}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
 const nf = n => Math.round(n).toLocaleString('fr-FR'), h = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), LL = g => (g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates]).map(R => R.map(A => A.map(p => [p[1], p[0]])));
 const ha = n => n >= 1e4 ? (n / 1e4).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' ha' : nf(n) + ' m²';
