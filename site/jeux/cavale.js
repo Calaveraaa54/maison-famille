@@ -1,6 +1,6 @@
 // Poulet en cavale : un petit film en pâte à modeler. Une poule, un village, et tout un restaurant à ses trousses.
 // On court avec le doigt, on touche pour s'envoler. Les poursuivants plongent : il faut les laisser plonger, puis ne plus être là.
-import * as SO from './sons.js?v=112'; import { hasard } from './kit.js?v=112';
+import * as SO from './sons.js?v=113'; import { hasard } from './kit.js?v=113';
 export const plat = 1; const V0 = new URL(import.meta.url).searchParams.get('v') || '', BORD = 23.5;
 const PI = Math.PI, al = Math.random, bor = (x, a, b) => x < a ? a : x > b ? b : x, mel = (a, b, k) => a + (b - a) * k, ecart = (a, b) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return d; };
 const POULES = ['poule', 'coq', 'oie', 'rousse'];
