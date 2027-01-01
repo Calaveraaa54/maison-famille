@@ -1,6 +1,6 @@
 // Notifications sur le téléphone : gratuites, sans compte ni application à installer.
 // Notre propre facteur (un petit programme gratuit, dans le compte Google de la famille) porte des messages déjà chiffrés : seule la famille a la clé.
-import { famille as F, ecrire } from './famille.js?v=101';
+import { famille as F, ecrire } from './famille.js?v=102';
 export const FACTEUR = 'https://script.google.com/macros/s/AKfycbxBnRNTX2CBYoeA_7g1Qk4tC7oX60E1-VY6VfqfbGhs0FLddKhppf4oiE0eh6fIPhqRnA/exec';
 const CLE_PUB = 'BKTJ8EWOhhbB-Soi1424jAC6QR7ZNCnTi9FrAJARQ-X7jMtUJMawAzOCW2Zj1f0HCKUed4uxZb9z2xtwG3jYtf8';
 // Le facteur répond toujours en clair ce qui s'est passé. Trois essais : un réseau de téléphone hésite souvent.
@@ -54,3 +54,7 @@ async function poster(topic, o) { try { const x = await facteur({ topic, message
 // À chaque personne qui a choisi cette sorte d'alerte, et à elle seulement.
 export async function prevenirLes(qui, cat, o) { if (!F.partage) return; const ts = o.s ? String(o.s).slice(0, 80) : 'maison'; await Promise.all(qui.filter(k => accepte(k, cat)).map(async k => poster(await sujet(k), { t: String(o.t).slice(0, 80), c: String(o.c || '').slice(0, 220), u: o.u || '', s: ts }))); }
 export const essai = moi => sujet(moi).then(x => poster(x, { t: 'Tout fonctionne', c: 'Les alertes de la famille arriveront ici.', u: '', s: 'essai' }));
+// Un rappel à l'heure dite, même application fermée : le facteur garde le message, chiffré, et le dépose le moment venu. Chaque personne reçoit le sien.
+export async function plusTard(qui, cat, id, t, o) { if (!F.partage) return false; let ok = 0; await Promise.all(qui.filter(k => accepteR(k, cat)).map(async k => { try { const x = await facteur({ a: 'plus-tard', id: `${id}-${k}`.slice(0, 60), t, pour: await sujet(k), mot: await chiffrer({ t: String(o.t).slice(0, 80), c: String(o.c || '').slice(0, 220), u: o.u || '', s: String(o.s || id).slice(0, 80) }) }); ok += !!x.ok; } catch { } })); return ok > 0; }
+const accepteR = (k, c) => { const x = F.arbre.cache?.[k] || {}; return !!(x[V2] ? x['al-' + c] : x['al-' + (ANCIEN[c] || c)]); };
+export const oublierPlusTard = (qui, id) => Promise.all(qui.map(k => facteur({ a: 'oublie', id: `${id}-${k}`.slice(0, 60) }).catch(() => 0)));

@@ -39,3 +39,6 @@ toc/france3.webp et vues aériennes de Toc Toc : BD ORTHO, IGN, licence ouverte 
 Itinéraires de Toc Toc : OSRM, données OpenStreetMap (ODbL)
 
 Ouverture et accueil (v98) : maison et lac modelises pour le projet ; lama et agneau comme plus haut ; brebis et agneau qui broutent : « Grazing sheep in CERN 06 », Peacearth, Wikimedia Commons, CC BY-SA 4.0, detoures et integres. Les images jeux/m/lac3-*, gite2-*, decor3-* sont partagees sous CC BY-SA 4.0. Petits aliments des documents : Fluent Emoji, Microsoft, MIT.
+
+Courses, la table et l'assiette (plats/) : rendu fait pour l'application. Bois d'après « woodAlbedo », BabylonJS Assets, CC BY 4.0. Coupelle d'olives : « Iridescent Dish with Olives », Eric Chadwick, Wayfair LLC, CC BY 4.0. Tasse : Poly Haven et Eric Chadwick, CC0. Lumière : « apartment », Poly Haven, CC0 (pmndrs/assets).
+Photos des plats : Unsplash, auteur cité sous chaque recette ; le plat est présenté dans l'assiette de la maison.
