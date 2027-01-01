@@ -43,6 +43,11 @@ jobs:
           node moteur/veille.mjs --hors-ligne
       - name: Enregistrer l'historique
         run: bash moteur/enregistrer.sh
+      - name: Une application pas encore contrôlée ne part jamais avec les annonces
+        run: |
+          V=$(curl -s "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/version.json?$RANDOM" | tr -dc 0-9); N=$(tr -dc 0-9 < site/version.json); echo "en ligne $V, ici $N"
+          [ "$V" = "$N" ] && exit 0
+          npm i --no-save --silent playwright@latest && npx playwright install --with-deps webkit > /dev/null && node moteur/safari.mjs && node moteur/epreuve.mjs 2; rm -rf node_modules
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: site1

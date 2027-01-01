@@ -1,0 +1,8 @@
+// « Plus loin » : les départements autour de la zone, pour qui accepte plus de 4 h 50 de route. Même moteur, mêmes règles, dossier de travail à part.
+// node moteur/large.mjs preparer → dossier large/ ; puis (dans large/, LARGE=1) node ../moteur/veille.mjs ; puis node moteur/large.mjs choisir → site/loin/
+import fs from 'node:fs'; const lire = f => JSON.parse(fs.readFileSync(f, 'utf8')), ROUTE = 390;
+export const choisir = L => L.filter(x => x.avis !== 'ecartee' && x.trajets?.length && Math.max(...x.trajets) <= ROUTE);
+if (process.argv[2] === 'preparer') { const c = lire('config.json'); fs.mkdirSync('large/donnees', { recursive: true }); fs.mkdirSync('large/site/data', { recursive: true }); c.departements = c.departementsVoisins; c.departementsVoisins = []; c.criteres.trajetMax = ROUTE; c.large = true; fs.writeFileSync('large/config.json', JSON.stringify(c)); }
+if (process.argv[2] === 'choisir') { const D = lire('large/site/data/annonces.json'), L = choisir(D.annonces); if (L.length < 20) { console.error('ARRÊT : trop peu de maisons, on garde les précédentes.', L.length); process.exit(0); }
+  fs.rmSync('site/loin', { recursive: true, force: true }); fs.mkdirSync('site/loin/f', { recursive: true }); const S = new Set(L.map(x => x.id)), P = {}; for (const f of fs.readdirSync('large/site/data/f')) for (const [id, x] of Object.entries(lire('large/site/data/f/' + f))) if (S.has(id)) (P[id.slice(0, 2)] ??= {})[id] = x;
+  for (const k in P) fs.writeFileSync(`site/loin/f/${k}.json`, JSON.stringify(P[k])); fs.writeFileSync('site/loin/annonces.json', JSON.stringify({ maj: D.maj, annonces: L })); const N = {}; for (const x of L) N[x.dep] = (N[x.dep] || 0) + 1; console.log('Maisons plus loin :', L.length, N); }

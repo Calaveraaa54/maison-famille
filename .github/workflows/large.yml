@@ -1,0 +1,33 @@
+name: Plus loin
+on:
+  schedule:
+    - cron: '23 3 * * *'  # une fois par jour
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+concurrency: { group: large, cancel-in-progress: false }
+jobs:
+  large:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/cache@v4
+        with: { path: large, key: 'large-${{ github.run_id }}', restore-keys: large- }
+      - run: node moteur/large.mjs preparer
+      - name: Chercher dans les départements voisins
+        run: cd large && LARGE=1 node ../moteur/veille.mjs --minutes=120 --fiches=6000 | tail -90
+      - run: node moteur/large.mjs choisir
+      - name: Enregistrer et publier
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ -f site/loin/annonces.json ] || exit 0
+          cp -r site/loin /tmp/loin
+          git config user.name maison-famille; git config user.email maison@example.invalid
+          for k in 1 2 3 4; do
+            git fetch -q --depth 1 origin main; git reset -q --hard origin/main; rm -rf site/loin; cp -r /tmp/loin site/loin; git add -A site/loin
+            git commit -q -m "Maisons un peu plus loin" || exit 0
+            git push -q origin HEAD:main && break; sleep 20
+          done
+          gh workflow run publier.yml

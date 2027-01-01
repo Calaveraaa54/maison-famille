@@ -1,13 +1,14 @@
 // Tous les filtres au même endroit : une règle par filtre, la même pour la liste, la carte et les nombres affichés à côté de chaque choix.
 // Règle commune : une valeur que l'annonce ne donne pas ne passe jamais un filtre qui la demande. Deux valeurs annoncées (« 3 ou 4 chambres ») : la plus favorable suffit, la carte montre les deux.
-import { surLbc } from './melange.js?v=118';
+import { surLbc } from './melange.js?v=119';
 const n0 = v => +v || 0, haut = (f, k) => Math.max(f?.[k + 'Haut'] || 0, f?.[k] || 0), oui = (a, id) => (a.criteres || []).some(c => c.id === id && c.etat === 'oui');
 export const prixDe = a => a.couts?.prix ? a.couts.prix + (a.couts.agence && (a.couts.frais === 1 || a.couts.frais?.etat === 'ensus') ? a.couts.agence : 0) : null;
 export const travauxDe = a => a.travaux?.bas != null && a.travaux.haut != null ? (a.travaux.bas + a.travaux.haut) / 2 : null;
 export const routeDe = a => a.trajets?.length ? Math.max(...a.trajets) : null;
 export const baisseDe = a => { const H = a.histo || []; return H.length > 1 && H.at(-1)[1] < H[0][1] ? H[0][1] - H.at(-1)[1] : 0; };
 // La règle de la famille, élargie le 31 décembre 2026 : jusqu'à 4 h 50 de route pour chacun des trois foyers. Vérifié sur 9 280 communes : au-delà des départements suivis et du nord de la Dordogne, aucune ne convient aux trois.
-// Le filtre « Trajet le plus long » permet de resserrer à 4 h 30, 4 h 10 ou 4 h.
+// Le filtre « Trajet le plus long » permet de resserrer jusqu'à 4 h, ou d'élargir au-delà de 4 h 50 : les maisons plus loin reviennent alors, avec leur vrai temps de route.
+export const PLUS_LOIN = [310, 330, 360, 9999];
 export const TRAJET_MAX = 290, ZONE = { nord: 46.28, sud: 45.32, ouest: 2.45, est: 3.72 }, dureeH = m => `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`;
 let limite = TRAJET_MAX; export const limiteRoute = () => limite; const LONG = /^Trajet trop long/;
 export function reglerTrajets(D, max = limite) { limite = max; const zone = a => a.lat <= ZONE.nord && a.lat >= ZONE.sud && a.lon >= ZONE.ouest && a.lon <= ZONE.est, S = D.criteres || {}; D.zone = ZONE; let n = 0;
@@ -33,7 +34,7 @@ export const CASES = {
 export const REGLES = {
   prix: (a, v) => { const p = prixDe(a); return p != null && p <= +v; },
   ch: (a, v) => haut(a.faits, 'chambres') >= +v, surf: (a, v) => haut(a.faits, 'surface') >= +v, terrain: (a, v) => haut(a.faits, 'terrain') >= +v,
-  trav: (a, v) => { const t = travauxDe(a); return t != null && t <= +v; }, route: (a, v) => { const t = routeDe(a); return t != null && t <= +v; },
+  trav: (a, v) => { const t = travauxDe(a); return t != null && t <= +v; }, route: (a, v) => { const t = routeDe(a); return +v >= 9000 || t != null && t <= +v; },
   dpe: (a, v) => /^[A-G]$/.test(a.faits?.dpe || '') && a.faits.dpe <= v,
   zone: (a, v) => String(v).split(',').some(z => z === 'z' ? !!a.zone : String(a.dep) === z),
   age: (a, v) => { const j = joursDe(a); return j != null && (+v < 0 ? j >= -v : j <= +v); },
