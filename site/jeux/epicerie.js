@@ -1,5 +1,5 @@
 // Le magasin : de vrais emballages (photos libres, marques inventées), des rayonnages en métal, des vitrines froides, un carrelage qui reflète.
-import * as T from './trois.js?v=109'; import * as K from './kit.js?v=109';
+import * as T from './trois.js?v=110'; import * as K from './kit.js?v=110';
 const V = new URL(import.meta.url).searchParams.get('v') || '', PI = Math.PI, M = (c, r = .5, m = 0) => K.mat(c, r, m);
 const charge = (u, m) => new T.TextureLoader().loadAsync(`${u}?v=${V}`).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; });
 export const EMB = await charge('jeux/m/emballages.webp');
@@ -29,11 +29,11 @@ export const sol = () => un('sol', () => { const t = K.toile(512, 512, (x, w) =>
 const photos = {}, photo = n => photos[n] ||= (() => { const m = new T.MeshStandardMaterial({ color: '#d8dce2', roughness: .6 }); charge(`jeu/mots/${n}.webp`).then(t => { m.map = t; m.color.set('#ffffff'); m.needsUpdate = true; }).catch(() => { }); return m; })();
 export const LR = 14, LT = 378;
 export const TH = [
-  { n: 'Épicerie', s: 'rayon', p: [0, 1, 2, 3, 5, 6, 8, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 28, 29, 30, 31], a: '#dfe3e8', b: '#c6cdd5', c: '#aab2bb', sol: '#c4c5c4', mur: '#e8ebef', et: '#c9241c', soleil: 1.9, ph: ['les-pates', 'le-cafe', 'les-gaufres', 'le-riz', 'le-the', 'les-crepes'] },
-  { n: 'Fruits et légumes', s: 'fruits', a: '#e3e0d2', b: '#c9c9b4', c: '#a9ab95', sol: '#c6bda9', mur: '#2f4a35', et: '#2d7a3c', soleil: 2.15, ph: ['la-fraise', 'l-orange', 'la-peche-fruit', 'l-artichaut', 'le-citron', 'la-grenade-fruit'] },
-  { n: 'Surgelés', s: 'froid', p: [9, 10, 11, 9, 7, 12, 11], a: '#b4cadd', b: '#8eaec9', c: '#6a8dab', sol: '#a9b9c8', mur: '#1f3c5c', et: '#0f6fb0', soleil: 1.5, ph: ['la-pizza', 'les-frites', 'la-glace-dessert', 'le-poisson-pane'] },
-  { n: 'Boissons', s: 'rayon', p: [24, 25, 26, 27, 24, 26, 27, 25, 3, 4], a: '#dcd3ca', b: '#c0b3a7', c: '#9c8e82', sol: '#c0b3a5', mur: '#4a2030', et: '#7a1f38', soleil: 1.8, ph: ['le-vin', 'l-orange', 'le-citron', 'la-grenade-fruit'] },
-  { n: 'Fermeture', s: 'rayon', nuit: 1, p: [15, 4, 3, 14, 16, 22, 30, 29, 0], a: '#1c2030', b: '#2a3044', c: '#141824', sol: '#5a6076', mur: '#2a2f3f', et: '#d0322a', soleil: .75, ph: ['le-pop-corn', 'les-chips', 'le-hamburger', 'la-soupe'] }];
+  { n: 'Épicerie', s: 'rayon', p: [0, 1, 2, 3, 5, 6, 8, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 28, 29, 30, 31], a: '#dfe3e8', b: '#c6cdd5', c: '#aab2bb', sol: '#6fc9c0', mur: '#e8ebef', et: '#c9241c', soleil: 1.9, ph: ['les-pates', 'le-cafe', 'les-gaufres', 'le-riz', 'le-the', 'les-crepes'] },
+  { n: 'Fruits et légumes', s: 'fruits', a: '#e3e0d2', b: '#c9c9b4', c: '#a9ab95', sol: '#a9d45a', mur: '#2f4a35', et: '#2d7a3c', soleil: 2.15, ph: ['la-fraise', 'l-orange', 'la-peche-fruit', 'l-artichaut', 'le-citron', 'la-grenade-fruit'] },
+  { n: 'Surgelés', s: 'froid', p: [9, 10, 11, 9, 7, 12, 11], a: '#b4cadd', b: '#8eaec9', c: '#6a8dab', sol: '#7cc0f4', mur: '#1f3c5c', et: '#0f6fb0', soleil: 1.5, ph: ['la-pizza', 'les-frites', 'la-glace-dessert', 'le-poisson-pane'] },
+  { n: 'Boissons', s: 'rayon', p: [24, 25, 26, 27, 24, 26, 27, 25, 3, 4], a: '#dcd3ca', b: '#c0b3a7', c: '#9c8e82', sol: '#f29bb0', mur: '#4a2030', et: '#7a1f38', soleil: 1.8, ph: ['le-vin', 'l-orange', 'le-citron', 'la-grenade-fruit'] },
+  { n: 'Fermeture', s: 'rayon', nuit: 1, p: [15, 4, 3, 14, 16, 22, 30, 29, 0], a: '#1c2030', b: '#2a3044', c: '#141824', sol: '#6b62b8', mur: '#2a2f3f', et: '#d0322a', soleil: .75, ph: ['le-pop-corn', 'les-chips', 'le-hamburger', 'la-soupe'] }];
 TH.push({ n: 'Boucherie', s: 'bouche', a: '#e9d3bd', b: '#cfae96', c: '#8f6a5a', sol: '#cbb9a4', mur: '#6b1518', et: '#6b1518', soleil: 2.1, ph: [] }, { n: 'Cuisine', s: 'cuisine', a: '#f3e2bf', b: '#e2c596', c: '#a9855a', sol: '#c79a72', mur: '#f4ecd8', et: '#2f6f73', soleil: 2.4, ph: [] });
 // Le trajet : le supermarché, puis tout droit à travers la boucherie, la cuisine, et un autre supermarché qui n'avait rien demandé. Et ça recommence.
 const SEG = [[0, 26], [5, 23], [6, 23], [2, 23], [1, 20], [5, 23], [6, 23], [3, 23], [4, 23]], TOT = SEG.reduce((a, s) => a + s[1], 0); export const segment = z => { let k = Math.floor(Math.max(0, z) / LR), t = Math.floor(k / TOT), i = 0, d = t * TOT; k -= t * TOT; while (k >= SEG[i][1]) { k -= SEG[i][1]; d += SEG[i][1]; i++; } return { th: TH[SEG[i][0]], i: t * SEG.length + i, z0: d * LR, z1: (d + SEG[i][1]) * LR }; };
