@@ -9,13 +9,15 @@
   // Le fond de l'accueil : le même lac, à la même heure, sous le même ciel. Les nuages avancent, la pluie tombe ; tout s'arrête quand on ne regarde pas.
   var D = document.createElement('div'); D.id = 'decor'; D.innerHTML = '<div><i class="dcn"></i><i class="dce"></i><b></b><i class="dcp"></i></div>'; document.body.after(D);
   window.DECOR = { relance: function () { } };
-  function oter() { window.OUVFIN = Date.now(); if (o) { o.remove(); o = null; } R.classList.remove('film'); setTimeout(function () { R.classList.remove('pose', 'pose0'); }, 900); if (G) { var x = G.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); G = null; } }
-  function fondu() { if (!o || fini) return; fini = 1; R.classList.add('pose'); R.classList.remove('film'); o.classList.add('ouvfin'); setTimeout(oter, 700); }
+  function oter() { window.OUVFIN = window.OUVFIN || Date.now(); if (o) { o.remove(); o = null; } R.classList.remove('film', 'range'); setTimeout(function () { R.classList.remove('pose', 'pose0'); }, 900); if (G) { var x = G.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); G = null; } }
+  var parti = 0; window.OUVOTER = oter;
+  // Quoi qu'il arrive, l'ouverture se termine : panne 2 du 1er janvier 2027, un téléphone qui peinait pendant l'atterrissage arrêtait le dessin sans jamais retirer l'image.
+  function fondu() { if (!o || parti) return; parti = fini = 1; R.classList.add('pose'); R.classList.remove('film', 'range'); o.classList.add('ouvfin'); setTimeout(oter, 700); }
   window.pret = function () { app = 1; window.PARTI && PARTI(); setTimeout(function () { if (!prete) fondu(); }, Math.max(0, 3300 - performance.now())); /* les images du vol tardent : on entre sans elles */ if (saute || doux || !prete && performance.now() > 3200) fondu(); };
   R.classList.add('film'); setTimeout(function () { if (!app && o) o.classList.add('ouvlg'); }, 4500); /* si l'application n'arrive pas : le gardien, dans index.html */
   if (saute || doux) { o.classList.add('vite'); if (saute) o.style.background = 'none'; return; } // après une mise à jour, on garde le fond de l'accueil : rien ne clignote
   o.onclick = function () { if (app) DM = DM || performance.now(); };
-  var NV = ['1', '2', '3', '35', '4', '45', '5'], K = VUES[n], N = K.length - 1, F5 = VUES.p[VUES.p.length - 1], c = document.createElement('canvas'), g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
+  var NV = ['1', '2', '3', '35', '4', '45', '5'], K = VUES[n], N = K.length - 1, F5 = VUES.p[VUES.p.length - 1], c = document.createElement('canvas'), g = null; try { g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }); } catch (e) { } c.addEventListener('webglcontextlost', function () { if (app) fondu(); else sans(); });
   function sans() { prete = 0; setTimeout(function f() { if (app) fondu(); else setTimeout(f, 80); }, 700); }
   if (!g) return sans();
   var FS = 'precision highp float;uniform sampler2D a0,z0,a1,z1,nu;uniform vec2 S;uniform vec3 V;uniform vec4 Q;uniform vec3 C,X,Y,Z;uniform vec3 C0,X0,Y0,Z0,C1,X1,Y1,Z1;uniform vec4 P0,P1;uniform float w,t,rd,op,vv,pl,ni,sat,br,gp;uniform vec3 ca,cb,cc,cs,co,ga,hz;' +
@@ -48,7 +50,15 @@
   var LO = {}, U = function (k) { return k in LO ? LO[k] : LO[k] = g.getUniformLocation(pg, k); }, u1 = function (k, v) { g.uniform1f(U(k), v); }, u3 = function (k, v) { g.uniform3f(U(k), v[0], v[1], v[2]); }, u4 = function (k, a, b, e, d) { g.uniform4f(U(k), a, b, e, d); }, TX = {}, reste = 1 + 2 * (N + 1), B = 'jeux/vue/';
   ['a', 'b', 'c', 's', 'o'].forEach(function (k) { u3('c' + k, Q[k]); }); u3('ga', Q.ga); u3('hz', Q.hz); u1('sat', Q.sat); u1('br', Q.br); u1('ni', Q.nu); u1('vv', Q.L === 'soleil' ? 0 : 1);
   ['a0', 'z0', 'a1', 'z1', 'nu'].forEach(function (k, i) { g.uniform1i(U(k), i); });
-  function charge(nom, src, al) { var i = new Image(); i.decoding = 'async'; i.onerror = sans; i.onload = function () { if (!G) return; g.activeTexture(g.TEXTURE7); g.bindTexture(g.TEXTURE_2D, TX[nom] = g.createTexture()); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); var f = al ? g.RGBA : g.RGB; g.texImage2D(g.TEXTURE_2D, 0, f, f, g.UNSIGNED_BYTE, i); [[g.TEXTURE_WRAP_S, nom === 'nu' ? g.REPEAT : g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(function (q) { g.texParameteri(g.TEXTURE_2D, q[0], q[1]); }); if (!--reste) { prete = 1; o.append(c); requestAnimationFrame(image); } }; i.src = B + src + '.webp'; }
+  // Les images montent vers la carte graphique une par une, entre deux trames : toutes ensemble, elles faisaient sauter le début du vol.
+  var file = [], monte = 0;
+  function charge(nom, src, al) { var i = new Image(), su = function () { file.push([nom, i, al]); if (!monte) { monte = 1; requestAnimationFrame(suivante); } }; i.decoding = 'async'; i.onerror = sans; i.onload = function () { i.decode ? i.decode().then(su, su) : su(); }; i.src = B + src + '.webp'; }
+  function suivante() { var x = file.shift(); if (!G || !o) return; if (!x) { monte = 0; return; } try { var nom = x[0], f = x[2] ? g.RGBA : g.RGB; g.activeTexture(g.TEXTURE7); g.bindTexture(g.TEXTURE_2D, TX[nom] = g.createTexture()); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.texImage2D(g.TEXTURE_2D, 0, f, f, g.UNSIGNED_BYTE, x[1]); [[g.TEXTURE_WRAP_S, nom === 'nu' ? g.REPEAT : g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(function (q) { g.texParameteri(g.TEXTURE_2D, q[0], q[1]); }); } catch (e) { return sans(); } if (!--reste) return requestAnimationFrame(chauffe); requestAnimationFrame(suivante); }
+  // Tour de chauffe, avant de montrer quoi que ce soit : chaque vue est dessinée une fois sur deux points, puis on mesure ce que ce téléphone sait faire. La finesse se choisit ici, pas en plein vol.
+  var base = 99, calmes = 0, mA = 0, tA = 0;
+  function chauffe() { if (!o || !G || parti) return; try { var px = new Uint8Array(4), lire = function () { g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); }, t, min = 1e9; prete = 1; g.enable(g.SCISSOR_TEST); g.scissor(0, 0, 2, 2); for (var k = 0; k < N; k++) dessine(0, k / N + .001, 0, null, 0); lire(); g.disable(g.SCISSOR_TEST); for (k = 0; k < 3; k++) { t = performance.now(); dessine(0, 0, 0, null, 0); lire(); min = Math.min(min, performance.now() - t); if (min > 300) break; } window.VOL = Math.round(min); if (!window.VOLFORCE) { if (min > 150) { prete = 0; return sans(); } if (min > 24) { fin0 = Math.max(.5, Math.sqrt(17 / min)); dessine(0, 0, 0, null, 0); } } o.append(c); requestAnimationFrame(attend); } catch (e) { prete = 0; sans(); } }
+  // On s'envole quand l'application a fini de se préparer : plus rien ne vient couper la descente. Si elle tarde, on part quand même.
+  function attend(m) { if (!o || !G || parti) return; tA = tA || m; if (mA) { var e = m - mA; base = Math.min(base, e); calmes = app && e < 42 ? calmes + 1 : 0; } mA = m; if (calmes >= 3 || m - tA > (app ? 700 : 1300)) return requestAnimationFrame(image); requestAnimationFrame(attend); }
   for (var k = 1; k < N + 2; k++) { charge('a' + k, n + NV[k - 1] + '-' + Q.L, 1); charge('z' + k, n + NV[k - 1] + '-relief'); } charge('nu', 'nuees-' + M);
   function lie(i, t) { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); }
   function doucement(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * x * (x * (6 * x - 15) + 10); }
@@ -60,17 +70,23 @@
   // La case d'arrivée : la même image, au même endroit. La maison s'y pose exactement.
   var CT = {r:.8,y:0.7135,l:0.94118};
   function cible() { var b = document.querySelector('#v-accueil .ap.a1'), i = b && b.querySelector('.dfl>span:first-child img'); if (!b || !i || document.body.dataset.page !== 'accueil' || scrollY > 4) return null; var r = b.getBoundingClientRect(); if (r.width < 50) return null; var w = b.offsetWidth, hh = b.offsetHeight, k = Math.max(w, hh / CT.r) / CT.l; return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: w, h: hh, r: parseFloat(getComputedStyle(b).borderRadius) || 32, f: F5.f * k, cx: r.left + r.width / 2, cy: r.top + r.height / 2 - CT.r * CT.l * k / 2 + (F5.cy * F5.r - CT.y) * k }; }
-  function image(m) {
-    if (!o || !G) return; T0 = T0 || m; var w = o.clientWidth, hh = o.clientHeight, d = Math.min(devicePixelRatio || 1, w > 700 ? 2 : 3) * fin0, t = (m - T0) / 1000;
-    // La plus grande finesse de l'écran. Un téléphone qui peine baisse d'un cran sans que ça se voie : la fluidité passe avant.
-    if (m0 && m - m0 > 70 && !document.hidden) { gros++; if (gros === 2) fin0 *= .5; if (gros > 5) return fondu(); }
-    if (m0 && m - m0 < 200) { lent = lent * .8 + (m - m0) * .2; if (++nim > 7 && lent > 21 && fin0 > .5) { fin0 *= .78; nim = 0; lent = 16; } } m0 = m;
-    if (c.width !== Math.round(w * d) || c.height !== Math.round(hh * d)) { c.width = Math.round(w * d); c.height = Math.round(hh * d); g.viewport(0, 0, c.width, c.height); }
-    if (!DM && app && t > 1.45) DM = m; 
+  function image(m) { try { vol(m); } catch (e) { window.VOLPANNE = String(e); fondu(); } }
+  function vol(m) {
+    if (!o || !G || parti) return; T0 = T0 || m; var t = (m - T0) / 1000;
+    // Un téléphone qui peine baisse d'un cran sans que ça se voie. En économie d'énergie, l'iPhone plafonne à 30 images par seconde : baisser la finesse n'y changerait rien.
+    if (m0 && m - m0 > Math.max(75, base * 2.4) && !document.hidden) { gros++; if (gros === 3 && !window.VOLFORCE) fin0 = Math.max(.5, fin0 * .6); if (gros > 9) return fondu(); }
+    if (m0 && m - m0 < 200) { lent = lent * .8 + (m - m0) * .2; if (++nim > 9 && lent > Math.max(21, base * 1.35) && fin0 > .5 && !DM) { fin0 = Math.max(.5, fin0 * .78); nim = 0; lent = 16; } } m0 = m;
+    if (!DM && app && t > 1.45) DM = m;
     // On descend tout de suite, sans temps mort ; si l'application n'est pas prête, on finit de planer très doucement.
     var x = Math.min(1, t / 2.1), s = (1 - Math.pow(1 - x, 2.5)) * .955 + Math.min(.02, Math.max(0, t - 2.1) * .006), q = DM ? (m - DM) / 800 : 0; if (DM) s = s + (1 - s) * doucement(q * 1.2);
     var j = DM ? cible() : null; if (DM && !j) return fondu(); if (DM && !fini) { fini = 1; R.classList.add('pose', 'pose0', 'range'); R.classList.remove('film'); }
-    var e = j ? doucement(q) : 0, u = Math.min(N, chemin(s) * N), i = Math.min(N - 1, Math.floor(u)), v = u - i, pp = [0, 1, 2].map(function (a) { return courbe(function (k) { return K[k].p[a]; }, u); }), zc = norme([0, 1, 2].map(function (a) { return courbe(function (k) { return K[k].R[a][2]; }, u); })), xc = norme(croix([0, 0, 1], zc)), yc = croix(zc, xc), ff = courbe(function (k) { return K[k].v; }, u), cy = courbe(function (k) { return K[k].cy; }, u), rr = courbe(function (k) { return K[k].r; }, u);
+    dessine(t, s, q, j, j ? doucement(q) : 0);
+    if (q > 1.28) return oter(); requestAnimationFrame(image);
+  }
+  function dessine(t, s, q, j, e) {
+    var w = o.clientWidth, hh = o.clientHeight, d = Math.min(devicePixelRatio || 1, w > 700 ? 2 : 3) * fin0;
+    if (c.width !== Math.round(w * d) || c.height !== Math.round(hh * d)) { c.width = Math.round(w * d); c.height = Math.round(hh * d); g.viewport(0, 0, c.width, c.height); }
+    var u = Math.min(N, chemin(s) * N), i = Math.min(N - 1, Math.floor(u)), v = u - i, pp = [0, 1, 2].map(function (a) { return courbe(function (k) { return K[k].p[a]; }, u); }), zc = norme([0, 1, 2].map(function (a) { return courbe(function (k) { return K[k].R[a][2]; }, u); })), xc = norme(croix([0, 0, 1], zc)), yc = croix(zc, xc), ff = courbe(function (k) { return K[k].v; }, u), cy = courbe(function (k) { return K[k].cy; }, u), rr = courbe(function (k) { return K[k].r; }, u);
     if (u >= N) { zc = col(K[N].R, 2); xc = col(K[N].R, 0); yc = col(K[N].R, 1); }
     var sc = Math.max(w, hh / rr), pl = { x: w / 2, y: hh / 2, w: w, h: hh, r: 0, f: ff * sc, cx: w / 2, cy: (hh - rr * sc) / 2 + cy * rr * sc }, mi = function (k) { return pl[k] + ((j ? j[k] : 0) - pl[k]) * e; };
     lie(0, TX['a' + (i + 1)]); lie(1, TX['z' + (i + 1)]); lie(2, TX['a' + (i + 2)]); lie(3, TX['z' + (i + 2)]); lie(4, TX.nu);
@@ -78,6 +94,5 @@
     g.uniform2f(U('S'), c.width, c.height); u3('C', pp); u3('X', xc); u3('Y', yc); u3('Z', zc); g.uniform3f(U('V'), mi('cx') * d, mi('cy') * d, mi('f') * d); u4('Q', mi('x') * d, mi('y') * d, mi('w') / 2 * d + (e < .01 ? 9 : 0), mi('h') / 2 * d + (e < .01 ? 9 : 0)); u1('rd', mi('r') * d);
     u1('w', u >= N ? 1 : doucement(v)); u1('t', t + 7); u1('am0', 1 - e); u1('pl', Q.pl * (1 - e)); u1('gp', -.018 * (1 - s) * (1 - s) * 2);
     u1('op', q > .94 ? 1 - doucement((q - .94) / .32) : 1); g.drawArrays(g.TRIANGLES, 0, 3); if (e > 0) o.style.background = 'none';
-    if (q > 1.28) { oter(); R.classList.remove('range'); return; } requestAnimationFrame(image);
   }
 })();
