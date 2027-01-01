@@ -1,5 +1,5 @@
 // La fiche d'un jour de cuisine : couverture, déroulé, une page par plat avec sa conservation, calendrier et étiquettes. Même papier que les autres documents (papier.js).
-import { atelier, charger, recette, emojiDe, ENC, DOUX, ROU, OR, VER, BLE, VIO, BLANC } from './papier.js?v=129';
+import { atelier, charger, recette, emojiDe, ENC, DOUX, ROU, OR, VER, BLE, VIO, BLANC } from './papier.js?v=130';
 const coul = c => `rgb(${c})`, low = t => t.charAt(0).toLowerCase() + t.slice(1);
 export async function fiche({ phrase, s, L, D, regles, A: M, C, I, rondeR, joli, pers }) {
   const A = await atelier(), Q = await Promise.all(L.map(x => charger(x.r.ph ? C.photoR(x.r, 1600) : ''))), R0 = await Promise.all(L.map(x => charger(x.r.ph ? rondeR(x.r, 700) : ''))), du = m => C.duree(m), [ha, hb] = s.h.split(':').map(Number), t0 = ha * 60 + hb, hm = t => `${Math.floor((t0 + t) / 60) % 24} h ${String((t0 + t) % 60).padStart(2, '0')}`, Z = x => M.rangement(regles[x.id], s.d, x.e), k0 = Q.findIndex(Boolean), fond = Q[k0] || await charger('jeux/m/chef1.webp'), chef = await charger('jeux/m/chef1.webp');

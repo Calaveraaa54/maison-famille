@@ -1,5 +1,5 @@
 // « Ma semaine » : on descend, et les plats de la semaine défilent l'un après l'autre, en grand, avec leurs calories. Demandé le 1er janvier 2027 : ne jamais en faire un carrousel. Lire ERREURS.md avant d'y toucher.
-import * as Q from './cuisine-moteur.js?v=129';
+import * as Q from './cuisine-moteur.js?v=130';
 export function creerTable(K) {
   const { h, i, C, bt, xD, ouvrirD, fermerD, poser, un, tous, foyer, toast, pl, plan, obj, JO } = K, $ = k => document.getElementById(k); let choisi = null, N = null, menuO = 0, cible = null;
   const jr = () => (new Date().getDay() + 6) % 7, lun = d => C.decale(C.lundi(), d * 7), dateR = (d, j) => C.decale(lun(d), j), R = id => K.R().get(id), quand = (d, j) => { const n = d * 7 + j - jr(); return n === 0 ? 'Ce soir' : n === 1 ? 'Demain' : n === -1 ? 'Hier' : JO[j]; };
