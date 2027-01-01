@@ -1,6 +1,6 @@
 // Notifications sur le téléphone : gratuites, sans compte ni application à installer.
 // Notre propre facteur (un petit programme gratuit, dans le compte Google de la famille) porte des messages déjà chiffrés : seule la famille a la clé.
-import { famille as F, ecrire } from './famille.js?v=126';
+import { famille as F, ecrire } from './famille.js?v=127';
 export const FACTEUR = 'https://script.google.com/macros/s/AKfycbxBnRNTX2CBYoeA_7g1Qk4tC7oX60E1-VY6VfqfbGhs0FLddKhppf4oiE0eh6fIPhqRnA/exec';
 const CLE_PUB = 'BKTJ8EWOhhbB-Soi1424jAC6QR7ZNCnTi9FrAJARQ-X7jMtUJMawAzOCW2Zj1f0HCKUed4uxZb9z2xtwG3jYtf8';
 // Le facteur répond toujours en clair ce qui s'est passé. Trois essais : un réseau de téléphone hésite souvent.

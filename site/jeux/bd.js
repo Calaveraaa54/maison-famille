@@ -1,5 +1,5 @@
 // Le trait de la bande dessinée : contours à l'encre, aplats francs, ombres en points d'imprimerie. Une seule passe, tout se lit dans la couleur et la profondeur.
-import * as T from './trois.js?v=126';
+import * as T from './trois.js?v=127';
 export const brut = c => new T.Color().setStyle(c, T.LinearSRGBColorSpace);
 export function encre(R, o = {}) { const c = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), q = new T.Mesh(new T.PlaneGeometry(2, 2)), s = new T.Scene(); q.frustumCulled = false; s.add(q); let A = null, w = 0, h = 0;
   const m = new T.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { t: { value: null }, z: { value: null }, p: { value: new T.Vector2() }, n: { value: .1 }, f: { value: 120 }, e: { value: 1 }, k: { value: 1 }, vit: { value: 0 }, tp: { value: 0 }, pt: { value: 3 }, fd: { value: brut('#ffe08a') }, om: { value: brut(o.ombre || '#3a2a86') }, en: { value: brut(o.encre || '#1b1036') } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D t,z;uniform vec2 p;uniform float n,f,e,k,vit,tp,pt;uniform vec3 fd,om,en;
