@@ -1,5 +1,5 @@
 // Poser une main sur une poignée, un pied sur une barre : un membre à deux os qui va chercher sa cible.
-import * as T from './trois.js?v=116';
+import * as T from './trois.js?v=117';
 const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), q = new T.Quaternion(), id = new T.Quaternion();
 export const viser = (s, i, dir, k = 1) => { a.copy(s.c.loc[i + 1].d).applyQuaternion(s.W[i]).normalize(); q.setFromUnitVectors(a, dir); if (k < 1) q.slerpQuaternions(id, q.clone(), k); s.W[i].premultiply(q); };
 // M : liste de { i: premier os (7 et 11 les bras, 14 et 18 les jambes), c: cible, p: côté du coude ou du genou, k: force }

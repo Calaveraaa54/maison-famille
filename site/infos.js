@@ -15,7 +15,7 @@ const CR = {
 };
 const ligne = c => { const p = c.poids || POIDS[c.id]; return `<div class="il ${c.etat}"><span>${NOM[c.id]}</span><i><b style="width:${Math.round((c.val ?? 0) * 100)}%"></b></i><em>${pt(p * (c.val ?? 0))}/${p}</em></div>`; };
 const DEP = { A: 'très économe', B: 'économe', C: 'correcte', D: 'moyenne', E: 'gourmande', F: 'très gourmande', G: 'une passoire' };
-import { lignes } from './comparer.js?v=116';
+import { lignes } from './comparer.js?v=117';
 const LC = Object.fromEntries(lignes().map(l => [l.id, l]));
 const SUR = { confirme: 'Confirmé : écrit au même chiffre à deux endroits.', seul: 'Écrit à un seul endroit de l\'annonce. À faire confirmer.', contredit: 'La fiche de la maison montre où chaque chiffre est écrit.', brute: 'Surface habitable non précisée.' };
 const T = {
