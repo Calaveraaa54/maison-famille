@@ -1,5 +1,5 @@
 // La cuisine de la maison, les calculs : le matériel qu'on a, les goûts qu'on affine, le dessert qui va avec, ce qu'on ne jette plus, et ce qu'il faut faire à l'avance. Sans écran, pour être vérifié seul.
-import { traits, convient, FAMILLES_C, nutrition, pourRepas } from './courses-moteur.js?v=102';
+import { traits, convient, FAMILLES_C, nutrition, pourRepas } from './courses-moteur.js?v=103';
 const sans = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe');
 // ---- Le matériel ---- [clé, nom, marques courantes]. Les clés des ustensiles sont celles du jour de cuisine (avance-moteur.js).
 export const MATERIEL = {
