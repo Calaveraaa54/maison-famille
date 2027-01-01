@@ -1,0 +1,41 @@
+Personnages et animaux : Microsoft Rocketbox Avatar Library, licence MIT (https://github.com/microsoft/Microsoft-Rocketbox)
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Une partie des gestes : Quaternius (https://quaternius.com), CC0 1.0, domaine public.
+Sons : collection « game-sound-effects », enregistrements CC0 1.0 (Kenney et autres), domaine public.
+Matières, décors, armes et effets : fabriqués pour cette application.
+Emballages du supermarche (emballages.webp) : marques inventees, photos d aliments de Wikimedia Commons, deja utilisees dans le jeu de l imposteur.
+Musique et une partie des sons du jeu de survie : composes pour cette application avec les instruments FluidR3 GM (Frank Wen), convertis par le projet midi-js-soundfonts, licence Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Maison au bord du lac : photo Pexels n 28165428 (licence Pexels), retouchee. Porte au lierre, tables, marches, ingredients : photos Unsplash versees sur Wikimedia Commons, CC0 1.0.
+Lama : « White Llama (Lama glama) », Bramans, Wikimedia Commons, CC BY-SA 4.0, detoure et integre au decor. Agneau : « Sheep in a field in Alsager 02 », Dominic Nelson, Wikimedia Commons, CC BY-SA 4.0, detoure et integre. Ces decors composes sont partages sous CC BY-SA 4.0.
+Police Bodoni Moda : The Bodoni Moda Project Authors, SIL Open Font License 1.1.
+Ouverture, fond de l'accueil et schémas de Toc Toc (campagne1-*, vallee1, dossier toc/) : images calculées pour l'application. La vallée est la photographie « Vallee verte 2 » de Habere-poche, domaine public, Wikimedia Commons.
+
+pdf/jspdf.js : jsPDF 4.2.1, James Hall et contributeurs, licence MIT (https://github.com/parallax/jsPDF)
+pdf/titre.ttf, texte.ttf, gras.ttf : mêmes polices que le site, licence OFL
+
+toc/france3.webp et vues aériennes de Toc Toc : BD ORTHO, IGN, licence ouverte Etalab 2.0
+Itinéraires de Toc Toc : OSRM, données OpenStreetMap (ODbL)
+
+Ouverture et accueil (v98) : maison et lac modelises pour le projet ; lama et agneau comme plus haut ; brebis et agneau qui broutent : « Grazing sheep in CERN 06 », Peacearth, Wikimedia Commons, CC BY-SA 4.0, detoures et integres. Les images jeux/m/lac3-*, gite2-*, decor3-* sont partagees sous CC BY-SA 4.0. Petits aliments des documents : Fluent Emoji, Microsoft, MIT.

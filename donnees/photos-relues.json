@@ -1,0 +1,176 @@
+{
+ "79ae94966dbf8a": {
+  "v": 4,
+  "scene": "facade",
+  "route": 2
+ },
+ "bf530a4000513b": {
+  "v": 4,
+  "scene": "facade",
+  "route": 2
+ },
+ "b9f225815302f7": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "d5cd3b455c2568": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "b5a2959a273ac0": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "e42095a3fc2e2c": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1,
+  "problemes": [
+   "maison collee a une autre"
+  ]
+ },
+ "d191a8a68b7f73": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "ce817b856a1d8e": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "592558b6ad43c6": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "50a9cca7639420": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "17d861cd121ac0": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "89467bd4141932": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "64e91c40e56365": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "9d816dab1f2c20": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "bef64b31ef7b15": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "8daa80bace4aee": {
+  "v": 4,
+  "scene": "facade",
+  "route": 1
+ },
+ "516924e73352be": {
+  "v": 4,
+  "scene": "facade",
+  "bandeau": "offre"
+ },
+ "05d90b99624be8": {
+  "v": 4,
+  "scene": "facade",
+  "bandeau": "offre"
+ },
+ "655723300ab77c": {
+  "v": 4,
+  "scene": "sejour",
+  "virtuel": 1
+ },
+ "85db919c60472b": {
+  "v": 4,
+  "scene": "sejour",
+  "virtuel": 1
+ },
+ "ce84b6d0194153": {
+  "v": 4,
+  "scene": "aerienne"
+ },
+ "67a72e7c98d407": {
+  "v": 4,
+  "scene": "facade",
+  "etat": "ruine"
+ },
+ "f7ab8b865f4319": {
+  "v": 4,
+  "scene": "facade",
+  "etat": "ruine"
+ },
+ "5d4401d24c932a": {
+  "v": 4,
+  "scene": "facade",
+  "etat": "ruine"
+ },
+ "1d8f77775d1d70": {
+  "v": 4,
+  "scene": "facade",
+  "etat": "ruine"
+ },
+ "804c412c5a2f75": {
+  "v": 4,
+  "scene": "facade",
+  "etat": "ruine"
+ },
+ "27413056faf84a": {
+  "v": 4,
+  "scene": "combles",
+  "etat": "chantier"
+ },
+ "725600d69626f3": {
+  "v": 4,
+  "scene": "combles",
+  "etat": "chantier"
+ },
+ "4aa48850bc2ad0": {
+  "v": 4,
+  "scene": "combles",
+  "etat": "chantier"
+ },
+ "ec14676c674ccd": {
+  "v": 4,
+  "scene": "combles",
+  "etat": "chantier"
+ },
+ "b19e624dfdd9b1": {
+  "v": 4,
+  "scene": "aerienne",
+  "atouts": [
+   "vue degagee"
+  ]
+ },
+ "5fe3dfb6d783cc": {
+  "v": 4,
+  "scene": "jardin",
+  "atouts": [
+   "etang ou mare"
+  ]
+ },
+ "f974ea46d68e74": {
+  "v": 4,
+  "scene": "facade",
+  "atouts": [
+   "panneaux solaires",
+   "veranda"
+  ]
+ }
+}

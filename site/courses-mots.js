@@ -1,0 +1,33 @@
+// Les petites phrases de « À table ! ». Elles ne parlent jamais d'une personne absente et ne touchent jamais à une information.
+const M = {
+  soir: ['Ce soir, c\'est écrit. Plus d\'excuse.', 'La question « on mange quoi ? » est officiellement interdite.', 'Mets le tablier, on dirait que tu sais faire.', 'Le frigo a validé le menu.', 'Celui qui râle met la table.', 'Annonce le menu avec un accent, ça passe pour un restaurant.', 'Prépare-toi au « c\'est prêt quand ? » toutes les quatre minutes.'],
+  vide: ['Une semaine vide. Les pâtes au beurre te regardent.', 'Rien de prévu. Le livreur de sushis vient de sourire.', 'Aucun repas. Même le chat a un meilleur planning.', 'Personne n\'a d\'idée ? Quelle surprise.', 'Semaine blanche. Le grille-pain se prépare mentalement.'],
+  tient: ['Ça rentre dans le budget. Avec le sourire.', 'Sous le budget. Ne le dis pas trop fort, le caddie écoute.', 'Il reste de quoi prendre un dessert. Je dis ça.', 'Dans le budget. Encadrez cette semaine.'],
+  depasse: ['Un peu au-dessus. Le saumon se croit tout permis.', 'Ça dépasse. On enlève un plat, ou on enlève quelqu\'un ?', 'Le budget a toussé.', 'Au-dessus. On dira que c\'était une promo.'],
+  liste: ['Ne fais pas les courses en ayant faim. C\'est comme ça qu\'on revient avec trois brioches.', 'Suis la liste. Le rayon biscuits n\'est pas sur la liste.', 'Un caddie, une liste, zéro détour. En théorie.', 'Tu choisiras la file la plus lente. C\'est scientifique.', 'N\'envoie pas quelqu\'un chercher « un truc vert, tu sais ». Il ne sait pas.', 'Le sac réutilisable est dans la voiture. Ou à la maison. Jamais ici.', 'Pas de panique, l\'ail est toujours là où tu as déjà regardé.'],
+  coche: ['Attrapé !', 'Dans le caddie.', 'Et un de moins.', 'Quel panache.', 'Il n\'a rien vu venir.', 'Presque professionnel.', 'Le chariot approuve.'],
+  fini: ['Tout est pris. Même le ticket est impressionné.', 'Liste terminée. Tu peux sortir la tête haute.', 'Mission accomplie. Et sans trois brioches ?', 'Fini. Il ne reste qu\'à retrouver la voiture.'],
+  paye: ['Rangé dans le placard. Enfin, dans l\'application. Pour le vrai, c\'est toi.', 'C\'est payé, c\'est noté. Il ne reste qu\'à porter les sacs.', 'Le frigo est de bonne humeur.', 'En un seul voyage, les sacs. L\'honneur est en jeu.', 'Noté. Celui qui a payé ne range pas, c\'est la règle.'],
+  placard: ['Placard vide. On entend l\'écho.', 'Rien ici. Même la mite est partie.', 'Le néant, mais bien rangé.'],
+  placardp: ['Il y a sûrement un troisième pot de cumin derrière.', 'Rien ne se perd, sauf le couvercle de la boîte.', 'Ouvrir le frigo dix fois n\'y fait pas apparaître un gâteau.', 'Le paquet de lentilles de 2019 te salue.', 'Un placard bien tenu. Ça ne va pas durer.'],
+  finir: ['Il faut finir ça avant que ça ne se mette à parler.', 'Ça attend dans le frigo. Ça commence à s\'impatienter.', 'Mange-moi, dit-il d\'une petite voix.', 'Encore deux jours et il choisit la couleur de sa chambre.'],
+  cuit: ['Et voilà. Prends la photo avant qu\'il n\'en reste plus.', 'C\'est prêt. Appelle tout le monde trois fois, comme d\'habitude.', 'Chef, oui chef.', 'Celui qui a cuisiné ne fait pas la vaisselle. Article 1.', 'Dis que c\'était compliqué. Personne ne vérifiera.', 'À table ! Répéter jusqu\'à obtention d\'une réponse.'],
+  cher: ['À ce prix-là, on le mange lentement.', 'On le regarde d\'abord, on le mange ensuite.', 'Plat du dimanche. Ou du jour de paie.', 'Interdiction de dire « bof ».'],
+  pascher: ['Moins cher qu\'un café en terrasse.', 'Ton porte-monnaie te remercie.', 'Le genre de plat qui finance les vacances.', 'Petit prix, grande fierté.'],
+  longue: ['Long à cuire. Parfait pour avoir l\'air occupé.', 'Ça mijote tout seul. Toi aussi, tu peux t\'asseoir.', 'La maison va sentir bon jusque chez les voisins.', 'Commence tôt, ou annonce le dîner pour 23 heures.'],
+  rapide: ['Prêt avant que quelqu\'un ait mis la table.', 'Plus rapide que de choisir une série.', 'Même en rentrant tard, tu passes pour un chef.', 'Le temps de dire « j\'ai faim », c\'est presque cuit.'],
+  epice: ['Un verre de lait à portée de main, juste au cas où.', 'Goûte avant de jouer les courageux.', 'Ça pique un peu. On regarde ceux qui pleurent.'],
+  vege: ['Aucun animal n\'a été dérangé.', 'Des légumes. Volontairement.', 'Personne ne demandera où est la viande. Enfin, presque.'],
+  dessert: ['Il paraît que ça se partage.', 'On garde toujours une place pour ça. Un autre estomac, sûrement.', 'La part du coin est à celui qui cuisine.'],
+  plat: ['Fais-en un peu trop. Personne ne s\'est jamais plaint des restes.', 'Goûter en cuisinant n\'est pas tricher, c\'est vérifier.', 'La recette dit « une pincée ». La main dit « allez ».', 'Si on te demande la recette, réponds « au feeling ».', 'À servir avec une fausse modestie.'],
+  etape: ['Respire. Même les chefs relisent.', 'Tu gères. La casserole le sent.', 'Goûte. C\'est un ordre.', 'Laisse-le tranquille, il cuit.', 'Un coup d\'éponge maintenant, un ami plus tard.', 'Si ça accroche, on dira que c\'est caramélisé.', 'Lave-toi les mains avant de te frotter les yeux. Surtout après le piment.'],
+  envie: ['Demande déposée. Le comité délibère.', 'C\'est entendu. Le comité a faim aussi.', 'Noté. Prière de mettre la table en échange.'],
+  magasin: ['« J\'y vais juste pour du lait » : 47 € plus tard.', 'Le meilleur magasin est celui où l\'on trouve à se garer.', 'Celui qui a la carte de fidélité a le pouvoir.'],
+  direct: ['Au marché, dire bonjour fait tomber une carotte de plus.', 'Ici, la tomate a un prénom.', 'Arriver tôt : du choix. Arriver tard : des prix.'],
+  comparer: ['Trois centimes d\'écart, dix kilomètres de route. À méditer.', 'La vérité est au kilo, pas en gros sur l\'étiquette.'],
+  budget: ['Les gâteaux apéro sont une dépense de première nécessité. Défense de vérifier.', 'L\'argent ne fait pas le bonheur, mais il fait les courses.', 'On ne juge pas. On additionne.'],
+  recettes: ['Interdit de regarder avec le ventre vide.', 'Choisis avec les yeux, assume avec la vaisselle.', 'Tout a l\'air facile, vu d\'ici.', 'Aucune ne s\'appelle « des pâtes, comme hier ».'],
+  rien: ['Même le moteur de recherche a faim.', 'Introuvable. Comme le couvercle du petit plat.'],
+  minuteur: ['C\'est parti. Ne t\'éloigne pas « juste deux minutes ».', 'Je surveille. Toi, tu peux souffler.', 'Le compte à rebours est lancé. Pas de pression.']
+};
+const vu = {}; export function mot(k, graine) { const L = M[k] || []; if (!L.length) return ''; if (graine != null) return L[Math.abs([...String(graine)].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7)) % L.length]; let x; do x = L[Math.floor(Math.random() * L.length)]; while (L.length > 1 && x === vu[k]); return vu[k] = x; }

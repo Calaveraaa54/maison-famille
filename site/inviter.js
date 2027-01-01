@@ -1,0 +1,26 @@
+// Inviter quelqu'un à jouer : une vraie notification sur son téléphone, et une carte dans l'application s'il y est déjà.
+const lu = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, poser = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+export const DUREE = 2 * 36e5;
+// o : { h, icone, av, nomDe, moi(), qui(), evenements(), envoyer(j), pousser(qui, titre, texte, adresse), joignable(k), lien(adresse), toast, jeux: [{ k, n, o }] }
+export function creerInvitations(o) {
+  const { h, icone: i } = o; let montree = '', carte = null; const faites = new Map(), jeu = k => o.jeux.find(x => x.k === k), adresse = k => `#${k}=&rejoindre=1`;
+  // Rejoindre : on ouvre le jeu et on s'installe, sans autre appui.
+  function rejoindre(k) { const x = jeu(k); if (!x) return; if (x.o.rejoindre) return x.o.rejoindre(); x.o.ouvrir(); setTimeout(() => document.querySelector('#jeu,#ddb,#pat,#exc')?.querySelector('[data-j=pret],[data-d=pret],[data-p=pret],[data-x=pret]')?.click(), 350); }
+  function ouvrir(k) {
+    const x = jeu(k); if (!x || !o.moi()) return; document.getElementById('inv')?.remove(); const d = document.createElement('dialog'); d.id = 'inv'; d.setAttribute('aria-label', 'Inviter à jouer'); document.body.append(d);
+    const autres = o.qui().filter(q => q !== o.moi()), fait = q => Date.now() - (faites.get(k + q) || 0) < 18e4;
+    const rendre = () => { d.innerHTML = `<div class="pkh"><h2>Inviter à jouer</h2><button class="bt r" data-iv="fin" aria-label="Fermer">${i('croix')}</button></div><p class="doux">${h(x.n)}</p>${autres.length ? `<div class="ivl">${autres.map(q => `<div class="ivp">${o.av(q, 48)}<span><b>${h(o.nomDe(q))}</b><small>${o.joignable(q) ? 'Reçoit une notification' : 'Le verra en ouvrant l\'application'}</small></span><button class="bt${fait(q) ? '' : ' p'}" data-iv="un" data-q="${h(q)}"${fait(q) ? ' disabled' : ''}>${fait(q) ? 'Invité' : 'Inviter'}</button></div>`).join('')}</div>${autres.length > 1 && !autres.every(fait) ? `<button class="bt p ivt" data-iv="tous">${i('cloche', 's')}Inviter tout le monde</button>` : ''}` : '<p>Personne d\'autre n\'a encore rejoint l\'application.</p>'}<button class="bt ivt" data-iv="lien">${i('partage', 's')}Envoyer le lien par message</button>`; };
+    const inviter = L => { L = L.filter(q => !fait(q)); if (!L.length) return; for (const q of L) faites.set(k + q, Date.now()); o.envoyer({ k: 'inv', v: k, q: L }); o.pousser(L, `${o.nomDe(o.moi())} t'invite à jouer`, `${x.n} : appuie pour rejoindre la partie.`, adresse(k)); try { navigator.vibrate?.(20); } catch { } rendre(); };
+    d.addEventListener('click', e => { const b = e.target.closest('[data-iv]'); if (e.target === d || b?.dataset.iv === 'fin') return d.close(); if (!b) return; if (b.dataset.iv === 'un') inviter([b.dataset.q]); else if (b.dataset.iv === 'tous') inviter(autres); else { const u = o.lien(adresse(k)); if (navigator.share) navigator.share({ title: x.n, text: `Viens jouer à « ${x.n} » avec nous :`, url: u }).catch(() => { }); else navigator.clipboard?.writeText(u).then(() => o.toast('Lien copié'), () => { }); } }); d.addEventListener('close', () => d.remove()); rendre(); d.showModal();
+  }
+  const recues = () => o.evenements().filter(e => e.j.k === 'inv' && Array.isArray(e.j.q) && jeu(e.j.v)).sort((a, b) => b.t - a.t);
+  // Une invitation reçue pendant que l'application est ouverte : une carte en haut de l'écran, par-dessus un éventuel jeu.
+  function maj() {
+    const moi = o.moi(); if (!moi) return; const vues = lu('inv-vues', []), e = recues().find(x => x.par !== moi && x.j.q.includes(moi) && Date.now() - x.t < DUREE && !vues.includes(x.id)); if (!e || montree === e.id) return; const x = jeu(e.j.v), r = x.o.resume?.(); if (x.o.ouvert()) { poser('inv-vues', [...vues, e.id].slice(-40)); return; }
+    if ([...document.querySelectorAll('dialog[open]')].some(z => z.id === 'demande')) return; montree = e.id; carte?.remove(); const c = carte = document.createElement('div'); c.className = 'ivc'; c.setAttribute('role', 'alert'); c.innerHTML = `${o.av(e.par, 48)}<span><b>${h(o.nomDe(e.par))} t'invite à jouer</b><small>${h(x.n)}${r?.t ? `<br>${h(r.t)}` : ''}</small></span><div><button class="bt" data-non>Plus tard</button><button class="bt p" data-oui>Rejoindre</button></div>`; ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(c); try { navigator.vibrate?.([30, 60, 30]); } catch { }
+    const fin = () => { poser('inv-vues', [...lu('inv-vues', []), e.id].slice(-40)); c.classList.add('part'); setTimeout(() => c.remove(), 300); }; c.querySelector('[data-non]').onclick = z => { z.stopPropagation(); fin(); }; c.querySelector('[data-oui]').onclick = z => { z.stopPropagation(); fin(); for (const w of [...document.querySelectorAll('dialog[open]')].reverse()) w.close(); setTimeout(() => rejoindre(e.j.v), 80); };
+  }
+  const journal = () => { const moi = o.moi(); return recues().filter(e => e.par !== moi && e.j.q.includes(moi)).slice(0, 8).map(e => ({ t: e.t, q: e.par, x: 't\'invite à jouer', s: jeu(e.j.v).n, v: o.jeux.indexOf(jeu(e.j.v)) })); };
+  const menage = () => { for (const e of recues()) if (e.par === o.moi() && Date.now() - e.t > 864e5) o.effacer(e.id); };
+  return { ouvrir, maj, journal, menage, rejoindre };
+}

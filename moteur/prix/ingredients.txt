@@ -1,0 +1,191 @@
+oignon|Oignon|fl|p|en:yellow-onions,en:onions|120|30||
+oignon-rouge|Oignon rouge|fl|p|en:red-onions|120|30||
+echalote|Échalote|fl|p|en:shallots|25|30||
+ail|Ail|fl|gousse|en:garlic|5|60||
+gingembre|Gingembre frais|fl|g|en:ginger||20||
+carotte|Carotte|fl|p|en:carrots|110|14||
+pdt|Pomme de terre|fl|g|en:potatoes||30||
+patate-douce|Patate douce|fl|g|en:sweet-potatoes||20||
+tomate|Tomate|fl|p|en:tomatoes|120|6||
+tomate-cerise|Tomates cerises|fl|g|en:cherry-tomatoes||6||
+courgette|Courgette|fl|p|en:zucchini|220|7||
+aubergine|Aubergine|fl|p|en:aubergines|280|7||
+poivron-rouge|Poivron rouge|fl|p|en:red-bell-peppers|180|8||
+poivron-vert|Poivron vert|fl|p|en:green-sweet-peppers|180|8||
+poireau|Poireau|fl|p|en:leeks|200|8||
+champignon|Champignons de Paris|fl|g|en:champignon-mushrooms,en:mushrooms||4||
+brocoli|Brocoli|fl|g|en:broccoli||5||
+chou-fleur|Chou-fleur|fl|p|en:cauliflowers|900|6||
+chou-blanc|Chou blanc|fl|p|en:cabbages,en:white-cabbages|1200|15||
+chou-vert|Chou vert|fl|p|en:cabbages,en:green-cabbages|1200|10||
+navet|Navet|fl|p|en:turnip|120|10||
+celeri-branche|Céleri branche|fl|g|en:celery-stalk||8||celeri
+potimarron|Potimarron|fl|g|en:red-kuri-squash||40||
+butternut|Courge butternut|fl|g|en:butternut-squashes||40||
+epinard|Épinards frais|fl|g|en:spinachs||3||
+haricot-vert|Haricots verts|fl|g|en:green-beans||5||
+concombre|Concombre|fl|p|en:cucumbers|350|7||
+salade|Salade batavia ou laitue|fl|p|fr:batavia,en:lettuces|300|4||
+roquette|Roquette|fl|g|en:rocket||3||
+endive|Endive|fl|p|en:endives|130|7||
+fenouil|Fenouil|fl|p|en:fennel-bulbs|250|7||
+avocat|Avocat|fl|p|en:avocados|200|4||
+radis|Radis (botte)|fl|p|en:radishes|250|4||
+betterave|Betterave cuite|fl|g|en:beetroot||10||
+citron|Citron jaune|fl|p|en:lemons|120|20||
+citron-vert|Citron vert|fl|p|en:limes|70|15||
+orange|Orange|fl|p|en:oranges|200|15||
+pomme|Pomme|fl|p|en:apples|160|20||
+poire|Poire|fl|p|en:pears|170|7||
+banane|Banane|fl|p|en:bananas|150|5||
+mangue|Mangue|fl|p|en:mangoes|400|5||
+ananas|Ananas|fl|p|en:pineapple|1200|5||
+fraise|Fraises|fl|g|en:strawberries||2||
+framboise|Framboises|fl|g|en:raspberries||2||
+persil|Persil (botte)|fl|botte|en:parsley|40|6||
+coriandre|Coriandre fraîche (botte)|fl|botte|en:coriander,en:fresh-coriander|30|5||
+menthe|Menthe fraîche (botte)|fl|botte|en:mint,en:fresh-mint|30|5||
+basilic|Basilic frais (botte)|fl|botte|en:basil,en:fresh-basil|25|5||
+cebette|Oignons nouveaux (botte)|fl|botte|en:scallions|150|6||
+piment|Piment frais|fl|p|en:chili-peppers|10|10||
+boeuf-bourguignon|Bœuf à mijoter (paleron, macreuse)|bv|g|en:beef-meat,en:stewing-beef||3|viande|
+boeuf-hache|Bœuf haché 5 à 15 %|bv|g|en:ground-beef-meats,en:ground-beef-steaks,en:minced-beef||1|viande|
+boeuf-steak|Bœuf à griller (rumsteck, bavette)|bv|g|en:beef-steaks,en:rumsteaks||3|viande|
+veau-blanquette|Veau à blanquette (épaule, tendron)|bv|g|en:veal-meat||3|viande|
+agneau-epaule|Épaule ou collier d'agneau|bv|g|en:lamb-meat||3|viande|
+agneau-hache|Agneau haché|bv|g|en:ground-lamb-meat||1|viande|
+poulet-filet|Filet de poulet|bv|g|en:chicken-breasts,en:raw-chicken-breasts,en:chicken-breast-fillets||3|viande|
+poulet-cuisse|Cuisses de poulet|bv|g|en:chicken-thighs,en:chicken-legs||3|viande|
+poulet-entier|Poulet fermier entier|bv|g|en:whole-chickens,en:chickens||3|viande|
+dinde-escalope|Escalope de dinde|bv|g|en:turkey-cutlets,en:turkey-breasts||3|viande|
+canard-confit|Cuisses de canard confites|bv|p|en:duck-confits,fr:confits-de-canard|300|200|viande|
+porc-echine|Échine de porc|bv|g|en:pork-shoulder,en:pork-meat||3|viande,porc|
+porc-filet|Filet mignon de porc|bv|g|en:pork-tenderloin,en:pork-loins||3|viande,porc|
+lardon|Lardons fumés|bv|g|en:lardons,en:smoked-lardons,en:bacon-lardons||12|viande,porc|
+saucisse-toulouse|Saucisse de Toulouse|bv|g|en:toulouse-sausages,fr:saucisses-de-toulouse||4|viande,porc|
+saucisse-morteau|Saucisse fumée à cuire|bv|g|fr:saucisses-de-morteau,en:smoked-sausages||20|viande,porc|
+chair-saucisse|Chair à saucisse|bv|g|fr:chairs-a-saucisse,en:sausage-meat||2|viande,porc|
+merguez|Merguez|bv|g|en:merguez||3|viande|
+jambon|Jambon blanc|bv|g|en:white-hams,en:prepared-hams||5|viande,porc|
+jambon-cru|Jambon cru|bv|g|en:dried-hams,en:prosciutto||20|viande,porc|
+pancetta|Pancetta ou guanciale|bv|g|en:pancetta,en:guanciale||20|viande,porc|
+saumon|Pavé de saumon|po|g|en:salmon-fillets,en:salmons,en:fresh-salmons||2|poisson|poisson
+cabillaud|Dos de cabillaud|po|g|en:cod-fillets,en:cods||2|poisson|poisson
+poisson-blanc|Poisson blanc surgelé (colin, merlu)|sg|g|en:frozen-fish-fillets,en:alaska-pollock-fillets,en:hake-fillets||180|poisson|poisson
+crevette|Crevettes décortiquées|sg|g|en:frozen-shrimps,en:peeled-shrimps,en:shrimps||180|poisson|crustaces
+moule|Moules|po|g|en:mussels||1|poisson|mollusques
+thon|Thon en boîte|ep|g|en:canned-tunas,en:canned-tuna,en:tunas||900|poisson|poisson
+sardine|Sardines en boîte|ep|g|en:canned-sardines||900|poisson|poisson
+anchois|Filets d'anchois|ep|g|en:anchovies,en:anchovy-fillets||200|poisson|poisson
+oeuf|Œuf|fr|p|en:chicken-eggs,en:free-range-chicken-eggs,en:eggs|55|25||oeufs
+lait|Lait demi-écrémé|fr|ml|en:semi-skimmed-milks,en:milks||6||lait
+beurre|Beurre doux|fr|g|en:unsalted-butters,en:butters||30||lait
+creme-epaisse|Crème fraîche épaisse|fr|g|en:creme-fraiche,en:fresh-creams,fr:cremes-fraiches-epaisses||12||lait
+creme-liquide|Crème liquide entière|fr|ml|en:liquid-creams,fr:cremes-liquides,en:creams||8||lait
+yaourt|Yaourt nature|fr|g|en:plain-yogurts,en:yogurts||12||lait
+yaourt-grec|Yaourt grec|fr|g|en:greek-style-yogurts||12||lait
+fromage-blanc|Fromage blanc|fr|g|en:fromages-blancs,fr:fromages-blancs||10||lait
+mascarpone|Mascarpone|fr|g|en:mascarpone||12||lait
+ricotta|Ricotta|fr|g|en:ricotta||8||lait
+gruyere|Emmental ou comté râpé|fr|g|en:grated-cheese,en:emmentaler,en:grated-emmental||20||lait
+parmesan|Parmesan|fr|g|en:parmigiano-reggiano,en:parmesan||40||lait
+mozzarella|Mozzarella|fr|g|en:mozzarella||10||lait
+feta|Feta|fr|g|en:feta||15||lait
+reblochon|Reblochon|fr|g|fr:reblochons,en:reblochon||12||lait
+raclette|Fromage à raclette|fr|g|fr:raclettes,en:raclettes||15||lait
+cheddar|Cheddar|fr|g|en:cheddar-cheese||20||lait
+chevre|Bûche de chèvre|fr|g|en:goat-cheeses,fr:buches-de-chevre||12||lait
+tofu|Tofu ferme|fr|g|en:tofu,en:plain-tofu||20||soja
+pate-brisee|Pâte brisée|fr|p|en:shortcrust-pastry,fr:pates-brisees|230|15||gluten
+pate-feuilletee|Pâte feuilletée|fr|p|en:puff-pastry-sheets,fr:pates-feuilletees|230|15||gluten
+pate-pizza|Pâte à pizza|fr|p|en:pizza-dough,fr:pates-a-pizza|260|12||gluten
+pates|Pâtes sèches|ep|g|en:pastas,en:dry-pastas,en:durum-wheat-pasta||700||gluten
+spaghetti|Spaghetti|ep|g|en:spaghetti||700||gluten
+lasagne|Feuilles de lasagnes|ep|g|en:lasagna-sheets,en:lasagne-sheets,fr:lasagnes-a-garnir||700||gluten
+nouilles|Nouilles de blé ou aux œufs|ep|g|en:noodles,en:egg-noodles||400||gluten,oeufs
+nouilles-riz|Nouilles de riz|ep|g|en:rice-noodles||700||
+riz-long|Riz long ou basmati|ep|g|en:basmati-rices,en:long-grain-rices,en:rices||700||
+riz-rond|Riz rond|ep|g|en:round-grain-rices,fr:riz-ronds,en:short-grain-rices||700||
+riz-arborio|Riz arborio|ep|g|en:arborio-rices,fr:riz-a-risotto||700||
+semoule|Semoule moyenne (couscous)|ep|g|en:couscous,en:semolinas,fr:semoules-moyennes||600||gluten
+boulgour|Boulgour|ep|g|en:bulgur,en:bulgurs||600||gluten
+quinoa|Quinoa|ep|g|en:quinoa||600||
+lentille|Lentilles vertes|ep|g|en:green-lentils,en:lentils||700||
+lentille-corail|Lentilles corail|ep|g|en:red-lentils||700||
+pois-chiche|Pois chiches en boîte (égouttés)|ep|g|en:canned-chickpeas,en:chickpeas||900||
+haricot-rouge|Haricots rouges en boîte (égouttés)|ep|g|en:canned-red-beans,en:red-beans,en:canned-kidney-beans||900||
+haricot-blanc|Haricots blancs lingots secs|ep|g|en:white-beans,en:dried-white-beans||700||
+farine|Farine de blé T55|ep|g|en:wheat-flours,en:flours||250||gluten
+maizena|Fécule de maïs|ep|g|en:corn-starch,en:cornstarch||500||
+chapelure|Chapelure|ep|g|en:breadcrumbs,en:bread-crumbs||200||gluten
+tomate-pelee|Tomates pelées ou concassées en boîte|ep|g|en:peeled-tomatoes,en:canned-tomatoes,en:chopped-tomatoes||900||
+concentre-tomate|Concentré de tomate|ep|g|en:tomato-pastes,en:tomato-paste||60||
+coulis|Coulis de tomate (passata)|ep|g|en:tomato-purees,en:passata,en:tomato-coulis||700||
+lait-coco|Lait de coco|ep|ml|en:coconut-milks,en:coconut-milk||700||
+mais|Maïs en boîte (égoutté)|ep|g|en:canned-sweet-corn,en:sweet-corn,en:canned-corn||900||
+petit-pois|Petits pois surgelés|sg|g|en:frozen-green-peas,en:frozen-peas,en:garden-peas||300||
+olive-noire|Olives noires|ep|g|en:black-olives||90||
+olive-verte|Olives vertes|ep|g|en:green-olives||90||
+capre|Câpres|ep|g|en:capers||180||
+cornichon|Cornichons|ep|g|en:pickled-gherkins,en:pickles,fr:cornichons||180||
+puree-cacahuete|Beurre de cacahuète|ep|g|en:peanut-butters,en:peanut-butter||180||arachides
+cacahuete|Cacahuètes grillées|ep|g|en:peanuts,en:roasted-peanuts||180||arachides
+tortilla|Tortillas de blé|ep|p|en:wheat-tortillas,en:tortillas|40|30||gluten
+bouillon-volaille|Bouillon de volaille (cube)|co|cube|en:chicken-broths,en:chicken-stock-cubes,en:bouillon-cubes|10|600||celeri
+bouillon-legumes|Bouillon de légumes (cube)|co|cube|en:vegetable-broths,en:vegetable-stock-cubes,en:bouillon-cubes|10|600||celeri
+bouillon-boeuf|Bouillon de bœuf (cube)|co|cube|en:beef-broths,en:beef-stock-cubes,en:bouillon-cubes|10|600||celeri
+huile-olive|Huile d'olive|co|ml|en:extra-virgin-olive-oils,en:olive-oils||400||
+huile|Huile de tournesol|co|ml|en:sunflower-oils||400||
+vinaigre|Vinaigre de vin|co|ml|en:wine-vinegars,en:vinegars,en:red-wine-vinegars||900||
+vinaigre-balsamique|Vinaigre balsamique|co|ml|en:balsamic-vinegars||900||
+moutarde|Moutarde de Dijon|co|g|en:dijon-mustards,en:mustards||180||moutarde
+sauce-soja|Sauce soja|co|ml|en:soy-sauces||365||soja,gluten
+nuoc-mam|Sauce nuoc-mâm|co|ml|en:fish-sauces||365|poisson|poisson
+worcestershire|Sauce Worcestershire|co|ml|en:worcestershire-sauces||365|poisson|poisson
+mayonnaise|Mayonnaise|co|g|en:mayonnaises||60||oeufs,moutarde
+harissa|Harissa|co|g|en:harissa,en:harissas||60||
+miel|Miel|su|g|en:honeys||900||
+sel|Sel fin|co|g|en:table-salts,en:salts||2000||
+poivre|Poivre moulu|co|g|en:peppers,en:ground-black-peppers,en:black-peppers||500||
+cumin|Cumin moulu|co|g|en:cumin,en:ground-cumin||500||
+curcuma|Curcuma|co|g|en:turmeric,en:turmeric-powder||500||
+paprika|Paprika doux|co|g|en:paprika||500||
+curry|Curry en poudre|co|g|en:curry-powder,en:curry||500||moutarde
+cannelle|Cannelle|co|g|en:cinnamon,en:ground-cinnamon||500||
+muscade|Noix de muscade|co|g|en:nutmeg||700||
+piment-poudre|Piment ou Cayenne en poudre|co|g|en:cayenne-pepper,en:chili-powder||500||
+ras-el-hanout|Ras el hanout|co|g|en:ras-el-hanout||500||
+garam-masala|Garam masala|co|g|en:garam-masala||500||
+origan|Origan séché|co|g|en:oregano||500||
+thym|Thym séché|co|g|en:thyme||500||
+laurier|Laurier (feuilles)|co|feuille|en:bay-leaves|0.3|500||
+herbes-provence|Herbes de Provence|co|g|fr:herbes-de-provence||500||
+safran|Safran (dosette)|co|dosette|en:saffron|0.1|600||
+sucre|Sucre en poudre|su|g|en:granulated-sugars,en:white-sugars,en:sugars||900||
+sucre-roux|Cassonade|su|g|en:brown-sugars,fr:cassonades||900||
+sucre-glace|Sucre glace|su|g|en:icing-sugars,en:powdered-sugars||900||
+sucre-vanille|Sucre vanillé (sachet)|su|sachet|en:vanilla-sugars|7.5|700||
+levure|Levure chimique (sachet)|su|sachet|en:baking-powders|11|400||
+levure-boulanger|Levure de boulanger sèche (sachet)|su|sachet|en:dry-bakers-yeasts,en:bakers-yeasts,en:yeasts|7|300||
+chocolat-noir|Chocolat noir pâtissier|su|g|en:dark-chocolates,en:baking-chocolates,fr:chocolats-patissiers||300||
+cacao|Cacao non sucré|su|g|en:unsweetened-cocoa-powders,en:cocoa-powders,en:cocoa-and-its-products||500||
+amande-poudre|Amandes en poudre|su|g|en:almond-powder,en:ground-almonds||180||coques
+amande-effilee|Amandes effilées|su|g|en:sliced-almonds,en:almonds||180||coques
+noix|Cerneaux de noix|su|g|en:walnuts,en:walnut-kernels||150||coques
+pignon|Pignons de pin|su|g|en:pine-nuts||120||
+raisin-sec|Raisins secs|su|g|en:raisins||300||
+pruneau|Pruneaux|su|g|en:prunes||180||
+abricot-sec|Abricots secs|su|g|en:dried-apricots||180||sulfites
+datte|Dattes|su|g|en:dates||120||
+fleur-oranger|Eau de fleur d'oranger|su|ml|en:orange-blossom-water,fr:eaux-de-fleur-d-oranger||700||
+biscuit-cuiller|Biscuits à la cuillère|su|g|en:ladyfingers,fr:biscuits-a-la-cuillere||120||gluten,oeufs
+speculoos|Spéculoos|su|g|en:speculoos||150||gluten
+flocon-avoine|Flocons d'avoine|su|g|en:rolled-oats,en:oat-flakes||250||gluten
+cafe|Café|su|g|en:ground-coffees,en:coffees||120||
+pain|Baguette tradition|bo|p|en:traditional-french-baguettes,en:baguettes|250|1||gluten
+pain-mie|Pain de mie|bo|g|en:sliced-breads,en:white-breads,en:sandwich-breads||8||gluten
+pain-burger|Pains à burger|bo|p|en:hamburger-buns|75|8||gluten,sesame
+sesame|Graines de sésame|ep|g|en:sesame-seeds,en:sesame||180||sesame
+huile-sesame|Huile de sésame|co|ml|en:sesame-oils||300||sesame
+vin-rouge|Vin rouge pour cuisson|bs|ml|en:red-wines||4|alcool|sulfites
+vin-blanc|Vin blanc sec pour cuisson|bs|ml|en:white-wines||4|alcool|sulfites

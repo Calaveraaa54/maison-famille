@@ -1,0 +1,28 @@
+name: Publier le site
+on:
+  push: { branches: [main], paths: ['site/**', 'moteur/**', '.github/workflows/publier.yml'] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: publier, cancel-in-progress: true }
+jobs:
+  publier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: { name: github-pages, url: '${{ steps.site1.outputs.page_url || steps.site2.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --test moteur/essais.test.mjs
+      - run: npm i --no-save --silent playwright@latest && npx playwright install --with-deps webkit > /dev/null && node moteur/safari.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: site1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.site1.outcome == 'failure'
+        run: sleep 45
+      - id: site2
+        if: steps.site1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+# Version 10, 29 décembre 2026

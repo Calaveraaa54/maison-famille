@@ -1,0 +1,16 @@
+name: Rendu du film
+on: { push: { branches: [rendu] } }
+permissions: { contents: write }
+jobs:
+  plats:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu; pip install -q open_clip_torch duckdb requests pillow
+      - run: python -u chercher.py
+      - run: |
+          cd s; git init -q; git checkout -qb rendu-images2; git config user.name maison-famille; git config user.email maison@example.invalid; git add -A; git commit -qm images
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rendu-images2

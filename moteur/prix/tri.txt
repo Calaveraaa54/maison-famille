@@ -1,0 +1,140 @@
+thon|thon.*(naturel|entier|albacore|listao)|rillette|salade|tomate|citron|huile|sauce|mousse|catalane|wrap|pizza|sandwich
+sardine|sardine.*(huile|olive)|rillette|marinade|tomate|piment
+anchois|filets? d.anchois|cr[eè]me|olive
+boeuf-hache|(viande|b[œo]e?uf|steak|steack).*hach|surg|bolog|lasagne|burger|v[ée]g[ée]tal|panini|raviol|farc
+boeuf-steak|(bavette|rumsteck|rumsteak|faux.?filet|entrec[oô]te|pi[èe]ce .* b[œo]e?uf|steak.*b[œo]e?uf)|hach|sauce|sandwich|chips
+boeuf-bourguignon|(bourguignon|paleron|macreuse|pot.?au.?feu|mijoter|joue de b)|cuisin|plat|sauce|pur[ée]e|surg|carotte|p[âa]tes|soupe|bouillon
+veau-blanquette|(blanquette|saut[ée] de veau|veau.*(?:[ée]paule|tendron))|riz|cuisin|sauce|plat|dinde|poisson|barquette
+agneau-epaule|agneau.*([ée]paule|collier|gigot|saut)|cuisin|navarin
+poulet-filet|(filets? de poulet|escalopes? de poulet|blancs? de poulet|aiguillettes? de poulet)|r[ôo]ti|pan[ée]|cuit|tranche|fum[ée]|curry|jambon|grill|marin|sandwich
+poulet-cuisse|(cuisses?|hauts? de cuisse|pilons?).*poulet|r[ôo]ti|cuit|marin|confit|cuisin
+poulet-entier|poulet.*(pr[êe]t.{0,3}(à|a).{0,3}cuire|fermier|entier|jaune|blanc)|r[ôo]ti|filet|cuisse|saucisse|chips|taboul|jambon|tranche|nouille|salade|aiguill|escalope|blanc de
+dinde-escalope|escalopes? de dinde|pan[ée]|cordon|cr[èe]me
+canard-confit|(confit.*canard|canard.*confit)|parmentier|cassoulet|g[ée]sier
+porc-echine|([ée]chine|r[ôo]ti|saut[ée]).*porc|cuit|cuisin|tranche fine
+porc-filet|filet mignon|s[ée]ch|fum|cuit|cro[uû]te|sauce
+lardon|(lardons?|allumettes?).*(fum|nat)|v[ée]g|quiche|tarte|dinde|volaille|poulet
+saucisse-toulouse|saucisses? de toulouse|cassoulet|lentille|haricot
+saucisse-morteau|(morteau|montb[ée]liard|saucisses? fum[ée]e)|lentille|choucroute|chips
+chair-saucisse|chair . saucisse|NON
+merguez|merguez|couscous|chips|pizza|v[ée]g
+jambon|(jambon).*(blanc|cuit|sup[ée]rieur|torchon|sans couenne)|sandwich|quiche|pizza|croque|p[âa]te|salade|d[ée]s|allumette|poulet|dinde
+jambon-cru|(jambon (cru|sec|serrano)|serrano|bayonne)|sandwich|pizza|salade|chips
+pancetta|(pancetta|guanciale)|p[âa]te|sauce|raviol
+saumon|(pav[ée]s?|filets?).*saumon|fum[ée]|oseille|sauce|cuisin|riz|brandade|tartare
+cabillaud|(dos|filets?|pav[ée]s?).*cabillaud|pan[ée]|sauce|cuisin|riz|beignet
+poisson-blanc|(filets?|c[oœ]{1,2}urs?).*(colin|merlu|lieu)|pan[ée]|sauce|beignet|cuisin|farin
+crevette|crevettes?.*(d[ée]cortiqu|cuite|rose|surg|enti)|cocktail|salade|chips|sauce|soupe|raviol|riz|nouille|nem
+moule|moules (de|fra|bouchot|enti|d.)|escab|gratin|g[âa]teau|cuisin|marini|mouclade
+oeuf|([œo]e?ufs?).*(plein air|sol|frais|bio|gros|moyen|poule)|p[âa]te|chocolat|dur|mayo|nouille|caille|kinder|surprise|lait
+lait|lait.*(demi|1.2|1/2).*|chocol|soja|coco|poudre|concentr|yaourt|riz|amande|croissance|infantile|ferment|biscuit|dessert
+beurre|beurre.*(doux|tendre|moul|barat)|sal[ée]|sel|cacahu|biscuit|all[ée]g|all[ée]e?g|petit|cookie|haricot|sabl|popcorn|teneur|cr[êe]pe|gal|ail|persil|madele|brioche|croissant
+creme-epaisse|cr[èe]me.*[ée]paisse|dessert|l[ée]g[èe]re|chocol|vanille|soja|v[ée]g
+creme-liquide|cr[èe]me.*(enti[èe]re|liquide|fleurette|30)|[ée]paisse|l[ée]g[èe]re|dessert|glac|soja|chantilly|v[ée]g|bomb|sous pression|oignon
+yaourt|ya[ho]?ourts?.*nature|sucr|grec|boire|fruit|vanille|soja|brass[ée].*fruit|coco|brebis|ch[èe]vre
+yaourt-grec|(grec|skyr).*nature|sauce|miel|fruit|vanille|coco|tzat
+fromage-blanc|fromages? blancs?.*(nature|lait|campagne|0|3)|fruit|vanille|concombre|miel|biscuit|coulis
+mascarpone|mascarpone|sauce|cr[èe]me au|p[âa]te|raviol|tirami|gorgon|dessert|tomate
+ricotta|ricotta|raviol|p[âa]tes?|sauce|tortel|[ée]pinard|pizza|cannel|dessert|citron
+gruyere|(emmental|gruy[èe]re|comt[ée]).*r[âa]p|sauce|p[âa]te|v[ée]g
+parmesan|(parmigiano|parmesan|grana)|sauce|p[âa]te|chips|raviol|biscuit|pesto|gressin|risotto
+mozzarella|moz+arella|pizza|sauce|p[âa]te|stick|raviol|salade|r[âa]p|billes pan|tomate|sandwich
+feta|feta|salade|olive|sauce|chips|quiche|feuillet|d[ée]s .* huile
+reblochon|reblochon|tartiflette|sauce|pizza|chips|quiche|ravi
+raclette|raclette|chips|charcut|sandwich|plateau|pomme|pizza|croque
+cheddar|cheddar|chips|burger v|sauce|sandwich|cracker|wrap|biscuit|macaroni|croque|popcorn|with
+chevre|(b[ûu]che|b[ûu]chette).*(ch[èe]vre)|mi.?ch|pizza|salade|quiche|miel
+tofu|tofu.*(nature|ferme)|fum|soyeux|marin|cuisin
+pate-brisee|p[âa]tes?.*bris[ée]e|quiche|feuil
+pate-feuilletee|p[âa]tes?.*feuillet[ée]e|quiche|tarte aux|bris
+pate-pizza|p[âa]te.{0,4}(à|a)?.{0,3}pizza|kit|sauce|gluten
+pates|(penne|coquillettes?|fusilli|farfalle|torsades?|tagliatelles?|macaroni|rigatoni)|sauce|poulet|jambon|fromage|carbo|bolo|saumon|frais|fra[iî]che|lentille|pois|salade|cuisin|express|gluten|thon|pesto|tomate|box|cup|basilic|l[ée]gume
+spaghetti|spaghet+is?|bolo|carbo|sauce|gluten|frais|fra[iî]che|konjac|lentille|pois|boulette
+lasagne|(lasagnes?.*(garnir|feuille|plaque|sem|[œo]e?uf|n[°o])|feuilles? .*lasagne)|bolo|saumon|[ée]pinard|viande|boeuf|b[œo]uf|l[ée]gume|surg|saut|frais
+nouilles|nouilles?.*(chinois|bl[ée]|[œo]e?uf|wok)|poulet|boeuf|b[œo]uf|soupe|saveur|instant|curry|crevette|l[ée]gume|cup|sauce|canard|kimchi|legumes|pim
+nouilles-riz|(vermicelles?|nouilles?|p[âa]tes?).*(de|au) riz|poulet|soupe|saveur|boeuf|sauce|cup|crevette|curry
+riz-long|riz.*(long|basmati|tha[iï]|jasmin|parfum)|poulet|tomate|curry|micro|express|cuisin|2 ?min|1 ?min|pr[êe]t|l[ée]gume|galette|cantonais|vinaigre|quinoa|chorizo
+riz-rond|riz.*(rond|dessert|au lait)|vanille|caramel|chocol|pot|cuisin|gourmand|sushi
+riz-arborio|(arborio|carnaroli|riz.*risotto)|champignon|parmesan|l[ée]gume|cuisin|safran|asperge
+semoule|(semoule|couscous).*(moyen|fin|gros|grain|bl[ée])|poulet|l[ée]gume|cuisin|merguez|lait|dessert|caramel|chocol|[ée]pice|pr[êe]t|taboul|raisin|pain|viande
+boulgour|boul?g[ho]+ur|cuisin|provenc|m[ée]diter|quinoa|pr[êe]t|lentille|l[ée]gume|galette
+quinoa|quinoa|gourmand|amand|cuisin|boulgour|chips|galette|riz|chocol|pr[êe]t|l[ée]gume|bl[ée]|pois|lentille|salade|m[ée]lange|express
+lentille|lentilles? (vertes?|blondes?)|cuisin|saucisse|pr[ée]par|carotte|petit sal|salade|chips|cuites?|soupe|curry|micro
+lentille-corail|lentilles? corail|soupe|dahl|dhal|curry|p[âa]te|fusil|penne|cuisin|coco|chips|galette|pur[ée]e
+pois-chiche|pois.?chiches?|curry|houm|falaf|sec|soupe|chips|farine|salade|cuisin|galette|p[âa]te|grill|ap[ée]r|tajine
+haricot-rouge|haricots? rouges?|chili|cuisin|fa[çc]on|sec|salade|riz|sauce|v[ée]g|galette
+haricot-blanc|(haricots? (blancs?|lingots?)|lingots?|mogettes?)|cuisin|tomate|cassoulet|saucisse|sauce|coco|canard|graisse
+farine|farine.*(bl[ée]|t ?55|t ?45|type|fluide)|gluten|sarrasin|compl[èe]te|mais|ma[iï]s|riz|pois|gressin|levure|g[âa]teau|pain|coco|seigle|[ée]peautre|t ?80|t ?110|t ?150|t ?65|cr[êe]pe
+maizena|(ma[iïî]zena|f[ée]cule|fleur de ma[iï]s|amidon)|pomme|terre|sauce|roux|tapioca|liant
+chapelure|chapelure|gluten|poulet|poisson|panko
+tomate-pelee|tomates?.*(pel[ée]|concass|pulpe|d[ée]s)|cerise|s[ée]ch|cuisin|sauce|basilic|farci|fra[iî]
+concentre-tomate|concentr[ée].*tomate|NON
+coulis|(coulis|passata|pur[ée]e).*tomate|basilic|cuisin|double|concentr|olive
+lait-coco|lait de coco|boisson|dessert|yaourt|shamp|gel|barista|curry|poudre|savon
+mais|ma[iïî]s.*(doux|grain|croquant)|galette|chips|pop|farine|semoule|salade|thon|soufflé|souffl|wrap|tortil|barbecue|mexic
+petit-pois|petits? pois|carotte|jardin|soupe|lardon|cuisin|cass[ée]|snack|chips|wasabi
+olive-noire|olives? noires?|tapenade|huile|pain|fuet|farcie|grecque ail|pizza
+olive-verte|olives? vertes?|tapenade|huile|pain|farcie|anchois|piment|fromage|citron|amande
+capre|c[âa]pres?|sauce|tapenade|anchois|raie|thon|sardine|maquereau
+cornichon|cornichons?|sauce|chips|burger|moutarde|olive|sandwich|mayon|rillet|jambon
+puree-cacahuete|(beurre|peanut|pur[ée]e).*(cacahu|butter|100)|cookie|barre|chocol|biscuit|cup|reese|amande|m&m|glace|bonbon
+cacahuete|cacahu[èe]tes?.*(grill|sal)|enrob|miel|caram|chocol|wasabi|barre|beurre|coque|cereal|m[ée]lange|curl|souffl|chili
+tortilla|(tortillas?|wraps?).*(bl[ée]|nature|x ?\d|\d)|chips|poulet|ma[iï]s|gluten|jambon|kit|thon|omelette|pomme|oeuf|fromage|saumon|dinde|c[ée]sar
+bouillon-volaille|(bouillon|kub).*(volaille|poule|poulet)|nouille|vermicelle|soupe|liquide|bio.*pou|poudre
+bouillon-legumes|(bouillon|kub).*l[ée]gumes?|nouille|vermicelle|soupe|liquide|poudre
+bouillon-boeuf|(bouillon|kub).*(b[œo]e?uf|or)|nouille|vermicelle|soupe|liquide|poudre|dor|organ
+huile-olive|huiles? d.?olives?|sardine|thon|spray|chips|ail|basilic|truffe|savon|tomate|artichaut|maquereau|olives? |piment|citron|anchois
+huile|huile.*tournesol|sardine|thon|spray|chips|ol[ée]ique|vierge|frit|m[ée]lange|colza|lin
+vinaigre|vinaigre.*(vin|cidre|alcool)|balsa|velours|m[ée]nager|framboise|moutarde|cornichon|chips|riz|xeres|x[ée]r[èe]s|estragon|[ée]chalote
+vinaigre-balsamique|balsamique|velours|cr[èe]me|sauce|chips|oignon|moutarde|figue|condiment blanc|vinaigrette
+moutarde|moutarde.*(dijon|forte|fine)|ancienne|miel|sauce|chips|betterave|lapin|poulet|douce|estragon|cassis|viande|porc|vinaigrette
+sauce-soja|sauce soja|sucr|salade|teriyaki|sushi|nouille|chips|poulet|edamame
+nuoc-mam|(nu[oơ]c.?m[aâắ]m|sauce (de )?poisson|fish sauce)|nem
+worcestershire|worcester|chips|NON
+mayonnaise|mayonnaise|thon|oeuf|[œo]ufs? |sandwich|poulet|chips|l[ée]g[èe]re|all[ée]g|wasabi|curry|surimi|ail|burger|frites|v[ée]g|salade|crabe|bulot
+harissa|harissa|sardine|thon|houmous|chips|olive|sauce burger|mayo
+miel|miel.*(fleur|for[êe]t|montagne|acacia|liquide|cr[ée]meux|apicult|ch[âa]taign)|c[ée]r[ée]al|yaourt|biscuit|nougat|bonbon|moutarde|pain|vinaigre|barre|granola|savon|sirop|muesli|jambon|avoine|chocol
+sel|^(le )?sel.*(fin|gu[ée]rande|mer|cuisine|table|iod|gros)|beurre|chips|chocol|caramel|c[ée]leri|herbe|amande|cacahu|biscuit|poivre|bain|cr[âa]ck|lave|vaisselle|regen|r[ée]g[ée]n|adouc
+poivre|^poivre.*(noir|moulu|grain|gris)|sauce|chips|p[âa]t[ée]|saucisson|fromage|cajou|steak|sel|citron|moulin|m[ée]lange
+cumin|cumin|gouda|fromage|houmous|chips|carotte|pain|graines?|m[ée]lange|olive
+curcuma|curcuma|infusion|th[ée]|jus|g[ée]lule|gingembre|shot|lait|soupe|miel|moutarde|galette
+paprika|paprika|chips|fum[ée]|noix|cajou|houmous|poulet|cacahu|sauce|tortil|pringles|snack|saucisson
+curry|^(poudre de )?curry|poulet|sauce|p[âa]te|riz|pois|l[ée]gume|nouille|soupe|chips|lentille|cajou|roux|mayo|wrap
+cannelle|cannelle|compote|biscuit|c[ée]r[ée]al|roul|pomme|th[ée]|infusion|sucre|gaufre|brioche|donut|yaourt|chewing|dentif|bougie|sp[ée]cu|b[âa]ton
+muscade|muscade|pur[ée]e|sauce|NON
+piment-poudre|piment.*(cayenne|poudre|moulu|fort|espelette)|chips|saucis|sauce|fromage|huile|chocol|p[âa]t[ée]|olive|thon
+ras-el-hanout|ras.?el.?hanout|couscous|chips|houmous|pois
+garam-masala|garam.?masala|sauce|p[âa]te|lentille|poulet
+origan|origan|chips|olive|cracker|feta|gressin|tomate|bruschet|mozza
+thym|^thym|infusion|citron|tisane|miel|olive|chips|sirop|savon|chèvre
+laurier|laurier|savon|olive|sardine|NON
+herbes-provence|herbes de provence|chips|fromage|olive|sauciss|jambon|poulet|tomate|cracker|boursin|vinaigrette|cuisine|surg
+sucre|sucre.*(poudre|semoule|cristal|blanc)|glace|vanill|roux|canne|complet|morceau|gaufre|chewing|cannelle|barbe|p[ée]till|sirop|choco
+sucre-roux|(cassonade|sucre.*(roux|canne|blond))|morceau|sirop|biscuit|yaourt|glace|limonade|rhum|cola|petit
+sucre-glace|sucre glace|NON
+sucre-vanille|sucre.*vanill[ée]|yaourt|pudding|biscuit|gaufre
+levure|levure.*(chimique|alsa)|boulang|bi[èe]re|malt|farine|maltée
+levure-boulanger|levure.*boulang|farine|pain|bi[èe]re|malt
+chocolat-noir|(chocolat|noir).*(p[âa]tissier|dessert|corsé|cuisin)|lait|blanc|biscuit|cr[èe]me|mousse|pral|p[ée]pite|glac|caramel|liegeois|yaourt|galette
+cacao|(cacao.*(non sucr|100|maigre|pur|poudre)|van houten)|biscuit|lait|petit|chocolat noir|barre|c[ée]r[ée]al|nesquik|banania|poulain grand|ar[ôo]me|sucr[ée] |tablette|beurre|boisson|yaourt
+amande-poudre|(amandes?.*poudre|poudre.*amandes?)|lait|cacao|biscuit
+amande-effilee|amandes?.*effil|c[ée]r[ée]al|chocol|NON
+noix|(cerneaux|noix).*(cerneau|noix|grenoble)|cajou|coco|p[ée]can|saint|jacques|muscade|chocol|macadam|pain|fromage|br[ée]sil|huile|lavage|jambon|m[ée]lange|salade|veau|b[œo]uf|comt|yaourt|sauce|cookie|biscuit|glace|roquefort|pesto
+pignon|pignons? de pin|pesto|salade|houmous|sauce|NON
+raisin-sec|raisins? secs?|(c[ée]r[ée]al|muesli|pain|chocol|noisette|semoule|cookie|biscuit|m[ée]lange|brioche)
+pruneau|pruneaux?|far|lapin|jus|compote|chocol|porc|biscuit|bacon|cr[èe]me|p[âa]t[ée]|yaourt|roul|cuisin|terrine
+abricot-sec|abricots?.*(s[ée]ch|sec|moelleux)|barre|c[ée]r[ée]al|compote|bio.*comp|yaourt|m[ée]lange|biscuit
+datte|dattes?|barre|cacao|sirop|chocol|boule|energy|p[âa]te|cookie|biscuit|amande|bar|noix|fourr|bacon|cajou
+fleur-oranger|fleurs? d.?oranger|biscuit|brioche|gel|savon|sirop|madel|yaourt|bougie|navette|lait|cr[êe]pe|infusion|th[ée]|douche|semoule|sabl
+biscuit-cuiller|(biscuits?.*(cuill|champagne)|boudoir|savoiardi)|NON
+speculoos|sp[ée]cul+oo?s|p[âa]te|tartin|glace|cr[èe]me|chocol|mousse|tarte|yaourt|dessert|cr[êe]pe|cookie|barre
+flocon-avoine|(flocons?.*avoine|avoine.*flocon|oat flakes)|lait|biscuit|barre|granola|muesli|chocol|galette|porridge|miel|pomme|instant|fruit
+cafe|caf[ée].*(moulu|arabica|grand)|capsule|dosette|soluble|glac|dessert|lait|liegeois|grain|instant|yaourt|bonbon|cappu|biscuit|filtre \d|chocol|latte|cr[èe]me
+pain-mie|pain de mie|sandwich|gluten|croque|sans cro[uû]te|garlic|poulet
+pain-burger|(pains?|buns?|brioche).*burger|poulet|sauce|cheese|boeuf|steak|v[ée]g|gluten|sandwich|chips|kit|cheddar|jambon
+sesame|(graines? de )?s[ée]same.*|(cracker|pain|huile|barre|gressin|biscuit|chips|p[âa]te|tahin|galette|cr[èe]me|sushi|halva|pur[ée]e|burger|fromage|wrap|nougat|poulet|sauce|toast|langue|choco)
+huile-sesame|huile.*s[ée]same|sardine|NON
+vin-rouge|(bordeaux|c[ôo]tes?.du.rh[ôo]ne|merlot|vin rouge|corbi[èe]res|cabernet|languedoc)|vinaigre|sauce|bi[èe]re|vinaigrette|ros[ée]|blanc|saucis|terrine|b[œo]uf|sans alcool|fromage
+vin-blanc|(sauvignon|chardonnay|vin blanc|muscadet|aligot[ée])|vinaigre|sauce|moutarde|rouge|moules|cuisin|sans alcool|p[âa]t[ée]|sardine|maquereau|thon|choucroute|chips|terrine|fromage|pinot
+pain|baguettes?.*(tradition)|garlic|ail|sandwich|surg|gluten
+persil|NON|NON

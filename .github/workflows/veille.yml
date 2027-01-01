@@ -1,0 +1,60 @@
+name: Veille immobilière
+on:
+  schedule:
+    - cron: '17 1,5,9,13,17,21 * * *'  # toutes les 4 heures (heure UTC)
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: veille, cancel-in-progress: false }
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    environment: { name: github-pages, url: '${{ steps.site1.outputs.page_url || steps.site2.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Retrouver les textes déjà lus (non publiés)
+        uses: actions/cache@v4
+        with: { path: prive, key: 'textes-${{ github.run_id }}', restore-keys: textes- }
+      - run: echo "DEPART=$(date +%s000)" >> "$GITHUB_ENV"
+      - name: Vérifier les règles de notation
+        run: node --test moteur/essais.test.mjs
+      - name: Chercher, noter, alerter
+        run: node moteur/veille.mjs --minutes=50
+        env:
+          NTFY_CANAL: ${{ secrets.NTFY_CANAL }}
+          FAMILLE_CODE: ${{ secrets.FAMILLE_CODE }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - name: Retrouver le lecteur de photos
+        uses: actions/cache@v4
+        continue-on-error: true
+        with: { path: ~/lecture-photos, key: lecture-photos-1 }
+      - name: Lire les photos des annonces (modèle libre, sur cette machine)
+        continue-on-error: true
+        timeout-minutes: 35
+        run: |
+          bash moteur/modele.sh
+          npm install --no-save --no-package-lock --silent sharp
+          node moteur/photos.mjs --minutes=25 --paralleles=1
+          pkill llama-server || true
+          rm -rf node_modules
+          node moteur/veille.mjs --hors-ligne
+      - name: Enregistrer l'historique
+        run: bash moteur/enregistrer.sh
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: site1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.site1.outcome == 'failure'
+        run: sleep 45
+      - id: site2
+        if: steps.site1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - name: Prévenir les téléphones abonnés, seulement s'il y a du nouveau
+        continue-on-error: true
+        run: node moteur/reveil.mjs "$DEPART"
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/

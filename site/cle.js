@@ -1,0 +1,10 @@
+// Entrer avec son visage, son doigt ou le code du téléphone. La clé d'accès est rangée par le téléphone lui-même (trousseau iCloud ou compte Google) :
+// elle suit la personne sur tous ses appareils et dans l'application épinglée. Rien n'est envoyé à un serveur.
+const enc = new TextEncoder(), dec = new TextDecoder(), alea = n => crypto.getRandomValues(new Uint8Array(n)), CODE = /^[\w-]{20,60}$/;
+export const possible = () => !!window.PublicKeyCredential && !!navigator.credentials && isSecureContext;
+export const nomCle = () => /iPhone/.test(navigator.userAgent) ? 'Face ID' : /iPad|Macintosh/.test(navigator.userAgent) ? 'Face ID ou Touch ID' : /Windows/.test(navigator.userAgent) ? 'Windows' : 'ton empreinte';
+export const faite = moi => { try { return localStorage.getItem('cle-ok') === moi; } catch { return true; } };
+const noter = moi => { try { localStorage.setItem('cle-ok', moi); } catch { } };
+export async function dispo() { try { return possible() && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch { return false; } }
+export async function creer(code, moi, nom) { if (!CODE.test(code)) return false; let id = enc.encode(code + '|' + moi); if (id.length > 64) id = enc.encode(code); const c = await navigator.credentials.create({ publicKey: { challenge: alea(32), rp: { name: 'Projet en famille' }, user: { id, name: nom, displayName: nom }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' }, attestation: 'none', timeout: 120000 } }); if (c) noter(moi); return !!c; }
+export async function lire() { const c = await navigator.credentials.get({ publicKey: { challenge: alea(32), allowCredentials: [], userVerification: 'required', timeout: 120000 } }), [code, moi = ''] = dec.decode(c?.response?.userHandle || new Uint8Array()).split('|'); if (!CODE.test(code)) return null; if (moi) noter(moi); return { code, moi: /^[a-z0-9-]{1,40}$/.test(moi) ? moi : '' }; }

@@ -1,0 +1,13 @@
+// Passer d'un endroit à l'autre : l'image qu'on touche devient l'image de la page où l'on arrive. On plonge dedans, on en ressort. Jamais d'écran intermédiaire, jamais de porte, jamais de titre plein écran.
+// Le navigateur fait le mouvement (View Transitions) : fluide même pendant que la page se construit. Sans lui, un simple fondu.
+const R = document.documentElement, calme = matchMedia('(prefers-reduced-motion:reduce)'); let touche = null, enCours = 0;
+const vu = e => { if (!e?.isConnected) return false; const r = e.getBoundingClientRect(); return r.width > 20 && r.height > 20 && r.bottom > 40 && r.top < innerHeight - 40 && getComputedStyle(e).visibility !== 'hidden'; };
+export const possible = () => !!document.startViewTransition && !calme.matches && !document.hidden && !window.LEGER && !enCours && !document.getElementById('ouv');
+// de : l'image touchée. f : ce qui change la page. vers : l'image d'arrivée, cherchée une fois la page changée. genre : plonge, remonte ou photo.
+export function passer(de, f, vers, genre = 'plonge') {
+  if (!possible() || !vu(de)) return false; const r = de.getBoundingClientRect(); enCours = 1; R.dataset.tr = genre; R.style.setProperty('--ox', r.left + r.width / 2 + 'px'); R.style.setProperty('--oy', r.top + r.height / 2 + 'px'); R.style.setProperty('--ray', (parseFloat(getComputedStyle(de).borderRadius) || 26) + 'px'); de.style.viewTransitionName = 'image'; let a = null; const fin = () => { enCours = 0; if (a) a.style.viewTransitionName = ''; de.style.viewTransitionName = ''; if (R.dataset.tr === genre) R.dataset.tr = ''; };
+  const t = document.startViewTransition(async () => { de.style.viewTransitionName = ''; f(); a = vers?.() || null; if (a && !vu(a)) a = null; if (a) { a.style.viewTransitionName = 'image'; const i = a.matches('img') ? a : a.querySelector('img'); if (i && !i.complete && i.src) await Promise.race([i.decode().catch(() => { }), new Promise(k => setTimeout(k, 260))]); } }); t.ready.catch(() => { }); t.finished.then(fin, fin); setTimeout(() => enCours && fin(), 1600); return true;
+}
+// La dernière photo touchée : une fiche ou une recette qui s'ouvre juste après en part.
+addEventListener('click', e => { const b = e.target.closest?.('[data-id],[data-co=recette]'); if (!b) return; const z = b.closest('article,li,.m,.rep,.corep') || b, i = b.querySelector('img') || [...z.querySelectorAll('img')].find(vu); touche = i && vu(i) ? { i, t: performance.now() } : null; }, true);
+export const avecPhoto = (f, vers) => { const s = touche; touche = null; if (!s || performance.now() - s.t > 1800 || !passer(s.i, f, vers, 'photo')) f(); };

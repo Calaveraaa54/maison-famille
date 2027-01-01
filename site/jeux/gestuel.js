@@ -1,0 +1,6 @@
+// Poser une main sur une poignée, un pied sur une barre : un membre à deux os qui va chercher sa cible.
+import * as T from './trois.js?v=101';
+const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), q = new T.Quaternion(), id = new T.Quaternion();
+export const viser = (s, i, dir, k = 1) => { a.copy(s.c.loc[i + 1].d).applyQuaternion(s.W[i]).normalize(); q.setFromUnitVectors(a, dir); if (k < 1) q.slerpQuaternions(id, q.clone(), k); s.W[i].premultiply(q); };
+// M : liste de { i: premier os (7 et 11 les bras, 14 et 18 les jambes), c: cible, p: côté du coude ou du genou, k: force }
+export function calculer(s, M = [], autre) { return s.calcule((i, S) => { autre?.(i, S); for (const m of M) { if (!m.k) continue; if (i === m.i) { const la = S.c.loc[i + 1].d.length() * S.ech, lb = S.c.loc[i + 2].d.length() * S.ech; b.copy(m.c).sub(S.P[i]); const d = Math.min(la + lb - .002, Math.max(.05, b.length())); b.normalize(); const co = Math.max(-1, Math.min(1, (la * la + d * d - lb * lb) / (2 * la * d))); c.copy(m.p).addScaledVector(b, -m.p.dot(b)).normalize(); c.multiplyScalar(Math.sqrt(1 - co * co)).addScaledVector(b, co); viser(S, i, c, m.k); } else if (i === m.i + 1) { b.copy(m.c).sub(S.P[i]).normalize(); viser(S, i, b, m.k); } } }).ecrit(); }
