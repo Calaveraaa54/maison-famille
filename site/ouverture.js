@@ -11,8 +11,8 @@
   window.DECOR = { relance: function () { } };
   function oter() { window.OUVFIN = Date.now(); if (o) { o.remove(); o = null; } R.classList.remove('film'); setTimeout(function () { R.classList.remove('pose', 'pose0'); }, 900); if (G) { var x = G.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); G = null; } }
   function fondu() { if (!o || fini) return; fini = 1; R.classList.add('pose'); R.classList.remove('film'); o.classList.add('ouvfin'); setTimeout(oter, 700); }
-  window.pret = function () { app = 1; try { sessionStorage.removeItem('relance'); } catch (e) { } if (saute || doux || !prete && performance.now() > 3200) fondu(); };
-  R.classList.add('film'); setTimeout(function () { if (!app && o) o.classList.add('ouvlg'); }, 4500); setTimeout(function re() { if (app) return fondu(); /* l'application n'est toujours pas arrivée : on recommence une fois tout seul, au lieu de montrer une page vide */ var d = 0; try { d = +sessionStorage.getItem('relance') || 0; if (!d) sessionStorage.setItem('relance', Date.now()); } catch (e) { d = 1; } if (!d && navigator.onLine !== false) return location.reload(); setTimeout(re, 1500); }, 14000);
+  window.pret = function () { app = 1; window.PARTI && PARTI(); setTimeout(function () { if (!prete) fondu(); }, Math.max(0, 3300 - performance.now())); /* les images du vol tardent : on entre sans elles */ if (saute || doux || !prete && performance.now() > 3200) fondu(); };
+  R.classList.add('film'); setTimeout(function () { if (!app && o) o.classList.add('ouvlg'); }, 4500); /* si l'application n'arrive pas : le gardien, dans index.html */
   if (saute || doux) { o.classList.add('vite'); if (saute) o.style.background = 'none'; return; } // après une mise à jour, on garde le fond de l'accueil : rien ne clignote
   o.onclick = function () { if (app) DM = DM || performance.now(); };
   var NV = ['1', '2', '3', '35', '4', '45', '5'], K = VUES[n], N = K.length - 1, F5 = VUES.p[VUES.p.length - 1], c = document.createElement('canvas'), g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });

@@ -48,3 +48,4 @@ body[data-page=toc] header.b{z-index:900!important}body[data-page=toc]:not(.enpa
 #v-toc{bottom:auto;height:max(100dvh,var(--ecran,0px))}.tts{height:max(100dvh,var(--ecran,0px))}
 /* Une photo en largeur remplit toute la largeur : plus jamais de marges vides autour, ni de note à moitié dehors */
 .tti.ttla>img{object-fit:cover}.ttw,.ttnb{right:16px}
+body.attd #v-toc::before{content:"Les maisons arrivent";position:absolute;inset:0;display:grid;place-items:center;color:#fff6e4;font:800 28px/1.1 var(--titre)}
