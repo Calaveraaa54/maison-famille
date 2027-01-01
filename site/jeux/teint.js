@@ -1,6 +1,6 @@
 // Ton sur ton : une couleur s'affiche, on a quinze secondes pour trouver la même chez soi et la prendre en photo. Le caméléon goûte et note.
 // Tout le décor se teint de la couleur demandée. La mesure se fait dans le téléphone (couleur.js), sans aucun service extérieur.
-import { rvb, hex, lab, deLab, ecart, note, dominante, COULEURS, nommer, tirage } from './couleur.js?v=114';
+import { rvb, hex, lab, deLab, ecart, note, dominante, COULEURS, nommer, tirage } from './couleur.js?v=115';
 let X, T, K, S, t, cam3, came, peau, peau2, fond, sol, yeux, langue, mou, coul, vise, parti, t0, man, phase, tir, res, tot, R0, dernS, photo, moiN, gob, lum, pp, clin, dit, ferme, perdant, finie, feuilles, corps;
 const REV = 3.6, CH = 15, h = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), pc = n => n.toFixed(1).replace('.', ',').replace(',0', ''), maj = s => s[0].toUpperCase() + s.slice(1), encre = c => { const l = lab(rvb(c))[0]; return l > 62 ? '#17171c' : '#ffffff'; };
 // ---- La caméra : ouverte une fois, gardée pour toutes les manches, coupée dès qu'on quitte le jeu. ----

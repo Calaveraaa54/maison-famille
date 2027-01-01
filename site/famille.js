@@ -16,7 +16,7 @@ async function reserve(c) { try { const b = await caches.open('famille-cle'), u 
 export function rejoindre(code, nom) { ecrireL('code', code); ecrireL('arbre', {}); ecrireL('attente', []); try { localStorage.removeItem('moi'); sessionStorage.setItem('prenom', nom || ''); } catch { } reserve(code).finally(() => { const u = new URL(location.href); u.searchParams.set('r', Date.now().toString(36)); u.hash = 'f=' + code; location.replace(u.href); }); }
 export async function demarrer(ecoute) {
   famille.ecoute = ecoute; famille.arbre = lireL('arbre', {});
-  try { famille.base = (await (await fetch('famille.json', { cache: 'no-cache' })).json()).base.replace(/\/$/, ''); } catch { }
+  const lue = fetch('famille.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { const b = j.base.replace(/\/$/, ''); ecrireL('base', b); return b; }).catch(() => ''); famille.base = lireL('base', '') || await Promise.race([lue, new Promise(f => setTimeout(() => f(''), 4000))]); // l'adresse est retenue : on n'attend le réseau que la toute première fois
   const f = params().get('f'); if (f && /^[\w-]{20,64}$/.test(f)) ecrireL('code', f); famille.code = lireL('code', ''); if (!famille.code) { const c = await reserve(); if (c) { ecrireL('code', c); famille.code = c; } } else reserve(famille.code);
   famille.partage = !!(famille.base && famille.code); if (!famille.partage) return;
   // Appareil qui connaît déjà la famille : affichage immédiat, le direct arrive ensuite. Premier passage : 5 s au plus.

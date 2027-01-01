@@ -11,8 +11,8 @@
   window.DECOR = { relance: function () { } };
   function oter() { window.OUVFIN = Date.now(); if (o) { o.remove(); o = null; } R.classList.remove('film'); setTimeout(function () { R.classList.remove('pose', 'pose0'); }, 900); if (G) { var x = G.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); G = null; } }
   function fondu() { if (!o || fini) return; fini = 1; R.classList.add('pose'); R.classList.remove('film'); o.classList.add('ouvfin'); setTimeout(oter, 700); }
-  window.pret = function () { app = 1; if (saute || doux || !prete && performance.now() > 3200) fondu(); };
-  R.classList.add('film'); setTimeout(function () { app = 1; fondu(); }, 12000);
+  window.pret = function () { app = 1; try { sessionStorage.removeItem('relance'); } catch (e) { } if (saute || doux || !prete && performance.now() > 3200) fondu(); };
+  R.classList.add('film'); setTimeout(function () { if (!app && o) o.classList.add('ouvlg'); }, 4500); setTimeout(function re() { if (app) return fondu(); /* l'application n'est toujours pas arrivée : on recommence une fois tout seul, au lieu de montrer une page vide */ var d = 0; try { d = +sessionStorage.getItem('relance') || 0; if (!d) sessionStorage.setItem('relance', Date.now()); } catch (e) { d = 1; } if (!d && navigator.onLine !== false) return location.reload(); setTimeout(re, 1500); }, 14000);
   if (saute || doux) { o.classList.add('vite'); if (saute) o.style.background = 'none'; return; } // après une mise à jour, on garde le fond de l'accueil : rien ne clignote
   o.onclick = function () { if (app) DM = DM || performance.now(); };
   var NV = ['1', '2', '3', '35', '4', '45', '5'], K = VUES[n], N = K.length - 1, F5 = VUES.p[VUES.p.length - 1], c = document.createElement('canvas'), g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
@@ -66,7 +66,7 @@
     if (m0 && m - m0 > 70 && !document.hidden) { gros++; if (gros === 2) fin0 *= .5; if (gros > 5) return fondu(); }
     if (m0 && m - m0 < 200) { lent = lent * .8 + (m - m0) * .2; if (++nim > 7 && lent > 21 && fin0 > .5) { fin0 *= .78; nim = 0; lent = 16; } } m0 = m;
     if (c.width !== Math.round(w * d) || c.height !== Math.round(hh * d)) { c.width = Math.round(w * d); c.height = Math.round(hh * d); g.viewport(0, 0, c.width, c.height); }
-    if (!DM && app && t > 1.45) DM = m; if (!DM && t > 8) return fondu();
+    if (!DM && app && t > 1.45) DM = m; 
     // On descend tout de suite, sans temps mort ; si l'application n'est pas prête, on finit de planer très doucement.
     var x = Math.min(1, t / 2.1), s = (1 - Math.pow(1 - x, 2.5)) * .955 + Math.min(.02, Math.max(0, t - 2.1) * .006), q = DM ? (m - DM) / 800 : 0; if (DM) s = s + (1 - s) * doucement(q * 1.2);
     var j = DM ? cible() : null; if (DM && !j) return fondu(); if (DM && !fini) { fini = 1; R.classList.add('pose', 'pose0', 'range'); R.classList.remove('film'); }

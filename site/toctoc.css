@@ -43,3 +43,8 @@ nav [data-on=toc]{position:relative;overflow:visible}nav [data-on=toc] .nic{disp
 @media(min-width:760px){.tts{width:min(480px,100%);margin-inline:auto;box-shadow:0 0 60px #0005}.tti{flex-basis:calc(480px/var(--ra))}#v-toc .ttm0 .ttmb{max-width:480px}.tpt h2{font-size:32px}}@media(max-height:700px){.tpt h2{font-size:24px}.tpt p{font-size:16px}.ttpe button{height:44px;width:62px}.tts{--act:54px}.tpve{display:none}}@media(prefers-reduced-motion:reduce){.tts *,.ttgd *,}
 .dscm{display:flex;gap:6px;background:var(--pale);border-radius:16px;padding:4px;margin-bottom:16px;max-width:440px}.dscm button{flex:1;text-align:center;justify-content:center;min-height:46px;border-radius:13px;font-weight:650;font-size:16px}.dscm [aria-pressed=true]{background:var(--carte);box-shadow:0 1px 4px #0003}
 .ttpe[hidden]{display:none}
+/* La barre du bas passe devant Toc Toc quoi qu'il arrive (elle disparaissait dessous, 1er janvier 2027) */
+body[data-page=toc] header.b{z-index:900!important}body[data-page=toc]:not(.enpage) header.b{position:fixed!important;top:0;left:0;right:0}html:not(.kb) body[data-page=toc] header.b nav{display:flex!important;visibility:visible!important;opacity:1!important}
+#v-toc{bottom:auto;height:max(100dvh,var(--ecran,0px))}.tts{height:max(100dvh,var(--ecran,0px))}
+/* Une photo en largeur remplit toute la largeur : plus jamais de marges vides autour, ni de note à moitié dehors */
+.tti.ttla>img{object-fit:cover}.ttw,.ttnb{right:16px}

@@ -163,7 +163,7 @@ dialog::backdrop{animation:fond .25s ease}
 .chi li.hors>b{text-decoration:line-through;color:var(--doux);font-weight:400}
 .plus1{margin-top:12px;border-radius:18px;background:var(--gris);padding:0 16px}.plus1 summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;padding-block:10px;list-style:none}.plus1 summary::-webkit-details-marker{display:none}.plus1 summary::after{content:'+';margin-left:auto;font-size:22px;font-weight:400;color:var(--doux)}.plus1[open] summary::after{content:'−'}.plus1[open]{padding-bottom:14px}.plus1 .tb,.bl>.tb{background:none}
 /* ==== Fenêtres : une carte aux bords ronds, posée entre l'en-tête et les rubriques toujours visibles ==== */
-:root{--nav:0px;--sat:env(safe-area-inset-top,0px);--tet:calc(54px + var(--sat))}
+:root{--nav:0px;--sat:max(env(safe-area-inset-top,0px),var(--sat0,0px));--tet:calc(54px + var(--sat))}
 body.enpage>main,body.enpage>#pan{display:none!important}
 body.enpage{background:var(--gris)}
 body.enpage>#fiche[data-page][open],body.enpage>#cmp[data-page][open]{position:relative;inset:auto;display:block;width:min(1120px,calc(100vw - 20px));height:auto;min-height:60dvh;margin:12px auto calc(var(--nav) + 28px);border-radius:30px;overflow:clip;overscroll-behavior:auto;border:1px solid light-dark(#00000014,#ffffff1f);box-shadow:0 18px 60px #0000002b;animation:poserF .46s cubic-bezier(.2,.9,.25,1)}
