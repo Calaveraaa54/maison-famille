@@ -47,3 +47,5 @@ La nuit des relous (2D) : dessins, décors, personnages et cartes entièrement g
 Police « Jersey 10 » et « Jersey 15 » : The Soft Type Project Authors, SIL Open Font License 1.1.
 
 Ouverture, fond de l'accueil et image Notre maison (v105, dossier jeux/vue) : maison, grange, lac, champs, nuages et lumieres modelises et calcules pour le projet avec Blender. Moutons et lama : voir plus haut.
+
+Haute vaisselle (v107, dossier jeux/vaisselle) : porcelaine, table, montgolfiere, satellite et nuages dessines et calcules pour le projet avec Blender.

@@ -1,6 +1,6 @@
 // Le monde de « La nuit des relous », dessiné au pixel : déplacements, tirs, relous, chefs, lumière, effets. Aucune image de synthèse : des planches de dessins, et un écran de poche agrandi.
 // Chacun calcule sa propre vie et ses propres tirs ; celui qui ouvre la partie fait bouger les relous. Lire ERREURS.md avant d'y toucher.
-import * as SO from './sons.js?v=106'; import { carte, LUM, CASE, alea } from './relous-cartes.js?v=106'; import { HEROS, RELOUS, LIEUX, lieuDe, tourDe, rang, manche, tirage, calcul, choisir, chefDe, miniDe } from '../relous-regles.js?v=106';
+import * as SO from './sons.js?v=107'; import { carte, LUM, CASE, alea } from './relous-cartes.js?v=107'; import { HEROS, RELOUS, LIEUX, lieuDe, tourDe, rang, manche, tirage, calcul, choisir, chefDe, miniDe } from '../relous-regles.js?v=107';
 const V = new URL(import.meta.url).searchParams.get('v') || '', PI = Math.PI, al = Math.random, hyp = Math.hypot, bor = (v, a, b) => v < a ? a : v > b ? b : v, V3 = k => ['r-' + k + '-1', 'r-' + k + '-2', 'r-' + k + '-3'], b36 = (n, l = 2) => Math.max(0, Math.min(36 ** l - 1, Math.round(n))).toString(36).padStart(l, '0'), d36 = s => parseInt(s, 36);
 const SONS = [...['fusil', 'pm', 'lame', 'hache', 'disque', 'eau', 'rayon', 'piqure', 'chair', 'chute', 'coup', 'boum', 'grogne', 'herbe'].flatMap(V3), ...[1, 2, 3, 4, 5, 6, 7, 8].map(i => 'r-xp-' + i), ...['piece', 'niveau', 'choix', 'manche', 'chef', 'victoire', 'defaite', 'soin', 'elan', 'piege', 'bouclier', 'foudre', 'coffre', 'verre', 'vache', 'cochon', 'chevre', 'oie', 'oie2', 'coq', 'chien', 'nuit', 'flamme'].map(k => 'r-' + k), 'berceuse', 'tension', 'laugh-1', 'laugh-2', 'slap-1', 'ice-1', 'squish-1', 'squish-2', 'ground-slam-1', 'ground-slam-2', 'spray-1'], CRI = { d: 'r-chien', o: ['r-oie', 'r-oie2'], h: 'r-chevre', c: 'r-cochon', s: 'r-cochon', V: 'r-vache', A: 'r-vache', B: 'r-coq' };
 // Les tirs et petits objets : dessinés ici, lettre par lettre.
@@ -190,4 +190,4 @@ export async function creerMonde({ canvas, nom, couleur, hud, choix, fin, dire, 
     ecran(x, y) { return [(x - ox) * ec, (y - oy) * ec]; }, fermer() { vivant = 0; cancelAnimationFrame(raf); SO.musique(0); SO.ambiance(0); ro.disconnect(); S.ph = 'arret'; vider(); } };
   function valeur(c) { return VAL(c); }
 }
-import { DONS } from '../relous-dons.js?v=106'; const VAL = c => DONS[c.k].v[c.r];
+import { DONS } from '../relous-dons.js?v=107'; const VAL = c => DONS[c.k].v[c.r];
