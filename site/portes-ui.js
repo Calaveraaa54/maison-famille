@@ -1,5 +1,5 @@
 // « Les cinq portes » : l'accueil du jeu, le choix du héros et de l'arme, l'affichage, les cadeaux, la partie à plusieurs, le bilan. Le monde lui-même est dans jeux/portes.js, les règles dans portes-regles.js.
-import { dire } from './arcade-mots.js?v=136'; import { MONDES, HEROS, ARMES, DONS, MOBS, NIVMAX, prixArme, forceArme, armesDe, finis, points } from './portes-regles.js?v=136';
+import { dire } from './arcade-mots.js?v=137'; import { MONDES, HEROS, ARMES, DONS, MOBS, NIVMAX, prixArme, forceArme, armesDe, finis, points } from './portes-regles.js?v=137';
 const V = new URL(import.meta.url).searchParams.get('v') || '', J0 = s => { try { return JSON.parse(s); } catch { return null; } }, lu = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, garde = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } }, nf = n => Math.round(n).toLocaleString('fr-FR'), mn = s => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, '0')}`;
 const PAR = { tir: 'par un tir', pics: 'sur des pics', zone: 'dans une explosion', flaque: 'dans une flaque' };
 export function creerPortes(o) {
