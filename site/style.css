@@ -332,8 +332,8 @@ dialog,dialog:focus,dialog:focus-visible{outline:none}
 /* Peu ou pas de résultats : ce qui bloque, en un appui */
 .s0t{margin:0 0 10px;font-weight:600}.s0l{display:grid;gap:8px;max-width:520px}.s0l button{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 14px 6px 16px;border-radius:14px;background:var(--fond);font-size:16px;font-weight:500;text-align:left}.s0l span{flex:1;min-width:0}.s0l b{color:var(--bleu);white-space:nowrap}.s0l .i{color:var(--doux)}
 @media(max-width:760px){#choix.pfx{width:calc(100vw - 16px);max-width:560px;height:calc(100dvh - var(--nav) - 74px)}}
-@media(max-width:480px){.bf{padding:0 11px;gap:6px;font-size:14.5px}.bf[data-pan=tri]>.i{display:none}}@media(max-width:400px){.bf{padding:0 11px;gap:6px;font-size:14.5px}.brf{gap:6px}.rang{min-width:40px;padding-left:8px}.rang b{font-size:22px}.t1{gap:8px}.bts{gap:5px}.bts .co,.bts .ajc{width:42px;height:42px}}
-#choix.pfx [aria-pressed=true] small{color:#fff;opacity:.88}#choix.pfx .lg[aria-pressed=true] small{color:var(--doux);opacity:1}.pfx .pfb .bt{white-space:nowrap}@media(max-width:400px){.bf[data-pan=site]>.i{display:none}.pfx .pfb .bt{padding-inline:10px;font-size:15.500px}}@media(max-width:350px){.fil .seg button{padding-inline:4px;font-size:13.500px}.une h3{font-size:21px}}
+@media(max-width:480px){.bf{padding:0 11px;gap:6px;font-size:14.5px}.bf[data-pan=tri]>.i:first-child{display:none}}@media(max-width:400px){.bf{padding:0 11px;gap:6px;font-size:14.5px}.brf{gap:6px}.rang{min-width:40px;padding-left:8px}.rang b{font-size:22px}.t1{gap:8px}.bts{gap:5px}.bts .co,.bts .ajc{width:42px;height:42px}}
+#choix.pfx [aria-pressed=true] small{color:#fff;opacity:.88}#choix.pfx .lg[aria-pressed=true] small{color:var(--doux);opacity:1}.pfx .pfb .bt{white-space:nowrap}@media(max-width:400px){.bf[data-pan=site]>.i:first-child{display:none}.pfx .pfb .bt{padding-inline:10px;font-size:15.500px}}@media(max-width:350px){.fil .seg button{padding-inline:4px;font-size:13.500px}.une h3{font-size:21px}}
 
 /* Réactions aux messages */
 .rac{display:inline-flex;gap:2px;align-items:center;min-height:28px;padding:2px 7px;margin:-11px 10px 0;border-radius:99px;background:var(--carte,var(--fond));box-shadow:0 0 0 1.5px var(--fond),0 2px 9px #0003;font-size:16px;line-height:1;position:relative;z-index:2}.rac span{display:inline-flex;align-items:center;gap:3px}.rac b{font-size:13px;font-weight:650;color:var(--doux);padding-right:2px}.rac.moi{background:color-mix(in srgb,var(--plein) 20%,var(--fond))}.rac.moi b{color:var(--bleu)}.rac.neuf{animation:racn .5s var(--ressort)}@keyframes racn{0%{transform:scale(.2)}60%{transform:scale(1.25)}}.rac::after{content:'';position:absolute;inset:-8px -6px}
@@ -396,3 +396,8 @@ header.b{padding-top:var(--sat)}html,body{background-color:var(--fond)}body[data
 .hf.hfb{max-width:34ch;text-align:left}
 /* Le bas de l'écran : --bn, marge sous la barre ; --trou, ce que l'iPhone oublie de compter (voir index.html) */:root{--bn:max(10px,calc(env(safe-area-inset-bottom,0px) - 12px))}
 /* Batterie faible : l'iPhone bloque les vidéos et pose un bouton de lecture dessus. On garde la belle image, sans bouton. */video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}video.fige{display:none}
+
+/* Onglet choisi : toujours plus clair que son rail, de nuit comme de jour */
+.seg [aria-pressed=true],.seg [aria-selected=true]{background:light-dark(#fff,#ffffff26);color:light-dark(#111,#fff);box-shadow:0 1px 3px #0003,inset 0 0 0 .5px light-dark(#0000000a,#ffffff24)}
+.acts .jam[aria-pressed=true],.acts .jam{color:light-dark(#fff,#06231f)}.acts .jam b{color:inherit}.hero .hx{text-shadow:0 1px 10px #0a162699,0 0 2px #0a162666}.hero .hfb span{text-shadow:none}
+.bf .i:last-child:not(:first-child){opacity:.6;width:15px;height:15px;flex:none}

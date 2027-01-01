@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=111';
-import { AFF2 } from './scene.js?v=111'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=111'; import * as FT from './famille.js?v=111';
-import { melanger, surLbc } from './melange.js?v=111';
-import { monter as monterCiel } from './vueciel.js?v=111';
-import { rever, embleme } from './songe.js?v=111';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=111';
-import { creerJeu } from './jeu.js?v=111';
-import { GUIDE, MANUEL } from './textes.js?v=111';
-import * as AL from './alertes.js?v=111'; import * as INSTALLER from './installer.js?v=111';
-import * as HU from './humour.js?v=111';
-import * as LB from './lbc.js?v=111'; import * as VIV from './vivant.js?v=111';  import { creerToc } from './toctoc.js?v=111'; import { creerVecu } from './vecu.js?v=111'; import { passer, avecPhoto } from './passage.js?v=111'; import * as LOGO from './logo.js?v=111'; import * as LX from './lieux.js?v=111'; import * as KB from './clavier.js?v=111';
-import * as IN from './infos.js?v=111'; import { creerCourses } from './courses.js?v=111'; import { pasMaison } from './genre.js?v=111';
-import * as CM from './comparer.js?v=111'; import { poserEmojis } from './emojis.js?v=111'; poserEmojis(); import { creerVite } from './vite.js?v=111'; import { creerPatate, aimants } from './patate.js?v=111'; import { creerExcuse } from './excuse.js?v=111'; import * as SE from './seuil.js?v=111'; import { creerArcade } from './arcade.js?v=111'; import { creerSurvie } from './relous-ui.js?v=111'; import { creerBulle } from './bulle.js?v=111'; import * as CLE from './cle.js?v=111'; import { creerInvitations } from './inviter.js?v=111'; import { tirer } from './tirer.js?v=111'; import * as RX from './reactions.js?v=111'; import * as FL from './filtres.js?v=111'; import { affinerFrais } from './frais.js?v=111';
+import { analyser } from './analyse.mjs?v=112';
+import { AFF2 } from './scene.js?v=112'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=112'; import * as FT from './famille.js?v=112';
+import { melanger, surLbc } from './melange.js?v=112';
+import { monter as monterCiel } from './vueciel.js?v=112';
+import { rever, embleme } from './songe.js?v=112';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=112';
+import { creerJeu } from './jeu.js?v=112';
+import { GUIDE, MANUEL } from './textes.js?v=112';
+import * as AL from './alertes.js?v=112'; import * as INSTALLER from './installer.js?v=112';
+import * as HU from './humour.js?v=112';
+import * as LB from './lbc.js?v=112'; import * as VIV from './vivant.js?v=112';  import { creerToc } from './toctoc.js?v=112'; import { creerVecu } from './vecu.js?v=112'; import { passer, avecPhoto } from './passage.js?v=112'; import * as LOGO from './logo.js?v=112'; import * as LX from './lieux.js?v=112'; import * as KB from './clavier.js?v=112';
+import * as IN from './infos.js?v=112'; import { creerCourses } from './courses.js?v=112'; import { pasMaison } from './genre.js?v=112';
+import * as CM from './comparer.js?v=112'; import { poserEmojis } from './emojis.js?v=112'; poserEmojis(); import { creerVite } from './vite.js?v=112'; import { creerPatate, aimants } from './patate.js?v=112'; import { creerExcuse } from './excuse.js?v=112'; import * as SE from './seuil.js?v=112'; import { creerArcade } from './arcade.js?v=112'; import { creerSurvie } from './relous-ui.js?v=112'; import { creerBulle } from './bulle.js?v=112'; import * as CLE from './cle.js?v=112'; import { creerInvitations } from './inviter.js?v=112'; import { tirer } from './tirer.js?v=112'; import * as RX from './reactions.js?v=112'; import * as FL from './filtres.js?v=112'; import { affinerFrais } from './frais.js?v=112';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -288,7 +288,7 @@ function filtres() { lireQ(); if (!$('mot')) $('fil').innerHTML = `<div class="r
 const boutonF = () => { const n = actifs().filter(x => x[0] !== 'site').length; return `<button class="bf${n ? ' on' : ''}" data-pan="tout" aria-haspopup="dialog">${i('reglage', 's')}<span>Filtres</span>${n ? `<b>${n}</b>` : ''}</button>`; };
 const couleurS = n => Object.values(NOMS).find(x => x[0] === n)?.[1] || '#8e8e93', point = n => `<i class="pt0" style="--xc:${couleurS(n)}"></i>`;
 // Une seule ligne : filtrer, classer, choisir le site. Tout le reste est dans « Filtres ».
-const barreTri = () => { const T = tris(); return `<div class="brf">${boutonF()}<button class="bf${T[0] !== 'hasard' ? ' on' : ''}" data-pan="tri" aria-haspopup="dialog" aria-label="Classer : ${h(TRI[T[0]][0])}">${i('tri', 's')}<span>${h(TRI[T[0]][0])}</span>${T.length > 1 ? `<b>+${T.length - 1}</b>` : ''}</button><button class="bf${FI.site ? ' on' : ''}" data-pan="site" aria-haspopup="dialog" aria-label="Site : ${h(FI.site || 'tous')}">${FI.site ? point(FI.site) : i('lien', 's')}<span>${h(FI.site || 'Site')}</span>${FI.site ? '' : i('bas', 's')}</button></div>`; };
+const barreTri = () => { const T = tris(); return `<div class="brf">${boutonF()}<button class="bf${T[0] !== 'hasard' ? ' on' : ''}" data-pan="tri" aria-haspopup="dialog" aria-label="Classer : ${h(TRI[T[0]][0])}">${i('tri', 's')}<span>${h(TRI[T[0]][0])}</span>${T.length > 1 ? `<b>+${T.length - 1}</b>` : ''}${i('bas', 's')}</button><button class="bf${FI.site ? ' on' : ''}" data-pan="site" aria-haspopup="dialog" aria-label="Site : ${h(FI.site || 'tous')}">${FI.site ? point(FI.site) : i('lien', 's')}<span>${h(FI.site || 'Site')}</span>${FI.site ? '' : i('bas', 's')}</button></div>`; };
 const puces = () => actifs().filter(x => x[0] !== 'site').map(([k, v, t]) => `<button data-off="${k}" data-v="${h(v)}" aria-label="Enlever le filtre : ${h(t)}">${h(t)}${i('croix', 's')}</button>`).join('');
 FL.reglerVues(id => !!br('vues', id)[moi]);
 const boutonJ = () => { if (!moi || crits().includes('jamais')) return ''; const n = choix0({ crit: [...crits(), 'jamais'].join(',') }).length; return `<button class="jam" data-jamais>${i('oeil', 's')}Pas encore vues${n ? ` <b>${nf(n)}</b>` : ''}</button>`; };
