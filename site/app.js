@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=117';
-import { AFF2 } from './scene.js?v=117'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=117'; import * as FT from './famille.js?v=117';
-import { melanger, surLbc } from './melange.js?v=117';
-import { monter as monterCiel } from './vueciel.js?v=117';
-import { rever, embleme } from './songe.js?v=117';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=117';
-import { creerJeu } from './jeu.js?v=117';
-import { GUIDE, MANUEL } from './textes.js?v=117';
-import * as AL from './alertes.js?v=117'; import * as INSTALLER from './installer.js?v=117';
-import * as HU from './humour.js?v=117';
-import * as LB from './lbc.js?v=117'; import * as VIV from './vivant.js?v=117';  import { creerToc } from './toctoc.js?v=117'; import { creerVecu } from './vecu.js?v=117'; import { passer, avecPhoto } from './passage.js?v=117'; import * as LOGO from './logo.js?v=117'; import * as LX from './lieux.js?v=117'; import * as KB from './clavier.js?v=117';
-import * as IN from './infos.js?v=117'; import { creerCourses } from './courses.js?v=117'; import { pasMaison } from './genre.js?v=117';
-import * as CM from './comparer.js?v=117'; import { poserEmojis } from './emojis.js?v=117'; poserEmojis(); import { creerVite } from './vite.js?v=117'; import { creerPatate, aimants } from './patate.js?v=117'; import { creerExcuse } from './excuse.js?v=117'; import * as SE from './seuil.js?v=117'; import { creerArcade } from './arcade.js?v=117'; import { creerSurvie } from './relous-ui.js?v=117'; import { creerBulle } from './bulle.js?v=117'; import * as CLE from './cle.js?v=117'; import { creerInvitations } from './inviter.js?v=117'; import { tirer } from './tirer.js?v=117'; import * as RX from './reactions.js?v=117'; import * as FL from './filtres.js?v=117'; import { affinerFrais } from './frais.js?v=117';
+import { analyser } from './analyse.mjs?v=118';
+import { AFF2 } from './scene.js?v=118'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=118'; import * as FT from './famille.js?v=118';
+import { melanger, surLbc } from './melange.js?v=118';
+import { monter as monterCiel } from './vueciel.js?v=118';
+import { rever, embleme } from './songe.js?v=118';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=118';
+import { creerJeu } from './jeu.js?v=118';
+import { GUIDE, MANUEL } from './textes.js?v=118';
+import * as AL from './alertes.js?v=118'; import * as INSTALLER from './installer.js?v=118';
+import * as HU from './humour.js?v=118';
+import * as LB from './lbc.js?v=118'; import * as VIV from './vivant.js?v=118';  import { creerToc } from './toctoc.js?v=118'; import { creerVecu } from './vecu.js?v=118'; import { passer, avecPhoto } from './passage.js?v=118'; import * as LOGO from './logo.js?v=118'; import * as LX from './lieux.js?v=118'; import * as KB from './clavier.js?v=118';
+import * as IN from './infos.js?v=118'; import { creerCourses } from './courses.js?v=118'; import { pasMaison } from './genre.js?v=118';
+import * as CM from './comparer.js?v=118'; import { poserEmojis } from './emojis.js?v=118'; poserEmojis(); import { creerVite } from './vite.js?v=118'; import { creerPatate, aimants } from './patate.js?v=118'; import { creerExcuse } from './excuse.js?v=118'; import * as SE from './seuil.js?v=118'; import { creerArcade } from './arcade.js?v=118'; import { creerSurvie } from './relous-ui.js?v=118'; import { creerBulle } from './bulle.js?v=118'; import * as CLE from './cle.js?v=118'; import { creerInvitations } from './inviter.js?v=118'; import { tirer } from './tirer.js?v=118'; import * as RX from './reactions.js?v=118'; import * as FL from './filtres.js?v=118'; import { affinerFrais } from './frais.js?v=118';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.

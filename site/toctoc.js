@@ -1,4 +1,4 @@
-import { creerPages } from './toc-pages.js?v=117'; 
+import { creerPages } from './toc-pages.js?v=118'; 
 // Toc Toc : on fait défiler les maisons. Vers le bas, la suivante ; sur le côté, une question par page (toc-pages.js). Une maison déjà vue ne revient qu'à la toute fin, et il n'y a pas de fin.
 // L'effet caméra thermique : la photo passe dans une vraie palette de caméra. Le ciel est froid, les vitres et les murs mal isolés sont chauds.
 const PAL = { f: ['.02 .06 .16 .33 .55 .78', '.01 .03 .05 .06 .10 .28', '.12 .28 .42 .50 .48 .38'], m: ['.03 .16 .42 .72 .94 1', '.01 .03 .07 .16 .42 .74', '.16 .38 .50 .42 .16 .22'], c: ['.05 .32 .70 .95 1 1', '.01 .05 .14 .42 .74 .95', '.24 .50 .46 .12 .16 .62'] };
