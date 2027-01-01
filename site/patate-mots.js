@@ -273,18 +273,18 @@ export function juger(x, ligne) {
   return pres;
 }
 const DITS = {
-  accueil: ['20 secondes, un doigt, et aucune dignité.', 'Personne ne sait dessiner. C\'est tout l\'intérêt.', 'Le plus beau dessin finit sur le frigo. Les autres aussi.', 'Tu avais 4 en arts plastiques ? Bienvenue.'],
+  accueil: ['20 secondes, un doigt, et aucune dignité.', 'Personne ne sait dessiner. C\'est tout l\'intérêt.', 'Le plus beau dessin finit au musée. Les autres aussi.', 'Tu avais 4 en arts plastiques ? Bienvenue.'],
   seul: ['Il faut être deux. Sinon c\'est juste du dessin.', 'Il manque quelqu\'un pour se moquer.'],
   pret: ['Échauffe ton doigt.', 'Pas de lettres, pas de chiffres. On te voit.', 'Taille ton index.'],
   choisit: ['{p} choisit. Ça sent la patate.', '{p} réfléchit. C\'est rarement bon signe.', '{p} hésite entre deux catastrophes.', '{p} cherche le plus facile. Ne juge pas.'],
   trouve: ['Trouvé ! Un œil de lynx.', 'Oui ! Et pourtant, vu le dessin…', 'Exact. Tu lis dans les patates.', 'Bravo. Le dessin remercie, lui aussi.', 'Dans le mille.'],
-  rate: ['Temps écoulé. Le dessin non plus n\'a pas compris.', 'Raté. C\'était pourtant… non, c\'était pas clair.', 'Trop tard. Le frigo s\'est refermé.', 'Personne ne t\'en voudra. Regarde le dessin.'],
+  rate: ['Temps écoulé. Le dessin non plus n\'a pas compris.', 'Raté. C\'était pourtant… non, c\'était pas clair.', 'Trop tard. La galerie ferme.', 'Personne ne t\'en voudra. Regarde le dessin.'],
   aucun: ['Personne n\'a trouvé. {p} plaide l\'art abstrait.', '{p} dit que c\'était évident. Personne d\'autre.', 'Zéro. Le musée de {p} ferme ses portes.', 'Même la patate s\'est vexée.'],
   tous: ['Tout le monde a trouvé. {p} se prend pour Picasso.', '{p} dessine presque aussi bien que ça ressemble.', 'Un sans-faute. {p} encadre son doigt.'],
   moitie: ['Certains ont vu. D\'autres ont vu autre chose.', 'Un dessin, plusieurs écoles de pensée.', '{p} a son public. Petit, mais fidèle.'],
   siffle: ['Coup de sifflet ! {p} a écrit. Le stylo est confisqué.', 'Carton rouge pour {p}. On dessine, on n\'écrit pas.'],
-  gagne: ['{p} a droit au grand aimant, au milieu du frigo.', '{p} signe des autographes près du beurre.', '{p} gagne. Son dessin aussi, par charité.'],
-  dernier: ['{p} finit derrière le frigo, avec les miettes.', 'Pour {p}, ce sera l\'aimant de la pizzeria.']
+  gagne: ['{p} a droit au grand cadre, au milieu du musée.', '{p} signe des autographes près du beurre.', '{p} gagne. Son dessin aussi, par charité.'],
+  dernier: ['{p} finit dans la réserve, face au mur.', 'Pour {p}, ce sera l\'aimant de la pizzeria.']
 };
 const lu = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 export function dire(k, p = '') { const L = DITS[k]; let V = lu('tv-' + k, []).filter(n => n < L.length); if (V.length >= L.length) V = V.slice(-1); const R = L.map((_, n) => n).filter(n => !V.includes(n)), n = R[Math.floor(Math.random() * R.length)]; try { localStorage.setItem('tv-' + k, JSON.stringify([...V, n])); } catch { } return L[n].replaceAll('{p}', p); }

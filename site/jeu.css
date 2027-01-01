@@ -80,7 +80,7 @@
 
 /* ==== Le dîner au bord du lac ==== */
 .jfo{background:#1b2444 url(jeux/cousin-flou.webp) 50% 40%/cover}.jfo::before,.jfo::after{content:'';position:absolute;inset:0;transition:opacity .6s}.jfo::before{background:url(jeux/cousin-table.webp) 50% 38%/cover;opacity:0}#jeu:is([data-v=accueil],[data-v=role]) .jfo.pret::before{opacity:1}@media(min-aspect-ratio:1/1){.jfo::before{background-image:url(jeux/cousin-table-l.webp)}}
-.jfo::after{background:linear-gradient(#06111ccc,#06111c8c 30%,#06111cb8)}#jeu[data-v=accueil] .jfo::after{background:linear-gradient(#06111c73,#06111c00 24%,#06111c00 36%,#06111cd9 62%,#06111cf2)}#jeu[data-v=role] .jfo::after{background:linear-gradient(#06111c8c,#06111c73 60%,#06111ccc)}
+.jfo::after{background:linear-gradient(#06111ccc,#06111c8c 30%,#06111cb8)}#jeu[data-v=accueil] .jfo::after{background:linear-gradient(#06111c73,#06111c00 18%,#06111c00 28%,#06111ca6 42%,#06111ce0 60%,#06111cf5)}#jeu[data-v=role] .jfo::after{background:linear-gradient(#06111c8c,#06111c73 60%,#06111ccc)}
 #jeu[data-fin=fam] .jfo::after{background:radial-gradient(110% 60% at 50% 8%,#f2b04a66,#0000),linear-gradient(#06111c99,#06111cc4)}#jeu[data-fin=cou] .jfo::after{background:radial-gradient(110% 60% at 50% 8%,#ff4f3c5c,#0000),linear-gradient(#06111c99,#06111cc4)}
 #jeu :is(h1,h2,h3,b,strong,.jbt,.jit b){font-family:Gabarito,Inter,system-ui,sans-serif}#jeu :is(h1,h2){text-shadow:0 2px 18px #0008}
 .jx{background:#0a1d2b9e;box-shadow:inset 0 0 0 1px #ffffff24}
