@@ -2,7 +2,7 @@
 @font-face{font-family:Gabarito;src:url(gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{--maison:#1f66e5;--table:#0b8449;--jeux:#6a3df0;--titre:Gabarito,Inter,system-ui,sans-serif;--glisse:cubic-bezier(.3,1.18,.32,1)}
 h1,h2,h3{font-family:var(--titre);font-weight:750;letter-spacing:-.02em}h1{font-size:clamp(38px,9.6vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1}
-body[data-appli=maisons]{--bleu:light-dark(#1f66e5,#6ea2ff);--plein:#1f66e5}body[data-appli=jeux]{--bleu:light-dark(#6a3df0,#ab90ff);--plein:#6a3df0}body[data-appli=courses],.cod{--plein:light-dark(#0b8449,#12935a);--bleu:light-dark(#0b7a43,#52d68d)}
+/* Maisons : le vert d'eau des volets, l'ombre des grands arbres, la pierre. */body[data-appli=maisons]{--bleu:light-dark(#0c6661,#86cfc3);--plein:light-dark(#0f6b66,#1d7a73);--fond:light-dark(#fdfdfb,#0b110f);--gris:light-dark(#f0f3ee,#161e1b);--carte:light-dark(#fff,#19221e);--pale:light-dark(#e5eae3,#232d29);--trait:light-dark(#dde3da,#2c3733);--barre:light-dark(#fdfdfbe6,#121a17e6);--encre:light-dark(#16211d,#f3f6f2);--doux:light-dark(#5b6a63,#a3b0aa)}body[data-appli=jeux]{--bleu:light-dark(#6a3df0,#ab90ff);--plein:#6a3df0}body[data-appli=courses],.cod{--plein:light-dark(#0b8449,#12935a);--bleu:light-dark(#0b7a43,#52d68d)}
 /* En-tête : à gauche pour changer de monde, à droite pour la famille */
 header>div{gap:4px!important}.mq{color:var(--encre)}.mq b{font-family:var(--titre);font-weight:800!important}
 #acc{display:flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 10px;margin-right:auto;border-radius:99px;background:var(--gris);font:700 17px/1 var(--titre);transition:transform .35s var(--glisse),background .2s}#acc:hover{background:var(--pale)}#acc:active{transform:scale(.94)}
