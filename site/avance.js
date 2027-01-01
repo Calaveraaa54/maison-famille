@@ -1,5 +1,5 @@
 // D'avance : on cuisine une fois, on mange plusieurs jours. Choisir le jour, choisir les plats, voir le temps, se laisser guider, savoir quoi sortir et quand.
-import * as A from './avance-moteur.js?v=113';
+import * as A from './avance-moteur.js?v=114';
 export function creerAvance(K) {
   const { h, i, C, bt, xD, ouvrirD, fermerD, poser, un, tous, foyer } = K, V = new URL(import.meta.url).searchParams.get('v') || ''; let G = null, N = null, gu = null;
   const regles = () => { if (!G) { G = {}; fetch(`courses/avance.json?v=${V}`).then(r => r.json()).then(x => { G = x; K.maj(); }).catch(() => { G = null; }); } return G || {}; }, R = id => K.R().get(id), nom = id => R(id)?.n || 'Un plat', auj = () => A.iso(new Date()), JL = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], js = s => (A.midi(s).getDay() + 6) % 7, joli = (s, c = 0) => { const n = A.ecart(auj(), s); return n === 0 ? 'aujourd\'hui' : n === 1 ? 'demain' : n === 2 && !c ? 'après-demain' : n > 0 && n < 7 ? JL[js(s)] : `${JL[js(s)]} ${A.midi(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`; }, maj1 = t => t.charAt(0).toUpperCase() + t.slice(1), hm = t => `${String(Math.floor(t / 60) % 24).padStart(2, '0')} h ${String(t % 60).padStart(2, '0')}`;
