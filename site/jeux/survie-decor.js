@@ -1,5 +1,5 @@
 // La place du village, au coucher du soleil : pavés, pelouse, maisons de pierre, fontaine, réverbères, arbres.
-import * as T from './trois.js?v=108'; import { fondre, hasard, degrade } from './kit.js?v=108'; import { image } from './survie-fx.js?v=108';
+import * as T from './trois.js?v=109'; import { fondre, hasard, degrade } from './kit.js?v=109'; import { image } from './survie-fx.js?v=109';
 export const BORD = 23.5;
 export function decor(scene, R, fin = 1, o0 = {}) { const jour = o0.jour, avant = new Set(scene.children); const al = hasard(4242), obst = [], g = new T.Group(); scene.add(g); const fog = scene.fog = jour ? new T.Fog('#cfe3ee', 40, 110) : new T.Fog('#8a6f86', 34, 88); const dome = jour ? degrade(scene, '#2f7fd6', '#d3e9f7', '#b9cdb0') : degrade(scene, '#3d4a86', '#f3a27a', '#8a6f86'); const soleil = new T.DirectionalLight(jour ? '#fff1d6' : '#ffc08a', jour ? 5.2 : 3.1), ciel = new T.HemisphereLight(jour ? '#cfe6ff' : '#a9b6ff', '#6a5a3c', jour ? .8 : 1.15); soleil.castShadow = true; const c = soleil.shadow.camera; soleil.shadow.mapSize.setScalar(fin ? 2048 : 1024); Object.assign(c, { left: -17, right: 17, top: 19, bottom: -17, near: 1, far: 60 }); soleil.shadow.bias = -.0008; soleil.shadow.normalBias = .035; soleil.shadow.radius = 4; scene.add(soleil, soleil.target, ciel);
   // ---- Sol ----
