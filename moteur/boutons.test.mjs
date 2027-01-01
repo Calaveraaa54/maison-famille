@@ -1,0 +1,4 @@
+// Chaque bouton dessiné par un jeu doit avoir sa réaction. (1er janvier : « choisir une amélioration » et « pause » avaient perdu la leur.)
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+const L = [['relous-ui.js', 'rl'], ['portes-ui.js', 'pt']];
+for (const [f, a] of L) test('boutons : ' + f, () => { const s = fs.readFileSync(new URL('../site/' + f, import.meta.url), 'utf8'), i = s.indexOf('function clic(e)'), bloc = s.slice(i, s.indexOf('\n  function ', i + 20) > 0 ? s.indexOf('\n  function quitterReseau', i) : undefined), K = new Set([...s.matchAll(new RegExp(`data-${a}="([a-z0-9]+)"`, 'g'))].map(m => m[1])); if (a === 'pt') for (const x of ['fermer', 'menu', 'jouer']) K.add(x); assert.ok(K.size > 12); for (const k of K) assert.match(bloc, new RegExp(`[{,]\\s*${k}\\s*(?::|,)`), `${f} : le bouton « ${k} » ne fait rien`); });

@@ -1,5 +1,5 @@
 // « Chez nous » : ce qu'on a au placard, le matériel de cuisine, les goûts de chacun et le zéro déchet. Quatre pages courtes, le même geste partout : on touche, c'est noté.
-import * as Q from './cuisine-moteur.js?v=124';
+import * as Q from './cuisine-moteur.js?v=125';
 export function creerChez(K) {
   const { h, i, C, bt, xD, ouvrirD, fermerD, poser, un, tous, foyer, toast, pl } = K, $ = k => document.getElementById(k), V = [['placard', 'Placard'], ['materiel', 'Matériel'], ['gouts', 'Goûts'], ['zero', 'Zéro déchet']]; let vue = 'placard', mot = '', motI = '', carte = null, gene = null, sortie = '', ouvre = '';
   const sans = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe'), vib = n => { try { navigator.vibrate?.(n); } catch { } };

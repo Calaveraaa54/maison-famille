@@ -1,5 +1,5 @@
 // La dernière part : les ingrédients se battent sur une vraie pizza. On vise en secret, tout part en même temps, et une part disparaît à chaque manche.
-import * as K from './kit.js?v=124'; import * as SO from './sons.js?v=124';
+import * as K from './kit.js?v=125'; import * as SO from './sons.js?v=125';
 export const plat = 1; const V0 = new URL(import.meta.url).searchParams.get('v') || '';
 let secou = 0, X, cv, g, W = 1, H = 1, U = 40, dp = 1, ox = 0, oy = 0, J, parts, mq, phase, tp, manche, niv, V, file, rnd, pp, fl, vise, ico, ecl, pts, mort, fin0, dehors, t, alea, tour0, hudT, gagne, part0, prets, libre;
 const RP = 4.7, RJ = .66, D8 = Math.SQRT1_2, DIR = [[1, 0], [D8, D8], [0, 1], [-D8, D8], [-1, 0], [-D8, -D8], [0, -1], [D8, -D8]], VMAX = 13.8, BOT = [['Olive', '#5c7a1f'], ['Anchois', '#4f6d8f'], ['Basilic', '#1f9a4c'], ['Câpre', '#8a9a2a'], ['Origan', '#a0662a']];
