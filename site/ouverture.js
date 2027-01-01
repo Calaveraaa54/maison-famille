@@ -19,7 +19,7 @@
   window.pret = function () { app = 1; window.PARTI && PARTI(); setTimeout(function () { if (!prete) fondu(); }, Math.max(0, 3300 - performance.now())); /* les images du vol tardent : on entre sans elles */ if (saute || doux || !prete && performance.now() > 3200) fondu(); };
   R.classList.add('film'); setTimeout(function () { if (!app && o) o.classList.add('ouvlg'); }, 4500); /* si l'application n'arrive pas : le gardien, dans index.html */
   if (saute || doux) { o.classList.add('vite'); if (saute) o.style.background = 'none'; return; } // après une mise à jour, on garde le fond de l'accueil : rien ne clignote
-  o.onclick = function () { if (app) DM = DM || performance.now(); };
+  o.onclick = function () { if (app) fondu(); };
   var NV = ['1', '2', '3', '35', '4', '45', '5'], K = VUES[n], N = K.length - 1, F5 = VUES.p[VUES.p.length - 1], c = document.createElement('canvas'), g = null; try { g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }); } catch (e) { } c.addEventListener('webglcontextlost', function () { if (app) fondu(); else sans(); });
   function sans() { prete = 0; setTimeout(function f() { if (app) fondu(); else setTimeout(f, 80); }, 700); }
   if (!g) return sans();
@@ -68,7 +68,7 @@
   function suivante() { var x = file.shift(); if (!G || !o) return; if (!x) { monte = 0; return; } try { var nom = x[0], f = x[2] ? g.RGBA : g.RGB; g.activeTexture(g.TEXTURE7); g.bindTexture(g.TEXTURE_2D, TX[nom] = g.createTexture()); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.texImage2D(g.TEXTURE_2D, 0, f, f, g.UNSIGNED_BYTE, x[1]); [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(function (q) { g.texParameteri(g.TEXTURE_2D, q[0], q[1]); }); } catch (e) { return sans(); } if (!--reste) return requestAnimationFrame(chauffe); requestAnimationFrame(suivante); }
   // Tour de chauffe, avant de montrer quoi que ce soit : chaque vue est dessinée une fois sur deux points, puis on mesure ce que ce téléphone sait faire. La finesse se choisit ici, pas en plein vol.
   var base = 99, calmes = 0, mA = 0, tA = 0;
-  function chauffe() { if (!o || !G || parti) return; try { var px = new Uint8Array(4), lire = function () { g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); }, t, min = 1e9; prete = 1; g.enable(g.SCISSOR_TEST); g.scissor(0, 0, 2, 2); for (var k = 0; k < N; k++) dessine(0, k / N + .001, 0, null, 0); lire(); g.disable(g.SCISSOR_TEST); for (k = 0; k < 3; k++) { t = performance.now(); dessine(0, 0, 0, null, 0); lire(); min = Math.min(min, performance.now() - t); if (min > 300) break; } window.VOL = Math.round(min); if (!window.VOLFORCE) { if (min > 150) { prete = 0; return sans(); } if (min > 24) { fin0 = Math.max(.5, Math.sqrt(17 / min)); dessine(0, 0, 0, null, 0); } } requestAnimationFrame(attend); } catch (e) { prete = 0; sans(); } }
+  function chauffe() { if (!o || !G || parti) return; try { var px = new Uint8Array(4), lire = function () { g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); }, t, min = 1e9; prete = 1; g.enable(g.SCISSOR_TEST); g.scissor(0, 0, 2, 2); for (var k = 0; k < N; k++) dessine(0, k / N + .001, 0, null, 0); lire(); g.disable(g.SCISSOR_TEST); for (k = 0; k < 3; k++) { t = performance.now(); dessine(0, 0, 0, null, 0); lire(); min = Math.min(min, performance.now() - t); if (min > 300) break; } window.VOL = Math.round(min); if (!window.VOLFORCE) { if (min > 150) { prete = 0; return sans(); } if (min > 90) { prete = 0; return sans(); } /* marge large : une image doit prendre la moitié du temps disponible, pour que rien ne saute même si le téléphone fait autre chose */ if (min > 8) fin0 = Math.max(.55, Math.sqrt(8 / min)); dessine(0, 0, 0, null, 0); } requestAnimationFrame(attend); } catch (e) { prete = 0; sans(); } }
   // On s'envole quand l'application a fini de se préparer : plus rien ne vient couper la descente. Si elle tarde, on part quand même.
   function attend(m) { if (!o || !G || parti) return; tA = tA || m; if (mA) { var e = m - mA; base = Math.min(base, e); calmes = app && e < 42 ? calmes + 1 : 0; } mA = m; if (calmes >= 3 || m - tA > (app ? 700 : 1300)) return requestAnimationFrame(image); requestAnimationFrame(attend); }
   window.OUVD = function (q) { fin0 = 1; dessine(0, 0, 0, null, 0); return c.toDataURL('image/webp', q || .92); };
@@ -79,6 +79,8 @@
   function col(R, i) { return [R[0][i], R[1][i], R[2][i]]; }
   // La caméra passe exactement par les cinq vues, sans à-coup : une courbe, pas des segments.
   function courbe(f, u) { var i = Math.min(N - 1, Math.floor(u)), x = u - i, p = [f(Math.max(0, i - 1)), f(i), f(i + 1), f(Math.min(N, i + 2))]; if (i === 0) p[0] = 2 * p[1] - p[2]; if (i === N - 1) p[3] = p[2] + (p[2] - p[1]) * .3; return .5 * (2 * p[1] + (p[2] - p[0]) * x + (2 * p[0] - 5 * p[1] + 4 * p[2] - p[3]) * x * x + (3 * p[1] - p[0] - 3 * p[2] + p[3]) * x * x * x); }
+  // Le passage d'une vue à la suivante se fait vite, pendant que l'on bouge : deux images superposées trop longtemps dédoublaient la maison.
+  var W0 = [.15, .15, .2, .2, .2, .2], W1 = [.85, .8, .75, .75, .7, .58];
   function chemin(s) { return s; }
   // La case d'arrivée : la même image, au même endroit. La maison s'y pose exactement.
   var CT = {r:.8,y:0.7135,l:0.94118};
@@ -86,18 +88,18 @@
   function image(m) { try { vol(m); } catch (e) { window.VOLPANNE = String(e); fondu(); } }
   function vol(m) {
     if (!o || !G || parti) return; var t; if (!T0) { /* l'image fixe avançait déjà doucement : le film reprend exactement là où elle en est */ T0 = m; try { var tf = I0 && getComputedStyle(I0).transform.match(/matrix\(([\d.]+)/); if (tf) zi = Math.max(1, Math.min(1.2, +tf[1])); } catch (e) { } dessine(0, 0, 0, null, 0); o.append(c); } t = (m - T0) / 1000;
-    // Un téléphone qui peine baisse d'un cran sans que ça se voie. En économie d'énergie, l'iPhone plafonne à 30 images par seconde : baisser la finesse n'y changerait rien.
-    if (m0 && m - m0 > Math.max(75, base * 2.4) && !document.hidden) { gros++; if (gros === 3 && !window.VOLFORCE) fin0 = Math.max(.5, fin0 * .6); if (gros > 9) return fondu(); }
-    if (m0 && m - m0 < 200) { lent = lent * .8 + (m - m0) * .2; if (++nim > 9 && lent > Math.max(21, base * 1.35) && fin0 > .5 && !DM) { fin0 = Math.max(.5, fin0 * .78); nim = 0; lent = 16; } } m0 = m;
-    if (!DM && app && t > 1.45) DM = m;
-    // On descend tout de suite, sans temps mort ; si l'application n'est pas prête, on finit de planer très doucement.
-    var x = Math.min(1, t / 2.1), s = (1 - Math.pow(1 - x, 2.5)) * .955 + Math.min(.02, Math.max(0, t - 2.1) * .006), q = DM ? (m - DM) / 800 : 0; if (DM) s = s + (1 - s) * doucement(q * 1.2);
-    var j = DM ? cible() : null; if (DM && !j) return fondu(); if (DM && !fini) { fini = 1; R.classList.add('pose', 'pose0', 'range'); R.classList.remove('film'); }
-    dessine(t, s, q, j, j ? doucement(q) : 0);
-    if (q > 1.28) return oter(); requestAnimationFrame(image);
+    // La finesse est choisie pendant le tour de chauffe et ne change plus en vol (changer de taille en route faisait sauter une image). Seule sécurité : un téléphone vraiment à la peine passe à l'accueil en fondu, sans attendre.
+    if (m0 && m - m0 > Math.max(75, base * 2.4) && !document.hidden && ++gros > 4) return fondu(); m0 = m;
+    // Un seul mouvement : départ tout doux (l'image fixe avançait déjà), pleine vitesse au milieu, arrivée posée. Jamais d'arrêt ni d'accélération brusque.
+    var D = 3.1, x = Math.min(1, t / D), y = Math.pow(x, 1.18), s = y * y * y * (y * (6 * y - 15) + 10);
+    dessine(t, s, 0, null, 0);
+    // Arrivé : la dernière image reste en place et fond dans l'accueil, qui a le même lac derrière lui. Le dessin s'arrête, donc tout le téléphone sert aux cases qui montent.
+    if (app && x > .985) return atterrir();
+    requestAnimationFrame(image);
   }
+  function atterrir() { if (!o || parti) return; parti = fini = 1; R.classList.add('pose', 'range'); R.classList.remove('film'); requestAnimationFrame(function () { if (!o) return; o.style.background = 'none'; if (I0) I0.remove(); o.classList.add('ouvpo'); setTimeout(oter, 1150); }); }
   function dessine(t, s, q, j, e) {
-    var w = o.clientWidth, hh = o.clientHeight, d = Math.min(devicePixelRatio || 1, w > 700 ? 2 : 3) * fin0;
+    var w = o.clientWidth, hh = o.clientHeight, d = Math.min(devicePixelRatio || 1, 3, Math.sqrt(2.1e6 / (w * hh))) * fin0;
     if (c.width !== Math.round(w * d) || c.height !== Math.round(hh * d)) { c.width = Math.round(w * d); c.height = Math.round(hh * d); g.viewport(0, 0, c.width, c.height); }
     var u = Math.min(N, chemin(s) * N), i = Math.min(N - 1, Math.floor(u)), v = u - i, pp = [0, 1, 2].map(function (a) { return courbe(function (k) { return K[k].p[a]; }, u); }), zc = norme([0, 1, 2].map(function (a) { return courbe(function (k) { return K[k].R[a][2]; }, u); })), xc = norme(croix([0, 0, 1], zc)), yc = croix(zc, xc), ff = courbe(function (k) { return K[k].v; }, u), cy = courbe(function (k) { return K[k].cy; }, u), rr = courbe(function (k) { return K[k].r; }, u);
     if (u >= N) { zc = col(K[N].R, 2); xc = col(K[N].R, 0); yc = col(K[N].R, 1); }
@@ -105,7 +107,7 @@
     lie(0, TX['a' + (i + 1)]); lie(1, TX['z' + (i + 1)]); lie(2, TX['a' + (i + 2)]); lie(3, TX['z' + (i + 2)]); lie(4, TX.nu);
     [[0, K[i]], [1, K[i + 1]]].forEach(function (z) { var a = z[1]; u3('C' + z[0], a.p); u3('X' + z[0], col(a.R, 0)); u3('Y' + z[0], col(a.R, 1)); u3('Z' + z[0], col(a.R, 2)); u4('P' + z[0], a.f, a.r, a.cy, a.zn); });
     g.uniform2f(U('S'), c.width, c.height); u3('C', pp); u3('X', xc); u3('Y', yc); u3('Z', zc); g.uniform3f(U('V'), mi('cx') * d, mi('cy') * d, mi('f') * d); u4('Q', mi('x') * d, mi('y') * d, mi('w') / 2 * d + (e < .01 ? 9 : 0), mi('h') / 2 * d + (e < .01 ? 9 : 0)); u1('rd', mi('r') * d);
-    u1('w', u >= N ? 1 : doucement(v)); u1('t', t + 7); u1('am0', 1 - e); u1('pl', Q.pl * (1 - e)); u1('gp', -.018 * (1 - s) * (1 - s) * 2);
+    u1('w', u >= N ? 1 : doucement((v - W0[i]) / (W1[i] - W0[i]))); u1('t', t + 7); u1('am0', 1 - e); u1('pl', Q.pl * (1 - e)); u1('gp', -.018 * (1 - s) * (1 - s) * 2);
     u1('op', q > .94 ? 1 - doucement((q - .94) / .32) : 1); g.drawArrays(g.TRIANGLES, 0, 3); if (e > 0 && !nu0) { nu0 = 1; o.style.background = 'none'; if (I0) I0.remove(); }
   }
 })();

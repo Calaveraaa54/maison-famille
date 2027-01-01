@@ -1,5 +1,5 @@
 // Tondeuses en folie, les images : pièces modelées, circuits, pilotes, objets, étincelles. Une seule matière pour tout, donc très peu de travail pour le téléphone.
-import * as K from './kit.js?v=134'; import * as R from '../kart-regles.js?v=134';
+import * as K from './kit.js?v=135'; import * as R from '../kart-regles.js?v=135';
 const { T, mel, borne } = K, PI = Math.PI, V0 = new URL(import.meta.url).searchParams.get('v') || '', C3 = c => new T.Color(c);
 // ---- Les paquets de pièces ----
 const PQ = {}, MG = {};
