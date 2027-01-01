@@ -51,3 +51,4 @@ Ouverture, fond de l'accueil et image Notre maison (v105, dossier jeux/vue) : ma
 Haute vaisselle (v107, dossier jeux/vaisselle) : porcelaine, table, montgolfiere, satellite et nuages dessines et calcules pour le projet avec Blender.
 La derniere part (v108, dossier jeux/pizza) : pizza, ingredients, nappe et couverts modelises et calcules pour le projet avec Blender.
 Poulet en cavale (v109, dossier jeux/cavale) : village et personnages modeles en pate et calcules image par image pour le projet avec Blender.
+Covered By Your Grace (album.woff2) : Kimberly Geswein, SIL Open Font License 1.1
