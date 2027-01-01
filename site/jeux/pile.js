@@ -1,5 +1,5 @@
 // Haute vaisselle : une nature morte qui monte jusqu'à la Lune. Vraie porcelaine calculée en studio, empilée à la main, dessinée à plat.
-import * as SO from './sons.js?v=127';
+import * as SO from './sons.js?v=128';
 export const plat = 1; // ce jeu se dessine sur sa propre toile, sans moteur 3D
 const V = new URL(import.meta.url).searchParams.get('v') || '', PI = Math.PI, al = Math.random, bor = (x, a, b) => x < a ? a : x > b ? b : x, mel = (a, b, t) => a + (b - a) * t, vers = (a, b, v, dt) => a + (b - a) * (1 - Math.exp(-v * dt)), SIN = Math.sin(13 * PI / 180), COS = Math.cos(13 * PI / 180);
 const FORMES = [['plate', .30], ['creuse', .39], ['bol', .60], ['plat', .25], ['feston', .34]], MOTIFS = ['delft', 'or', 'basque', 'jardin', 'gres'], POIDS = [0, 0, 0, 1, 1, 2, 3, 3, 4, 4], R0 = 1, NID = .80; // NID : une assiette se niche un peu dans celle du dessous
@@ -14,6 +14,7 @@ export function demarrer(x0) { X = x0; if (!cv || !cv.isConnected) { cv = docume
 export function taille() { const b = X.racine.getBoundingClientRect(); dp = Math.min(devicePixelRatio || 1, X.ctx?.dpr || 2.5); W = b.width; H = b.height; for (const c of [cv, tr, t2]) { c.width = Math.round(W * dp); c.height = Math.round(H * dp); } cv.style.cssText = `position:absolute;inset:0;width:${W}px;height:${H}px;pointer-events:none`; U = Math.min(W * .305, H * .16); }
 const hud = () => X.demo || X.hud(`<b class="asc">${n}</b>`);
 function nouvelle() { const o = assiette(X.demo ? n + 2 : n, r), s = al() < .5 ? 1 : -1, am = bor((W / 2 / U - r * .6), 1.1, 2.6); o.y = haut + .62; cour = { o, s, p: 0, v: Math.min(5.4, 2 + n * .055), am, d: 0 }; }
+export function ajouter(j) { gh[j.k] = { j, n: 0, m: 0, y: 0 }; }
 export const partez = () => { parti = 1; if (cour) cour.p = 0; }, score = () => n, etat = () => `${n}|`;
 export function action(a) { if (['touche', 'saut', 'bas', 'haut'].includes(a)) poser(); }
 function poser() { if (!parti || perdu || !cour || cour.d) return; cour.d = .0001; cour.y0 = cour.o.y; if (!X.demo) X.son.note(420, .08, 'sine', .07, 250); }

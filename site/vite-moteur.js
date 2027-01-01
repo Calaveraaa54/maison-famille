@@ -1,5 +1,5 @@
 // Le dernier débarrasse : les règles, sans affichage. Le chronomètre tourne sur le téléphone de chacun, à partir du moment où SA question s'affiche : une connexion lente ne fait perdre personne.
-// Évènements : dpret {m, v} · dgo {m, g, L, Q} · drep {m, i, x, ms} · dpasse {m, i, q} · dclore {m} · dbilan {m, …} · dchat {x}. Aucun ne porte le protocole de l'autre jeu, qui les ignore donc.
+// Évènements : dpret {m, v} · dgo {m, g, L, Q} · drep {m, i, x, ms} · dpasse {m, i, q} · djoin {m} · dclore {m} · dbilan {m, …} · dchat {x}. Aucun ne porte le protocole de l'autre jeu, qui les ignore donc.
 export const MIN2 = 2, NB = 5, MAX = 16, SILENCE = 24 * 36e5;
 // Une partie compte cinq questions. Les toutes premières en comptaient dix : elles restent lisibles.
 const NBS = [5, 10], nbDe = M => M.Q?.length || NB;
@@ -19,6 +19,7 @@ export function lire2(E, now = Date.now()) {
   const P = new Map(), man = m => { if (!P.has(m)) P.set(m, { m, pret: {}, go: null, rep: {}, clos: 0, der: 0, bilan: null }); return P.get(m); };
   for (const e of [...E].sort((x, y) => x.t - y.t || (x.id < y.id ? -1 : 1))) { const j = e.j, m = +j?.m; if (!j || !(m > 0) || typeof j.k !== 'string' || j.k[0] !== 'd') continue; const M = man(m);
     if (j.k === 'dpret') M.pret[e.par] = j.v ? e.t : 0; else if (j.k === 'dgo') { if (!M.go && Array.isArray(j.L) && new Set(j.L).size >= MIN2 && Array.isArray(j.Q) && NBS.includes(j.Q.length) && j.Q.every(qOk)) { M.go = { g: String(j.g), L: [...new Set(j.L.map(String))], Q: j.Q, par: e.par, t: e.t }; M.der = e.t; } }
+    else if (j.k === 'djoin') { /* quelqu'un s'assoit en cours de repas : il joue à partir de la question en cours, les précédentes comptent zéro */ const G = M.go; if (!G || M.clos || G.L.includes(e.par) || G.L.length >= MAX || e.t - M.der > SILENCE) continue; const n = Math.min(...G.L.map(k => Object.keys(M.rep[k] || {}).length)); if (n >= G.Q.length) continue; G.L.push(e.par); const R = M.rep[e.par] = {}; for (let i = 0; i < n; i++) R[i] = { x: -1, ms: delai(i, G.Q[i]), saut: 1, t: e.t }; M.der = Math.max(M.der, e.t); }
     else if (j.k === 'drep') { const i = +j.i; if (!M.go || !M.go.L.includes(e.par) || !(i >= 0 && i < M.go.Q.length) || M.clos || e.t - M.der > SILENCE) continue; const R = M.rep[e.par] ||= {}; if (R[i] || i && !R[i - 1]) continue; R[i] = { x: [0, 1, 2].includes(j.x) ? j.x : -1, ms: Math.max(0, Math.min(+j.ms || 0, delai(i, M.go.Q[i]))), t: e.t }; M.der = Math.max(M.der, e.t); }
     else if (j.k === 'dpasse') { const i = +j.i, q = String(j.q); if (!M.go || !M.go.L.includes(q) || q === e.par || !(i >= 0 && i < M.go.Q.length) || M.clos) continue; const R = M.rep[q] ||= {}; if (R[i] || i && !R[i - 1]) continue; R[i] = { x: -1, ms: delai(i, M.go.Q[i]), saut: 1, t: e.t }; M.der = Math.max(M.der, e.t); }
     else if (j.k === 'dclore') { if (M.go && !M.clos) M.clos = e.t; } else if (j.k === 'dbilan') M.bilan ||= { ...j, t: e.t }; }
