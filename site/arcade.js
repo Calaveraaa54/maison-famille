@@ -1,6 +1,6 @@
 // Les jeux d'action : un même cadre (menu, salon, départ commun, fantômes des autres, podium, records), et chaque jeu avec son monde à lui.
 // Pendant une partie, chacun envoie sa position quelques fois par seconde ; la carte est tirée de la même graine, donc identique pour tous.
-import { attente } from './scene.js?v=132'; import { dire } from './arcade-mots.js?v=132';
+import { attente } from './scene.js?v=133'; import { dire } from './arcade-mots.js?v=133';
 const V = new URL(import.meta.url).searchParams.get('v') || '', J0 = s => { try { return JSON.parse(s); } catch { return null; } }, lu = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, garde = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
 export function creerArcade(o, J) {
   const { h, icone: i } = o, pre = `tr-ar-${J.k}-`, moi = () => o.moi(), att = ms => new Promise(f => setTimeout(f, ms)); let d = null, ctx = null, boucle = 0, etat = '', P = null, bat = 0, vusGo = '', sig0 = 0, dernierMoi = 0, minut = 0, vj = null;

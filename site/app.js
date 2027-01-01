@@ -1,17 +1,17 @@
-import { analyser } from './analyse.mjs?v=132';
-import { brancherPrivees } from './arcade-mots.js?v=132'; import { creerPresence } from './presence.js?v=132'; import { AFF2 } from './scene.js?v=132'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=132'; import * as FT from './famille.js?v=132';
-import { melanger, surLbc } from './melange.js?v=132';
-import { monter as monterCiel } from './vueciel.js?v=132';
-import { creerVisites } from './visite.js?v=132'; import { creerZone, jauge, suivreJauge } from './zone.js?v=132';
-import { rever, embleme } from './songe.js?v=132';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=132';
-import { creerJeu } from './jeu.js?v=132';
-import { GUIDE, MANUEL } from './textes.js?v=132';
-import * as AL from './alertes.js?v=132'; import * as INSTALLER from './installer.js?v=132';
-import * as HU from './humour.js?v=132';
-import * as LB from './lbc.js?v=132'; import * as VIV from './vivant.js?v=132';  import { creerToc } from './toctoc.js?v=132'; import { creerVecu } from './vecu.js?v=132'; import { passer, avecPhoto } from './passage.js?v=132'; import * as LOGO from './logo.js?v=132'; import * as LX from './lieux.js?v=132'; import * as KB from './clavier.js?v=132'; import { poserVilles } from './villes.js?v=132';
-import * as IN from './infos.js?v=132'; import { creerCourses } from './courses.js?v=132'; import { pasMaison } from './genre.js?v=132';
-import * as CM from './comparer.js?v=132'; import { poserEmojis } from './emojis.js?v=132'; poserEmojis(); import { creerVite } from './vite.js?v=132'; import { creerPatate, aimants } from './patate.js?v=132'; import { creerExcuse } from './excuse.js?v=132'; import * as SE from './seuil.js?v=132'; import { creerArcade } from './arcade.js?v=132'; import { creerPortes } from './portes-ui.js?v=132'; import { creerKart } from './kart-ui.js?v=132'; import { creerSurvie } from './relous-ui.js?v=132'; import { creerBulle } from './bulle.js?v=132'; import * as CLE from './cle.js?v=132'; import { creerInvitations } from './inviter.js?v=132'; import { tirer } from './tirer.js?v=132'; import * as RX from './reactions.js?v=132'; import * as FL from './filtres.js?v=132'; import { affinerFrais } from './frais.js?v=132';
+import { analyser } from './analyse.mjs?v=133';
+import { brancherPrivees } from './arcade-mots.js?v=133'; import { creerPresence } from './presence.js?v=133'; import { AFF2 } from './scene.js?v=133'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=133'; import * as FT from './famille.js?v=133';
+import { melanger, surLbc } from './melange.js?v=133';
+import { monter as monterCiel } from './vueciel.js?v=133';
+import { creerVisites } from './visite.js?v=133'; import { creerZone, jauge, suivreJauge } from './zone.js?v=133';
+import { rever, embleme } from './songe.js?v=133';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=133';
+import { creerJeu } from './jeu.js?v=133';
+import { GUIDE, MANUEL } from './textes.js?v=133';
+import * as AL from './alertes.js?v=133'; import * as INSTALLER from './installer.js?v=133';
+import * as HU from './humour.js?v=133';
+import * as LB from './lbc.js?v=133'; import * as VIV from './vivant.js?v=133';  import { creerToc } from './toctoc.js?v=133'; import { creerVecu } from './vecu.js?v=133'; import { passer, avecPhoto } from './passage.js?v=133'; import * as LOGO from './logo.js?v=133'; import * as LX from './lieux.js?v=133'; import * as KB from './clavier.js?v=133'; import { poserVilles } from './villes.js?v=133';
+import * as IN from './infos.js?v=133'; import { creerCourses } from './courses.js?v=133'; import { pasMaison } from './genre.js?v=133';
+import * as CM from './comparer.js?v=133'; import { poserEmojis } from './emojis.js?v=133'; poserEmojis(); import { creerVite } from './vite.js?v=133'; import { creerPatate, aimants } from './patate.js?v=133'; import { creerExcuse } from './excuse.js?v=133'; import * as SE from './seuil.js?v=133'; import { creerArcade } from './arcade.js?v=133'; import { creerPortes } from './portes-ui.js?v=133'; import { creerKart } from './kart-ui.js?v=133'; import { creerSurvie } from './relous-ui.js?v=133'; import { creerBulle } from './bulle.js?v=133'; import * as CLE from './cle.js?v=133'; import { creerInvitations } from './inviter.js?v=133'; import { tirer } from './tirer.js?v=133'; import * as RX from './reactions.js?v=133'; import * as FL from './filtres.js?v=133'; import { affinerFrais } from './frais.js?v=133';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
