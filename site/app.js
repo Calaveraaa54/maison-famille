@@ -1,16 +1,16 @@
-import { analyser } from './analyse.mjs?v=107';
-import { AFF2 } from './scene.js?v=107'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=107'; import * as FT from './famille.js?v=107';
-import { melanger, surLbc } from './melange.js?v=107';
-import { monter as monterCiel } from './vueciel.js?v=107';
-import { rever, embleme } from './songe.js?v=107';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=107';
-import { creerJeu } from './jeu.js?v=107';
-import { GUIDE, MANUEL } from './textes.js?v=107';
-import * as AL from './alertes.js?v=107'; import * as INSTALLER from './installer.js?v=107';
-import * as HU from './humour.js?v=107';
-import * as LB from './lbc.js?v=107'; import * as VIV from './vivant.js?v=107';  import { creerToc } from './toctoc.js?v=107'; import { creerVecu } from './vecu.js?v=107'; import { passer, avecPhoto } from './passage.js?v=107'; import * as LOGO from './logo.js?v=107'; import * as LX from './lieux.js?v=107'; import * as KB from './clavier.js?v=107';
-import * as IN from './infos.js?v=107'; import { creerCourses } from './courses.js?v=107'; import { pasMaison } from './genre.js?v=107';
-import * as CM from './comparer.js?v=107'; import { poserEmojis } from './emojis.js?v=107'; poserEmojis(); import { creerVite } from './vite.js?v=107'; import { creerPatate, aimants } from './patate.js?v=107'; import { creerExcuse } from './excuse.js?v=107'; import * as SE from './seuil.js?v=107'; import { creerArcade } from './arcade.js?v=107'; import { creerSurvie } from './relous-ui.js?v=107'; import { creerBulle } from './bulle.js?v=107'; import * as CLE from './cle.js?v=107'; import { creerInvitations } from './inviter.js?v=107'; import { tirer } from './tirer.js?v=107'; import * as RX from './reactions.js?v=107'; import * as FL from './filtres.js?v=107'; import { affinerFrais } from './frais.js?v=107';
+import { analyser } from './analyse.mjs?v=108';
+import { AFF2 } from './scene.js?v=108'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=108'; import * as FT from './famille.js?v=108';
+import { melanger, surLbc } from './melange.js?v=108';
+import { monter as monterCiel } from './vueciel.js?v=108';
+import { rever, embleme } from './songe.js?v=108';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=108';
+import { creerJeu } from './jeu.js?v=108';
+import { GUIDE, MANUEL } from './textes.js?v=108';
+import * as AL from './alertes.js?v=108'; import * as INSTALLER from './installer.js?v=108';
+import * as HU from './humour.js?v=108';
+import * as LB from './lbc.js?v=108'; import * as VIV from './vivant.js?v=108';  import { creerToc } from './toctoc.js?v=108'; import { creerVecu } from './vecu.js?v=108'; import { passer, avecPhoto } from './passage.js?v=108'; import * as LOGO from './logo.js?v=108'; import * as LX from './lieux.js?v=108'; import * as KB from './clavier.js?v=108';
+import * as IN from './infos.js?v=108'; import { creerCourses } from './courses.js?v=108'; import { pasMaison } from './genre.js?v=108';
+import * as CM from './comparer.js?v=108'; import { poserEmojis } from './emojis.js?v=108'; poserEmojis(); import { creerVite } from './vite.js?v=108'; import { creerPatate, aimants } from './patate.js?v=108'; import { creerExcuse } from './excuse.js?v=108'; import * as SE from './seuil.js?v=108'; import { creerArcade } from './arcade.js?v=108'; import { creerSurvie } from './relous-ui.js?v=108'; import { creerBulle } from './bulle.js?v=108'; import * as CLE from './cle.js?v=108'; import { creerInvitations } from './inviter.js?v=108'; import { tirer } from './tirer.js?v=108'; import * as RX from './reactions.js?v=108'; import * as FL from './filtres.js?v=108'; import { affinerFrais } from './frais.js?v=108';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -683,7 +683,7 @@ let cleOk = false; CLE.dispo().then(x => { cleOk = x; if (x && D && onglet === '
 async function poserCle() { try { if (await CLE.creer(F.code, moi, nomDe(moi))) { toast('C\'est fait. Désormais, tu entres avec ' + CLE.nomCle(), 'ok'); rendre(); if ($('profil').open) pageProfil(); } } catch (e) { if (e?.name !== 'NotAllowedError' && e?.name !== 'AbortError') toast('Ce téléphone n\'a pas pu l\'enregistrer. Rien n\'a changé pour toi.'); } }
 document.addEventListener('click', e => { if (e.target.closest('[data-cle]')) poserCle(); });
 // L'accueil vivant : de vraies maisons, de vraies assiettes, la réclame des jeux. Une seule image bouge à la fois.
-const PUBS = [['survie', 'La nuit des relous : tiens jusqu\'au matin'], ['cavale', 'Attrape le poulet !'], ['caddie', 'Traverse les murs !'], ['pile', 'Ça va tomber…'], ['pizza', 'Une part, huit gourmands'], ['teint', 'Trouve la bonne couleur'], ['jeu', 'Qui est le faux cousin ?'], ['vite', 'Le dernier débarrasse la table'], ['patate', 'Dessine, on dirait une patate'], ['excuse', 'C\'est pas moi, c\'est le chat !']], AFF = k => ({ jeu: 'jeux/vue/case-nuit-clair.webp', vite: 'jeu/mots/la-fourchette.webp', patate: 'jeu/mots/la-puree.webp', pizza: 'jeu/mots/la-pizza.webp', excuse: 'jeu/mots/x-chatboite.webp' }[k] || `jeux/${AFF2[k] || k}.webp`),
+const PUBS = [['survie', 'La nuit des relous : tiens jusqu\'au matin'], ['cavale', 'Attrape le poulet !'], ['caddie', 'Traverse les murs !'], ['pile', 'Ça va tomber…'], ['pizza', 'Une part, huit gourmands'], ['teint', 'Trouve la bonne couleur'], ['jeu', 'Qui est le faux cousin ?'], ['vite', 'Le dernier débarrasse la table'], ['patate', 'Dessine, on dirait une patate'], ['excuse', 'C\'est pas moi, c\'est le chat !']], AFF = k => ({ jeu: 'jeux/vue/case-nuit-clair.webp', vite: 'jeu/mots/la-fourchette.webp', patate: 'jeu/mots/la-puree.webp', excuse: 'jeu/mots/x-chatboite.webp' }[k] || `jeux/${AFF2[k] || k}.webp`),
   // Une autre affiche à chaque ouverture, et toutes passent avant qu'une seule revienne.
   PUBT = (() => { let v = ''; try { v = localStorage.getItem('pub1') || ''; } catch { } const L = [...PUBS]; for (let k = L.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [L[k], L[r]] = [L[r], L[k]]; } if (L[0][0] === v) L.push(L.shift()); try { localStorage.setItem('pub1', L[0][0]); } catch { } return L; })(), pubImg = (k, un) => k === 'survie' && un ? '<video muted loop playsinline autoplay preload="metadata" poster="jeux/relous.webp" src="jeux/m/film-relous.mp4"></video>' : `<img ${un ? 'src' : 'data-src'}="${AFF(k)}" alt="" draggable="false">`, CLINS = [a => `Un coup d'œil à ${a.commune} ?`, a => `${a.commune}, ${eu(a.couts.prix)}. On visite ?`, a => `Et si c'était ${a.commune} ?`, a => `${a.faits.terrain ? haM(a.faits.terrain) + ' de terrain' : 'De la place'} à ${a.commune}`]; let VR = null, VRk = '';
 const clin = a => CLINS[parseInt(a.id.slice(-3), 36) % CLINS.length](a), vraies = () => { if (D.vide) return []; if (VRk !== D.maj) { VRk = D.maj; const A = D.annonces.filter(a => ['pepite', 'etudier'].includes(a.avis) && a.photos.length > 3 && !masq(a.id) && !pris(a.id) && br('avis', a.id)[moi] !== 'non').sort((a, b) => b.note - a.note).slice(0, 26); VR = mel(A, 'clin' + Math.floor(Date.now() / 36e5)).slice(0, 4); } return VR; };

@@ -49,3 +49,4 @@ Police « Jersey 10 » et « Jersey 15 » : The Soft Type Project Authors, SIL O
 Ouverture, fond de l'accueil et image Notre maison (v105, dossier jeux/vue) : maison, grange, lac, champs, nuages et lumieres modelises et calcules pour le projet avec Blender. Moutons et lama : voir plus haut.
 
 Haute vaisselle (v107, dossier jeux/vaisselle) : porcelaine, table, montgolfiere, satellite et nuages dessines et calcules pour le projet avec Blender.
+La derniere part (v108, dossier jeux/pizza) : pizza, ingredients, nappe et couverts modelises et calcules pour le projet avec Blender.
