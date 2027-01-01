@@ -19,6 +19,7 @@ const M = {
     'mur-vitre': ['Par la fenêtre ! Comme un courant d\'air, avec des roulettes.', 'La fenêtre était propre. Était.', 'Et hop, un autre supermarché. Toujours pas de pain.', 'Double vitrage, simple caddie.'],
     'bouche': ['Boucherie Tranchant : la file d\'attente vient de disparaître.', 'Le boucher te suit. Il a un ticket à te rendre.', '« Et avec ceci ? » Avec ceci, la sortie.', 'Baisse la tête, le jambon ne le fera pas.'],
     'cuisine': ['Ça sent bon. Ça sent surtout le brûlé.', 'On ne court pas dans la cuisine ! On roule.', 'La soupe est prête. Le carrelage aussi.', 'Quelqu\'un a laissé le four allumé. Depuis hier.'],
+    coeur: ['Une vie de plus ! Garde-la au frais.', 'Un cœur tout neuf, rayon bien-être.', 'Et une vie, une ! Sans ticket.'],
     'vol': ['Tu voles ! Le caddie avait donc un rêve.', 'Mesdames, messieurs, nous survolons les yaourts.', 'Décollage immédiat, bagages non attachés !', 'Vu d\'en haut, c\'est encore plus mal rangé.'],
     attente: ['Personne. Le caddie, lui, a déjà une roue qui part à gauche.', 'On cherche encore un jeton pour les autres.', 'Les autres sont restés bloqués aux yaourts.', 'En attendant, le caddie grince. Il répète.', 'Ils arrivent. Ils sont « juste passés prendre du pain ».', 'La caisse numéro 4 va ouvrir. Un jour.'],
     pause: ['Le caddie est mal garé. Vite.', 'La musique du magasin, elle, ne s\'arrête jamais.', 'Pause au rayon literie. Bonne idée.', 'Profitez-en pour chercher votre liste.', 'Un vigile regarde. Souriez.'],

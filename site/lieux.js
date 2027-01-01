@@ -2,6 +2,7 @@
 export const net = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint');
 let C = []; export const poserCommunes = (L, deps = []) => { C = L.map(([n, cp, lat, lon, pop]) => ({ n, cp, lat, lon, pop, chez: deps.includes(cp.slice(0, 2)) ? 1 : 0, k: net(n), c: net(n).replace(/ /g, '') })); }, pret = () => C.length > 0;
 export const km = (a, b) => { const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return 6371 * Math.hypot(x, y); };
+export const proche = p => { let b = null, m = 1e9; for (const c of C) { const d = km(p, c); if (d < m) { m = d; b = c; } } return b; };
 const ecart = (a, b, max) => { if (Math.abs(a.length - b.length) > max) return 9; let p = Array.from({ length: b.length + 1 }, (_, i) => i), pp; for (let i = 1; i <= a.length; i++) { const l = [i]; for (let j = 1; j <= b.length; j++) l[j] = Math.min(p[j] + 1, l[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1]), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? pp[j - 2] + 1 : 99); pp = p; p = l; } return p[b.length]; };
 const ARTICLE = /^(?:la|le|les|l) /;
 // Communes proposées pendant la frappe, de la plus ressemblante à la moins ressemblante.

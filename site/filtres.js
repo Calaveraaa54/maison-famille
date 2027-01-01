@@ -1,6 +1,6 @@
 // Tous les filtres au même endroit : une règle par filtre, la même pour la liste, la carte et les nombres affichés à côté de chaque choix.
 // Règle commune : une valeur que l'annonce ne donne pas ne passe jamais un filtre qui la demande. Deux valeurs annoncées (« 3 ou 4 chambres ») : la plus favorable suffit, la carte montre les deux.
-import { surLbc } from './melange.js?v=122';
+import { surLbc } from './melange.js?v=123';
 const n0 = v => +v || 0, haut = (f, k) => Math.max(f?.[k + 'Haut'] || 0, f?.[k] || 0), oui = (a, id) => (a.criteres || []).some(c => c.id === id && c.etat === 'oui');
 export const prixDe = a => a.couts?.prix ? a.couts.prix + (a.couts.agence && (a.couts.frais === 1 || a.couts.frais?.etat === 'ensus') ? a.couts.agence : 0) : null;
 export const travauxDe = a => a.travaux?.bas != null && a.travaux.haut != null ? (a.travaux.bas + a.travaux.haut) / 2 : null;
@@ -66,6 +66,6 @@ export function compter(L, X, o, choix) {
 export function propre(f, choix) {
   const X = { ...f }; if (X.avis === 'pepite') { X.avis = 'bon'; X.crit = [...new Set([...cases(X), 'pepite'])].join(','); } if (!X.f2 && String(X.prix) === '150000') X.prix = '0';
   for (const k in choix) if (k !== 'avis' && actif(k, X[k])) { const V = choix[k].map(String), G = String(X[k]).split(',').filter(v => V.includes(v)); X[k] = G.length ? G.join(',') : VIDE[k]; }
-  for (const k in VIDE) X[k] = String(X[k] ?? VIDE[k]); X.crit = cases(X).join(','); if (!['bon', 'neuf', 'fav', 'tout', 'ecartee'].includes(X.avis)) X.avis = 'bon'; X.f2 = 1; return X;
+  for (const k in VIDE) X[k] = String(X[k] ?? VIDE[k]); X.crit = cases(X).join(','); if (!['bon', 'neuf', 'fav', 'visite', 'tout', 'ecartee'].includes(X.avis)) X.avis = 'bon'; X.f2 = 1; return X;
 }
 export { surLbc };

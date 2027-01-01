@@ -7,14 +7,14 @@ concurrency: { group: publier, cancel-in-progress: true }
 jobs:
   publier:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 50
     environment: { name: github-pages, url: '${{ steps.site1.outputs.page_url || steps.site2.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: node --test moteur/essais.test.mjs
-      - run: npm i --no-save --silent playwright@latest && npx playwright install --with-deps webkit > /dev/null && node moteur/safari.mjs && node moteur/epreuve.mjs 4
+      - run: npm i --no-save --silent playwright@latest && for k in 1 2 3; do timeout 420 npx playwright install --with-deps webkit > /dev/null && break; echo "installation lente, essai $k"; sudo pkill apt-get || true; sleep 5; done && node moteur/safari.mjs && node moteur/epreuve.mjs 4
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: site1
