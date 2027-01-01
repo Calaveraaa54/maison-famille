@@ -44,3 +44,6 @@ html.posee #ptd{height:var(--ecran,100dvh)}
 .ptm h1{font-size:clamp(38px,11.600vw,66px)!important;letter-spacing:-.035em!important;white-space:nowrap;text-shadow:0 3px 20px #000a!important}#ptd .ptw h2{font-size:30px}#ptd .ptg .s{border-radius:24px}
 #ptd[data-e=menu] .ptv{background:linear-gradient(#0d0920cc,#0d092000 20%,#0d092000 46%,#0d0920d9 62%,#0d0920f5 78%)!important}
 #ptd .ptY i{flex-wrap:wrap;justify-content:center;gap:3px}#ptd .ptY i u{width:9px;height:9px;border-radius:50%;background:#ffffff26}#ptd .ptY i u.on{background:var(--or)}
+
+.ptq.es{width:auto;padding:0 16px;font-size:17px;font-weight:700;color:#fff}
+.ptq.es{border-radius:25px}

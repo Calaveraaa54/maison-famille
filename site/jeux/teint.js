@@ -1,7 +1,7 @@
 // Ton sur ton : une couleur remplit l'écran, on cherche la même chez soi et on la prend en photo. Le plus proche gagne la manche.
 // L'écran est une peinture vivante, teinte de la couleur demandée ; la caméra est une fenêtre posée dedans, et la pastille coupée en deux compare en direct.
 // La mesure se fait dans le téléphone (couleur.js), sans aucun service extérieur.
-import { rvb, hex, lab, deLab, ecart, note, dominante, COULEURS, nommer, tirage } from './couleur.js?v=140';
+import { rvb, hex, lab, deLab, ecart, note, dominante, COULEURS, nommer, tirage } from './couleur.js?v=141';
 let X, T, K, t, mat, el, parti, t0, man = -1, phase = '', tir = [], res = {}, tot = 0, dernS, photo, dit = {}, finie, G = {}, tv, pl, vague = 0, vagueV = 0, multi = 1, multiV = 1, teA, teB, cA, cB, demo;
 const REV = 3.5, CH = 25, h = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), maj = s => s[0].toUpperCase() + s.slice(1), encre = c => lab(rvb(c))[0] > 69 ? '#16161d' : '#ffffff', qs = s => el?.querySelector(s), qa = s => [...(el?.querySelectorAll(s) || [])], pct = n => Math.round(n);
 // ---- La caméra : ouverte une fois, gardée pour toutes les manches, coupée dès qu'on quitte le jeu. ----
@@ -87,3 +87,5 @@ function finir() { finie = 1; phase = 'fin'; multiV = 1; vagueV = 0; el.classNam
 const menage = () => { const k = X?.moi?.k; if (!k || !X.effacer) return; for (let z = 0; z < MAXP; z++) X.effacer(`f${z}-${k}`); X.effacer('r-' + k); };
 export const bilan = () => tir.length ? `<div class="tbi">${tir.map((c, n) => { const r = res[n]?.[X.moi.k]; return `<span style="--c1:${c.h};--c2:${r?.h || '#8d93a3'}"><span>${r ? imag(r) : ''}</span><i></i><b>${r ? pct(r.s) : 0}</b></span>`; }).join('')}</div>` : '';
 export function quitter() { arret(); if (X && !X.demo && !X.seul) menage(); el?.remove(); el = null; mat = null; phase = ''; }
+// Pour le banc d'essai : une trouvaille plausible, plus ou moins proche de la couleur demandée.
+export function fauxTir(n) { const c = tir[n], a = Math.random() ** 1.6 * 26, l = [c.l[0] + (Math.random() - .5) * a, c.l[1] + (Math.random() - .5) * a * 2, c.l[2] + (Math.random() - .5) * a * 2], h = hex(deLab(l)); return { s: note(ecart(c.l, l)), h, n: nommer(l).n }; }

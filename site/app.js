@@ -1,17 +1,17 @@
-import { analyser } from './analyse.mjs?v=140';
-import { surveiller } from './voile.js?v=140'; import { brancherPrivees } from './arcade-mots.js?v=140'; import { creerPresence } from './presence.js?v=140'; import { AFF2 } from './scene.js?v=140'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=140'; import * as FT from './famille.js?v=140';
-import { melanger, surLbc } from './melange.js?v=140';
-import { monter as monterCiel } from './vueciel.js?v=140';
-import { creerVisites } from './visite.js?v=140'; import { creerZone, jauge, suivreJauge } from './zone.js?v=140';
-import { rever, embleme } from './songe.js?v=140';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=140';
-import { creerJeu } from './jeu.js?v=140';
-import { GUIDE, MANUEL } from './textes.js?v=140';
-import * as AL from './alertes.js?v=140'; import * as INSTALLER from './installer.js?v=140';
-import * as HU from './humour.js?v=140';
-import * as LB from './lbc.js?v=140'; import * as VIV from './vivant.js?v=140';  import { creerToc } from './toctoc.js?v=140'; import { creerVecu } from './vecu.js?v=140'; import { passer, avecPhoto } from './passage.js?v=140'; import * as LOGO from './logo.js?v=140'; import * as LX from './lieux.js?v=140'; import * as KB from './clavier.js?v=140'; import { poserVilles } from './villes.js?v=140';
-import * as IN from './infos.js?v=140'; import { creerCourses } from './courses.js?v=140'; import { pasMaison } from './genre.js?v=140';
-import * as CM from './comparer.js?v=140'; import { poserEmojis } from './emojis.js?v=140'; poserEmojis(); import { creerVite } from './vite.js?v=140'; import { creerPatate, aimants } from './patate.js?v=140'; import { creerExcuse } from './excuse.js?v=140'; import * as SE from './seuil.js?v=140'; import { creerArcade } from './arcade.js?v=140'; import { creerPortes } from './portes-ui.js?v=140'; import { creerKart } from './kart-ui.js?v=140'; import { creerSurvie } from './relous-ui.js?v=140'; import { creerBulle } from './bulle.js?v=140'; import * as CLE from './cle.js?v=140'; import { creerInvitations } from './inviter.js?v=140'; import { tirer } from './tirer.js?v=140'; import * as RX from './reactions.js?v=140'; import * as FL from './filtres.js?v=140'; import { affinerFrais } from './frais.js?v=140';
+import { analyser } from './analyse.mjs?v=141';
+import { surveiller } from './voile.js?v=141'; import { brancherPrivees } from './arcade-mots.js?v=141'; import { creerPresence } from './presence.js?v=141'; import { AFF2 } from './scene.js?v=141'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=141'; import * as FT from './famille.js?v=141';
+import { melanger, surLbc } from './melange.js?v=141';
+import { monter as monterCiel } from './vueciel.js?v=141';
+import { creerVisites } from './visite.js?v=141'; import { creerZone, jauge, suivreJauge } from './zone.js?v=141';
+import { rever, embleme } from './songe.js?v=141';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=141';
+import { creerJeu } from './jeu.js?v=141';
+import { GUIDE, MANUEL } from './textes.js?v=141';
+import * as AL from './alertes.js?v=141'; import * as INSTALLER from './installer.js?v=141';
+import * as HU from './humour.js?v=141';
+import * as LB from './lbc.js?v=141'; import * as VIV from './vivant.js?v=141';  import { creerToc } from './toctoc.js?v=141'; import { creerVecu } from './vecu.js?v=141'; import { passer, avecPhoto } from './passage.js?v=141'; import * as LOGO from './logo.js?v=141'; import * as LX from './lieux.js?v=141'; import * as KB from './clavier.js?v=141'; import { poserVilles } from './villes.js?v=141';
+import * as IN from './infos.js?v=141'; import { creerCourses } from './courses.js?v=141'; import { pasMaison } from './genre.js?v=141';
+import * as CM from './comparer.js?v=141'; import { poserEmojis } from './emojis.js?v=141'; poserEmojis(); import { creerVite } from './vite.js?v=141'; import { creerPatate, aimants } from './patate.js?v=141'; import { creerExcuse } from './excuse.js?v=141'; import * as SE from './seuil.js?v=141'; import { creerArcade } from './arcade.js?v=141'; import { creerPortes } from './portes-ui.js?v=141'; import { creerKart } from './kart-ui.js?v=141'; import { creerSurvie } from './relous-ui.js?v=141'; import { creerBulle } from './bulle.js?v=141'; import * as CLE from './cle.js?v=141'; import { creerInvitations } from './inviter.js?v=141'; import { tirer } from './tirer.js?v=141'; import * as RX from './reactions.js?v=141'; import * as FL from './filtres.js?v=141'; import { affinerFrais } from './frais.js?v=141';
 surveiller();
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
@@ -686,7 +686,7 @@ $('profil').addEventListener('toggle', e => { if (e.target.matches?.('.blg')) bl
 $('profil').addEventListener('click', e => { const x = e.target.closest('[data-blx]'), c = e.target.closest('[data-blc]'); if (x) { ecrire('msgs/' + x.dataset.blx, null); HU.ajouts(blaguesA()); blO = 1; pageProfil(); } else if (c) navigator.clipboard?.writeText(blaguesA().map(y => `${y.t} (de ${nomDe(y.de)}${y.nom ? `, sur ${y.nom}` : ''}, ${HU.LIEUX[y.ou] || ''})`).join('\n')).then(() => toast('Copié'), () => { }); });
 // ---- Les jeux ----
 let versionJeu = () => { };
-const versJ = s => (L, t, c, cat = 'tour') => { if (L.length) AL.prevenirLes(L, cat, { t, c, u: '#' + s, s: cat === 'bavardages' ? s + '-m' : s }); }, OJ = { signaler: () => BUL?.maj(), evenements: jeuE, moi: () => moi, nomDe, av, icone: i, h, toast, partage: () => F.partage, qui: () => Object.keys(br('profils')), envoyer: j => ecrire('msgs/' + nouvelId(), JSON.stringify({ par: moi, t: Date.now(), texte: '', j })), effacer: id => ecrire('msgs/' + id, null), actualiser: f => { if (f) for (const k of Object.keys(sessionStorage)) if (k.startsWith('maj-')) sessionStorage.removeItem(k); return versionJeu(f); }, reactions, reagirJ: (id, e) => { if (br('votes', id)[moi]) ecrire(`votes/${id}/${moi}`, null); ecrire(`avis/${RX.cle(id)}/${moi}`, e ? RX.coder(e) : null); }, envolE: pluieE, blague: (k, x = {}) => HU.actif() ? HU.tirer(k, { p: moi ? nomDe(moi) : '', ...x }) : '', pousser: versJ('jeu') }, JEU = creerJeu(OJ);
+const versJ = s => (L, t, c, cat = 'tour') => { if (L.length) AL.prevenirLes(L, cat, { t, c, u: '#' + s, s: cat === 'bavardages' ? s + '-m' : s }); }, OJ = { admin: () => moi === 'sam', signaler: () => BUL?.maj(), evenements: jeuE, moi: () => moi, nomDe, av, icone: i, h, toast, partage: () => F.partage, qui: () => Object.keys(br('profils')), envoyer: j => ecrire('msgs/' + nouvelId(), JSON.stringify({ par: moi, t: Date.now(), texte: '', j })), effacer: id => ecrire('msgs/' + id, null), actualiser: f => { if (f) for (const k of Object.keys(sessionStorage)) if (k.startsWith('maj-')) sessionStorage.removeItem(k); return versionJeu(f); }, reactions, reagirJ: (id, e) => { if (br('votes', id)[moi]) ecrire(`votes/${id}/${moi}`, null); ecrire(`avis/${RX.cle(id)}/${moi}`, e ? RX.coder(e) : null); }, envolE: pluieE, blague: (k, x = {}) => HU.actif() ? HU.tirer(k, { p: moi ? nomDe(moi) : '', ...x }) : '', pousser: versJ('jeu') }, JEU = creerJeu(OJ);
 // Les questions sur la famille ne sont que dans l'espace privé, avec ses blagues.
 const priveesJ = (L, k = 'rapide') => HU.actif() ? [...new Set([...HU.privees(k, '')[1], ...L.flatMap(n => HU.privees(k, n)[0])])] : [];
 brancherPrivees(k => { if (!HU.actif()) return []; const [a, b] = HU.privees(k, nomDe(moi)); return [...a, ...a, ...b]; });

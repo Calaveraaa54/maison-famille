@@ -1,5 +1,5 @@
 // Haute vaisselle : une nature morte qui monte jusqu'à la Lune. Vraie porcelaine calculée en studio, empilée à la main, dessinée à plat.
-import * as SO from './sons.js?v=140';
+import * as SO from './sons.js?v=141';
 export const plat = 1; // ce jeu se dessine sur sa propre toile, sans moteur 3D
 const V = new URL(import.meta.url).searchParams.get('v') || '', PI = Math.PI, al = Math.random, bor = (x, a, b) => x < a ? a : x > b ? b : x, mel = (a, b, t) => a + (b - a) * t, vers = (a, b, v, dt) => a + (b - a) * (1 - Math.exp(-v * dt)), SIN = Math.sin(13 * PI / 180), COS = Math.cos(13 * PI / 180);
 const FORMES = [['plate', .30], ['creuse', .39], ['bol', .60], ['plat', .25], ['feston', .34]], MOTIFS = ['delft', 'or', 'basque', 'jardin', 'gres'], POIDS = [0, 0, 0, 1, 1, 2, 3, 3, 4, 4], R0 = 1, NID = .80; // NID : une assiette se niche un peu dans celle du dessous
@@ -55,7 +55,7 @@ function peindre(dt) { const vm = X.ctx.vm || 0, lg = W > H, ox = W / 2 + (lg ? 
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(tr, 0, 0); g.setTransform(dp, 0, 0, dp, 0, 0);
   for (const q of AN) { const k = 1 - (1 - q.t) ** 2, x = SX(q.x + pli(P.length - 1)), y = S(q.y + B0 + .2); g.strokeStyle = `rgba(255,236,190,${.9 * (1 - q.t)})`; g.lineWidth = 3.5 * (1 - q.t) + .5; g.beginPath(); g.ellipse(x, y, (q.r + k * .75) * U, (q.r + k * .75) * U * SIN, 0, 0, 7); g.stroke(); } for (const p of BR) { g.globalAlpha = bor(p.t * 2.5, 0, 1); g.fillStyle = p.c; const s = 2.4; g.fillRect(SX(p.x), S(p.y + B0), s, s); } g.globalAlpha = 1;
   // les autres joueurs : leur hauteur, en direct, sur le bord
-  const K = Object.values(gh); if (K.length && parti) { const hm = haut / Math.max(1, n) || .29; K.sort((a, b) => a.y - b.y); let bas = H; for (const z of K) { let y = bor(S(z.n * hm), 96, H - 40); if (bas - y < 32) y = bas - 32; bas = y; const m = `${z.j.nom}  ${z.n}`, l = g.measureText(m).width + 24, x = W - l - 10; g.globalAlpha = z.m ? .5 : 1; g.fillStyle = z.j.couleur; g.beginPath(); g.roundRect(x, y - 14, l, 28, 14); g.fill(); g.fillRect(x - 26, y - 1, 26, 2); g.fillStyle = '#fff'; g.fillText(m, x + 12, y + .5); g.globalAlpha = 1; } } }
+  const K = Object.values(gh); if (K.length && parti && !(perdu > 2.6)) { const hm = haut / Math.max(1, n) || .29; K.sort((a, b) => a.y - b.y); let bas = H; for (const z of K) { let y = bor(S(z.n * hm), 96, H - 40); if (bas - y < 32) y = bas - 32; bas = y; const m = `${z.j.nom}  ${z.n}`, l = g.measureText(m).width + 24, x = W - l - 10; g.globalAlpha = z.m ? .5 : 1; g.fillStyle = z.j.couleur; g.beginPath(); g.roundRect(x, y - 14, l, 28, 14); g.fill(); g.fillRect(x - 26, y - 1, 26, 2); g.fillStyle = '#fff'; g.fillText(m, x + 12, y + .5); g.globalAlpha = 1; } } }
 const X0 = al() * 3000;
 export function image(dt) { const b = X.racine.getBoundingClientRect(); if (Math.abs(b.width - W) > 1 || Math.abs(b.height - H) > 1) taille(); yc = perdu ? vers(yc, 0, 1.6, dt) : haut; yv = vers(yv, yc, perdu ? 9 : 3.2, dt); peindre(dt); }
 export function quitter() { SO.musique?.(0); cv?.remove(); cv = null; }

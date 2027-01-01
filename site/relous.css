@@ -85,3 +85,6 @@
 @media(min-width:800px) and (min-height:700px){.rlU button .rlG{width:70px!important;height:100px}.rlU button{grid-template-columns:70px 1fr}.rlJ .rlG{max-height:420px}}
 #rel .rlU button[aria-pressed=true] :is(b,small){color:#2a1206!important;text-shadow:none!important}
 #rel .rlar{display:grid;gap:3px;line-height:1.15}#rel .rlar small{display:block;font-weight:500;line-height:1.3;white-space:normal}
+
+.rlT .rlq.es{width:auto;min-width:72px;padding:0 14px;font-size:17px;font-weight:700;color:#fff}
+dialog[data-e=niv] .rlh,dialog[data-e=pause] .rlh{visibility:hidden}
