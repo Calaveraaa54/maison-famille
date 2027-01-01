@@ -1,17 +1,17 @@
-import { analyser } from './analyse.mjs?v=125';
-import { AFF2 } from './scene.js?v=125'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=125'; import * as FT from './famille.js?v=125';
-import { melanger, surLbc } from './melange.js?v=125';
-import { monter as monterCiel } from './vueciel.js?v=125';
-import { creerVisites } from './visite.js?v=125'; import { creerZone, jauge, suivreJauge } from './zone.js?v=125';
-import { rever, embleme } from './songe.js?v=125';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=125';
-import { creerJeu } from './jeu.js?v=125';
-import { GUIDE, MANUEL } from './textes.js?v=125';
-import * as AL from './alertes.js?v=125'; import * as INSTALLER from './installer.js?v=125';
-import * as HU from './humour.js?v=125';
-import * as LB from './lbc.js?v=125'; import * as VIV from './vivant.js?v=125';  import { creerToc } from './toctoc.js?v=125'; import { creerVecu } from './vecu.js?v=125'; import { passer, avecPhoto } from './passage.js?v=125'; import * as LOGO from './logo.js?v=125'; import * as LX from './lieux.js?v=125'; import * as KB from './clavier.js?v=125'; import { poserVilles } from './villes.js?v=125';
-import * as IN from './infos.js?v=125'; import { creerCourses } from './courses.js?v=125'; import { pasMaison } from './genre.js?v=125';
-import * as CM from './comparer.js?v=125'; import { poserEmojis } from './emojis.js?v=125'; poserEmojis(); import { creerVite } from './vite.js?v=125'; import { creerPatate, aimants } from './patate.js?v=125'; import { creerExcuse } from './excuse.js?v=125'; import * as SE from './seuil.js?v=125'; import { creerArcade } from './arcade.js?v=125'; import { creerPortes } from './portes-ui.js?v=125'; import { creerSurvie } from './relous-ui.js?v=125'; import { creerBulle } from './bulle.js?v=125'; import * as CLE from './cle.js?v=125'; import { creerInvitations } from './inviter.js?v=125'; import { tirer } from './tirer.js?v=125'; import * as RX from './reactions.js?v=125'; import * as FL from './filtres.js?v=125'; import { affinerFrais } from './frais.js?v=125';
+import { analyser } from './analyse.mjs?v=126';
+import { AFF2 } from './scene.js?v=126'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=126'; import * as FT from './famille.js?v=126';
+import { melanger, surLbc } from './melange.js?v=126';
+import { monter as monterCiel } from './vueciel.js?v=126';
+import { creerVisites } from './visite.js?v=126'; import { creerZone, jauge, suivreJauge } from './zone.js?v=126';
+import { rever, embleme } from './songe.js?v=126';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=126';
+import { creerJeu } from './jeu.js?v=126';
+import { GUIDE, MANUEL } from './textes.js?v=126';
+import * as AL from './alertes.js?v=126'; import * as INSTALLER from './installer.js?v=126';
+import * as HU from './humour.js?v=126';
+import * as LB from './lbc.js?v=126'; import * as VIV from './vivant.js?v=126';  import { creerToc } from './toctoc.js?v=126'; import { creerVecu } from './vecu.js?v=126'; import { passer, avecPhoto } from './passage.js?v=126'; import * as LOGO from './logo.js?v=126'; import * as LX from './lieux.js?v=126'; import * as KB from './clavier.js?v=126'; import { poserVilles } from './villes.js?v=126';
+import * as IN from './infos.js?v=126'; import { creerCourses } from './courses.js?v=126'; import { pasMaison } from './genre.js?v=126';
+import * as CM from './comparer.js?v=126'; import { poserEmojis } from './emojis.js?v=126'; poserEmojis(); import { creerVite } from './vite.js?v=126'; import { creerPatate, aimants } from './patate.js?v=126'; import { creerExcuse } from './excuse.js?v=126'; import * as SE from './seuil.js?v=126'; import { creerArcade } from './arcade.js?v=126'; import { creerPortes } from './portes-ui.js?v=126'; import { creerSurvie } from './relous-ui.js?v=126'; import { creerBulle } from './bulle.js?v=126'; import * as CLE from './cle.js?v=126'; import { creerInvitations } from './inviter.js?v=126'; import { tirer } from './tirer.js?v=126'; import * as RX from './reactions.js?v=126'; import * as FL from './filtres.js?v=126'; import { affinerFrais } from './frais.js?v=126';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -32,7 +32,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.
   addEventListener('popstate', e => { if (attendu0) { attendu0 = false; history.replaceState({ p: fond }, '', retourA || location.href); retourA = ''; return accorder(); } if (!e.state) { history.replaceState({ p: fond }, ''); return; } /* lien suivi vers une autre maison, pas un retour */ const n = e.state.p || 0; if (n >= fond && n >= pile.length) return; fond = n; retourT = Date.now(); while (pile.length > n) { const z = pile.pop(); if (z.open) z.close(); } }); }
 const url = u => /^https?:\/\//.test(u || '') ? h(u) : '#', J = s => { try { return typeof s === 'string' ? JSON.parse(s) : s; } catch { return null; } };
 // ---- Icônes (traits, dessinées ici : rien à charger) ----
-const IC = {
+const IC = { feuille: '<path d="M5 19c0-8 5-14 15-15 0 10-5 16-13 15M5 20c2-5 5-8 9-10"/>',
   coupe: '<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 4 1.500 5.500 3.500 6M17 6h3c0 4-1.500 5.500-3.500 6M12 15v4M8 20h8"/>',
   visage: '<path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16M9 9.4v1.2M15 9.4v1.2M12 9.4v3.4h-.9M9 15.4c1.8 1.5 4.2 1.5 6 0"/>',
   camera: '<path d="M4 7.5h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15V9A1.5 1.5 0 0 1 4 7.5zM16.5 10.8l5-2.8v8l-5-2.8"/>',
