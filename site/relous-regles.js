@@ -1,5 +1,5 @@
 // Les règles de « La nuit des relous », version dessinée au pixel : héros, relous, lieux, manches. Rien que des chiffres, testés à part. Une unité : un pixel du jeu (20 pixels = 1 mètre).
-import { DONS, appliquer } from './relous-dons.js?v=105'; export * from './relous-dons.js?v=105';
+import { DONS, appliquer } from './relous-dons.js?v=106'; export * from './relous-dons.js?v=106';
 // g : dessin du tir. cad : tirs par seconde. deg : dégâts. v : vitesse. port : portée. ty : couleur de la compétence (soin, attaque, garde, tour).
 export const HEROS = [
   { k: 'aventure', n: 'L\'Aventurière', s: 'f', arme: 'Canon scié', d: 'Quatre plombs à la fois. Redoutable de près.', role: 'Attaque', prix: 0, pv: 105, vit: 76, t: { g: 'plomb', cad: 1.15, deg: 6.2, v: 300, port: 96, nb: 4, ev: .15, pousse: 26, son: 'fusil', vs: .42 }, po: { k: 'feu', n: 'Feu d\'artifice', d: 'Une fusée explose là où ils sont le plus serrés.', cd: 16, i: 'fusee', ty: 'attaque' } },
