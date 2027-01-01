@@ -80,7 +80,7 @@
 
 /* ==== L'album de famille ==== */
 @font-face{font-family:Album;src:url(album.woff2) format('woff2');font-display:block;size-adjust:118%}
-#jeu{--encre:#f6f0e2;--nuit:#2b2420;--papier:#f3ebd9 url(jeu/papier-album.webp) 0 0/320px;--lo:#c93a2b;--ra:#2f7f52;--feu:linear-gradient(#d2402f,#b93023);--main:Album,'Segoe Print',cursive;--bord:radial-gradient(circle at 50% 50%,#000 2.1px,#0000 2.4px) -3px -3px/6px 6px repeat-x;color:var(--encre);background:#25201d}#jeu::backdrop{background:#25201d}
+#jeu{--encre:#f6f0e2;--nuit:#2b2420;--papier:#f3ebd9 url(jeu/papier-album.webp) 0 0/320px;--lo:#c93a2b;--ra:#2f7f52;--feu:linear-gradient(#d2402f,#b93023);--main:Gabarito,Inter,system-ui,sans-serif;--bord:radial-gradient(circle at 50% 50%,#000 2.1px,#0000 2.4px) -3px -3px/6px 6px repeat-x;color:var(--encre);background:#25201d}#jeu::backdrop{background:#25201d}
 .jfo{background:#25201d url(jeu/page-album.webp) 0 0/420px}.jfo::before{content:'';position:absolute;inset:0;background:radial-gradient(130% 80% at 50% 22%,#fff3dc17,#0000 60%),linear-gradient(90deg,#0009,#0000 26px,#fff1 27px,#0000 34px);}.jfo::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .9s}#jeu[data-fin=fam] .jfo::after{opacity:1;background:radial-gradient(90% 60% at 50% 18%,#e8b45a3d,#0000)}#jeu[data-fin=cou] .jfo::after{opacity:1;background:radial-gradient(100% 70% at 50% 18%,#c93a2b47,#0000)}
 /* la lettre au crayon */
 #jeu :is(h1,h2),#jeu .jh1>b,.jgr,.jdc b,.jdc em,.jit b,.jvg0 b,.jpe small,.jpc small,.jln b,.jcv>b,.jcm i,.jd3 b,.jeq h3,.jem b,.jbr b,.jpm b,.jpm strong,.jsl b,.jsl strong,.jsl em,.jht>b,.jha strong,.jmoi strong,.jve b,.jfm input,.jsc h3,.jp1 b,.jpk b,.jdv>small{font-family:var(--main);font-weight:400!important;letter-spacing:.005em!important}
@@ -129,3 +129,5 @@
 @media(min-width:760px){#jeu>:is(header,[class=jc],footer){max-width:680px}}
 #jeu .jh1>b{font-size:21px}@media(max-height:760px){#jeu .jfh h1{font-size:min(42px,10.300vw)}}@media(max-height:700px){.jac .jev{display:none}.jac{justify-content:center}}
 @media(max-height:760px){#jeu .jfh h1{font-size:min(42px,9.500vw)}}
+
+/* La police lisible de l'application : pleine, droite, la même partout. */#jeu :is(h1,h2){font-weight:700!important;letter-spacing:-.025em!important}#jeu :is(.jln b,.jd3 b,.jcv b,.jbr b,.jh1 b,.jso strong,.jla b,.jpk b){font-weight:700!important}

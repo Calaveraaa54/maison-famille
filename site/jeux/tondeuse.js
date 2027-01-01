@@ -1,5 +1,5 @@
 // Tondeuses en folie : une course de tondeuses à travers la campagne. L'herbe haute rend du temps, les virages chargent le turbo, et chaque record de la famille est planté au bord de la route.
-import * as K from './kit.js?v=128'; import * as SO from './sons.js?v=128'; import * as R from '../tondeuse-regles.js?v=128';
+import * as K from './kit.js?v=129'; import * as SO from './sons.js?v=129'; import * as R from '../tondeuse-regles.js?v=129';
 const { T, mat, pose, boite, cyl, boule, caps, fondre, doux, mel, borne } = K, V0 = new URL(import.meta.url).searchParams.get('v') || '', PI = Math.PI, LG = R.LARGE;
 let X, A, W, pris, scene, cam, t, moi, gh, doigt, cmd, touches, lum, ciel, blocs, pr, feu, drap, hudE, fin0, tr, cs, teinte0, moteur, loin, nues, annonce, sol0, dernierH, soleil, phare, vues = 0;
 const joue = (k, v, o) => { if (!X.demo && !X.son.muet) SO.joue(k, v, o); };

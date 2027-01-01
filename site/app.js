@@ -1,17 +1,17 @@
-import { analyser } from './analyse.mjs?v=128';
-import { brancherPrivees } from './arcade-mots.js?v=128'; import { creerPresence } from './presence.js?v=128'; import { AFF2 } from './scene.js?v=128'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=128'; import * as FT from './famille.js?v=128';
-import { melanger, surLbc } from './melange.js?v=128';
-import { monter as monterCiel } from './vueciel.js?v=128';
-import { creerVisites } from './visite.js?v=128'; import { creerZone, jauge, suivreJauge } from './zone.js?v=128';
-import { rever, embleme } from './songe.js?v=128';
-import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=128';
-import { creerJeu } from './jeu.js?v=128';
-import { GUIDE, MANUEL } from './textes.js?v=128';
-import * as AL from './alertes.js?v=128'; import * as INSTALLER from './installer.js?v=128';
-import * as HU from './humour.js?v=128';
-import * as LB from './lbc.js?v=128'; import * as VIV from './vivant.js?v=128';  import { creerToc } from './toctoc.js?v=128'; import { creerVecu } from './vecu.js?v=128'; import { passer, avecPhoto } from './passage.js?v=128'; import * as LOGO from './logo.js?v=128'; import * as LX from './lieux.js?v=128'; import * as KB from './clavier.js?v=128'; import { poserVilles } from './villes.js?v=128';
-import * as IN from './infos.js?v=128'; import { creerCourses } from './courses.js?v=128'; import { pasMaison } from './genre.js?v=128';
-import * as CM from './comparer.js?v=128'; import { poserEmojis } from './emojis.js?v=128'; poserEmojis(); import { creerVite } from './vite.js?v=128'; import { creerPatate, aimants } from './patate.js?v=128'; import { creerExcuse } from './excuse.js?v=128'; import * as SE from './seuil.js?v=128'; import { creerArcade } from './arcade.js?v=128'; import { creerPortes } from './portes-ui.js?v=128'; import { creerSurvie } from './relous-ui.js?v=128'; import { creerBulle } from './bulle.js?v=128'; import * as CLE from './cle.js?v=128'; import { creerInvitations } from './inviter.js?v=128'; import { tirer } from './tirer.js?v=128'; import * as RX from './reactions.js?v=128'; import * as FL from './filtres.js?v=128'; import { affinerFrais } from './frais.js?v=128';
+import { analyser } from './analyse.mjs?v=129';
+import { brancherPrivees } from './arcade-mots.js?v=129'; import { creerPresence } from './presence.js?v=129'; import { AFF2 } from './scene.js?v=129'; import { rejoindre, famille as F, demarrer, ecrire, nouvelId, slug, params, photo, envoyerPhoto, relire } from './famille.js?v=129'; import * as FT from './famille.js?v=129';
+import { melanger, surLbc } from './melange.js?v=129';
+import { monter as monterCiel } from './vueciel.js?v=129';
+import { creerVisites } from './visite.js?v=129'; import { creerZone, jauge, suivreJauge } from './zone.js?v=129';
+import { rever, embleme } from './songe.js?v=129';
+import { dedoublonner, regler as reglerDoublons } from './doublons.js?v=129';
+import { creerJeu } from './jeu.js?v=129';
+import { GUIDE, MANUEL } from './textes.js?v=129';
+import * as AL from './alertes.js?v=129'; import * as INSTALLER from './installer.js?v=129';
+import * as HU from './humour.js?v=129';
+import * as LB from './lbc.js?v=129'; import * as VIV from './vivant.js?v=129';  import { creerToc } from './toctoc.js?v=129'; import { creerVecu } from './vecu.js?v=129'; import { passer, avecPhoto } from './passage.js?v=129'; import * as LOGO from './logo.js?v=129'; import * as LX from './lieux.js?v=129'; import * as KB from './clavier.js?v=129'; import { poserVilles } from './villes.js?v=129';
+import * as IN from './infos.js?v=129'; import { creerCourses } from './courses.js?v=129'; import { pasMaison } from './genre.js?v=129';
+import * as CM from './comparer.js?v=129'; import { poserEmojis } from './emojis.js?v=129'; poserEmojis(); import { creerVite } from './vite.js?v=129'; import { creerPatate, aimants } from './patate.js?v=129'; import { creerExcuse } from './excuse.js?v=129'; import * as SE from './seuil.js?v=129'; import { creerArcade } from './arcade.js?v=129'; import { creerPortes } from './portes-ui.js?v=129'; import { creerSurvie } from './relous-ui.js?v=129'; import { creerBulle } from './bulle.js?v=129'; import * as CLE from './cle.js?v=129'; import { creerInvitations } from './inviter.js?v=129'; import { tirer } from './tirer.js?v=129'; import * as RX from './reactions.js?v=129'; import * as FL from './filtres.js?v=129'; import { affinerFrais } from './frais.js?v=129';
 const $ = i => document.getElementById(i), h = s => String(s ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`), nf = n => Number(n).toLocaleString('fr-FR'), eu = n => nf(n) + '\u00a0€', kE = n => n >= 1000 ? Math.round(n / 1000) + ' k€' : eu(n), pl = (n, m) => `${nf(n)} ${m}${n > 1 ? 's' : ''}`;
 // ---- Fenêtres : personne ne reste bloqué ----
 // Sur téléphone et tablette, une fiche ouverte est une vraie page : c'est la page qui défile, donc la barre et les onglets du navigateur restent accessibles.
@@ -118,7 +118,7 @@ function barre() { const n = nonLus(), e = evts().filter(x => x.t > luE()).lengt
 // Chaque carte et chaque bloc se pose en douceur quand il arrive à l'écran.
 const voirO = 'IntersectionObserver' in window ? new IntersectionObserver(L => { for (const x of L) if (x.isIntersecting) { x.target.classList.add('la'); voirO.unobserve(x.target); } }, { rootMargin: '0px 0px -6% 0px' }) : null;
 function reveler() { if (!voirO || calme()) return; for (const e of document.querySelectorAll('.m:not([data-rv]),.tu:not([data-rv]),.sh:not([data-rv]),#fiche .d>.pr>*:not([data-rv]),#fiche .co2>*:not([data-rv])')) { e.dataset.rv = 1; if (e.getBoundingClientRect().top > innerHeight * .9) { e.classList.add('rv'); voirO.observe(e); } } }
-const LGA = LOGO.vivre($('acc').querySelector('.lo')), LGM = { ouvrir() { const z = $('mqa').querySelector('.embp'); z.classList.remove('lue'); void z.offsetWidth; z.classList.add('lue'); } }; $('mqa').querySelector('.lo').outerHTML = LOGO.PASTILLE;
+const LGA = LOGO.vivre($('acc').querySelector('.logoF')), LGM = { ouvrir() { const z = $('mqa').querySelector('.embp'); z.classList.remove('lue'); void z.offsetWidth; z.classList.add('lue'); } }; $('mqa').querySelector('.logoF').outerHTML = LOGO.PASTILLE;
 // Toucher le logo : la porte s'ouvre, le lama s'avance, et on est à l'accueil.
 function parLaPorte() { try { navigator.vibrate?.(8); } catch { } if (onglet === 'accueil') { LGM.ouvrir(); return aller('accueil'); } LGA.ouvrir(); aller('accueil'); }
 let sansVT = 0; const fondu = f => !sansVT && document.startViewTransition && !document.getElementById('ouv') && !calme() && !document.hidden ? (t => { t.ready.catch(() => { }); t.finished.catch(() => { }); })(document.startViewTransition(f)) : f();
