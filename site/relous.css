@@ -68,3 +68,6 @@
 .rlW2 [aria-pressed=true]{background:#8a4d12!important}.rlW2 button:active{transform:scale(.97)}
 .rlj.pret b{box-shadow:inset 0 -6px #d9b98a,0 0 0 3px #1d1029,0 0 0 6px #ffd95e}
 @media(max-height:720px){.rlJ .rlr{display:none}}
+
+/* Le pouvoir : ce qu'il fait se lit avant de choisir, et son bouton dit toujours où il en est. */
+.rlyj{max-width:440px;margin:2px auto 4px;text-align:left}.rlK>b{position:absolute;inset:0;display:grid;place-items:center;font:700 34px/1 Gabarito,sans-serif;color:#fff;text-shadow:0 2px 0 #150b20,0 0 8px #150b20;pointer-events:none}.rlK>i:nth-last-child(2){position:absolute;inset:0;background:#150b20c9;transform-origin:50% 0;transform:scaleY(calc(1 - var(--p)))}.rlK.non{animation:rlnon .3s}@keyframes rlnon{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.rlK.parti{animation:rlpa .35s}@keyframes rlpa{40%{transform:scale(1.2);filter:brightness(1.8)}}
