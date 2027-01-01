@@ -42,3 +42,6 @@ Ouverture et accueil (v98) : maison et lac modelises pour le projet ; lama et ag
 
 Courses, la table et l'assiette (plats/) : rendu fait pour l'application. Bois d'après « woodAlbedo », BabylonJS Assets, CC BY 4.0. Coupelle d'olives : « Iridescent Dish with Olives », Eric Chadwick, Wayfair LLC, CC BY 4.0. Tasse : Poly Haven et Eric Chadwick, CC0. Lumière : « apartment », Poly Haven, CC0 (pmndrs/assets).
 Photos des plats : Unsplash, auteur cité sous chaque recette ; le plat est présenté dans l'assiette de la maison.
+
+La nuit des relous (2D) : dessins, décors, personnages et cartes entièrement générés pour le projet.
+Police « Jersey 10 » et « Jersey 15 » : The Soft Type Project Authors, SIL Open Font License 1.1.
