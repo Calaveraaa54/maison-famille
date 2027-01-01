@@ -1,6 +1,7 @@
 // Vrais enregistrements (domaine public), lus par le moteur audio du téléphone, plus trois instruments fabriqués ici : les pets, la chanteuse, et la musique qui monte.
 let ac = null, sortie = null, mu = null; const B = new Map(), der = new Map(), V = new URL(import.meta.url).searchParams.get('v') || ''; let muet = false; try { muet = localStorage.getItem('ar-muet') === '1'; } catch { }
 export const reveil = () => { try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); const c = ac.createDynamicsCompressor(); c.threshold.value = -16; c.ratio.value = 7; sortie = ac.createGain(); sortie.gain.value = muet ? 0 : .9; sortie.connect(c).connect(ac.destination); } ac.resume?.(); } catch { } };
+export const contexte = () => ac && sortie ? { ac, sortie } : null;
 export const estMuet = () => muet, couper = m => { muet = m; try { localStorage.setItem('ar-muet', m ? '1' : '0'); } catch { } if (sortie) sortie.gain.value = m ? 0 : .9; if (m) try { speechSynthesis.cancel(); } catch { } };
 export const charger = L => Promise.all(L.map(async k => { if (B.has(k)) return; B.set(k, null); try { const r = await fetch(`jeux/s/${k}.mp3?v=${V}`), b = await r.arrayBuffer(); B.set(k, b); } catch { B.delete(k); } }));
 const tampon = k => { const b = B.get(k); if (!b) return null; if (b instanceof ArrayBuffer) { B.set(k, 0); ac.decodeAudioData(b.slice(0)).then(x => B.set(k, x), () => B.delete(k)); return null; } return b; };

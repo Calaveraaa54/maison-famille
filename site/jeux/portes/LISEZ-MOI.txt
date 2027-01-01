@@ -1,0 +1,3 @@
+Personnages, monstres, armes, portes, coeurs : « 16x16 DungeonTileset II » de 0x72 (CC0), https://0x72.itch.io/dungeontileset-ii
+Sols, murs, obstacles, liquides, icônes des cadeaux : dessinés pour cette application (outils/portes/atlas.py).
+Police : Silkscreen, licence SIL Open Font (LICENCE-police.txt).
