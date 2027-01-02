@@ -1,6 +1,6 @@
 // La suite du monde des relous : les six nouveaux pouvoirs, les versions de chaque pouvoir, les pièges du décor, et ce qu'on va chercher (colis, courant).
 // Règle d'or : tout se voit pareil chez tout le monde. Les dégâts viennent du téléphone de celui qui a lancé (m), l'état des relous (assommé, attiré, ralenti) de celui qui fait vivre la partie, et chacun calcule ce qu'il reçoit lui-même.
-import { alea } from './relous-cartes.js?v=146'; import { piegesDe, missionDe, tourDe } from '../relous-regles.js?v=146';
+import { alea } from './relous-cartes.js?v=147'; import { piegesDe, missionDe, tourDe } from '../relous-regles.js?v=147';
 const PI = Math.PI, hyp = Math.hypot, al = Math.random, r0 = Math.round, bor = (v, a, b) => v < a ? a : v > b ? b : v;
 export const TYPES = ['voiture', 'fuite', 'bottes', 'vague', 'neige', 'arbre', 'geyser', 'faille'];
 export function greffe(c) {

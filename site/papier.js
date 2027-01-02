@@ -1,5 +1,5 @@
 // Les documents à garder ou à imprimer : le menu de la semaine, la liste de courses, les recettes, ou tout ensemble. Du vrai papier : fonds tirés des photos des plats, assiettes, petits aliments en relief. Aucun fond blanc.
-import { emojiDe, EMR } from './aliments.js?v=146';
+import { emojiDe, EMR } from './aliments.js?v=147';
 const V = new URL(import.meta.url).searchParams.get('v') || '', K = 7, b64 = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); const B = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let k = 0; k < B.length; k += 8192) s += String.fromCharCode(...B.subarray(k, k + 8192)); return btoa(s); };
 const lib = () => window.jspdf ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = `pdf/jspdf.js?v=${V}`; s.onload = ok; s.onerror = ko; document.head.append(s); });
 const cache = new Map(), charger = u => { if (!u) return Promise.resolve(null); if (cache.has(u)) return cache.get(u); const p = new Promise(ok => { const i = new Image(); i.crossOrigin = 'anonymous'; const t = setTimeout(() => ok(null), 9000); i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); ok(null); }; i.src = u; }); cache.set(u, p); return p; };
