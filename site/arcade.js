@@ -1,6 +1,6 @@
 // Les jeux d'action : un même cadre (menu, salon, départ commun, fantômes des autres, podium, records), et chaque jeu avec son monde à lui.
 // Pendant une partie, chacun envoie sa position quelques fois par seconde ; la carte est tirée de la même graine, donc identique pour tous.
-import { bancA, rnd, un } from './essai.js?v=144'; import { attente } from './scene.js?v=144'; import { dire } from './arcade-mots.js?v=144';
+import { bancA, rnd, un } from './essai.js?v=145'; import { attente } from './scene.js?v=145'; import { dire } from './arcade-mots.js?v=145';
 const V = new URL(import.meta.url).searchParams.get('v') || '', J0 = s => { try { return JSON.parse(s); } catch { return null; } }, ES = { mem: null }, lu = (k, d) => { if (ES.mem && !/son$|muet/.test(k)) return k in ES.mem ? ES.mem[k] : d; try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, garde = (k, v) => { if (ES.mem && !/son$|muet/.test(k)) { ES.mem[k] = JSON.parse(JSON.stringify(v ?? null)); return; } try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
 export function creerArcade(o0, J) { const o = bancA(o0, ES), B = o.banc, MI = J.micro, CA = MI ? 'micro' : 'camera';
   const { h, icone: i } = o, pre = `tr-ar-${J.k}-`, moi = () => o.moi(), att = ms => new Promise(f => setTimeout(f, ms)); let d = null, ctx = null, boucle = 0, etat = '', P = null, bat = 0, vusGo = '', sig0 = 0, dernierMoi = 0, minut = 0, vj = null;

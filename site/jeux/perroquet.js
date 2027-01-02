@@ -1,5 +1,5 @@
 // Le perroquet : on écoute un son, chacun l'imite à son tour, puis on réécoute tout le monde. La note est calculée pour de vrai, à partir du son enregistré.
-import * as E from './perroquet-ecoute.js?v=144'; import { programme, SONS, TITRES } from './perroquet-sons.js?v=144';
+import * as E from './perroquet-ecoute.js?v=145'; import { programme, SONS, TITRES } from './perroquet-sons.js?v=145';
 export const plat = 1, sansPause = true, NBM = 3;
 const V = new URL(import.meta.url).searchParams.get('v') || '', h = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), borne = (v, a, b) => v < a ? a : v > b ? b : v, pct = n => Math.round(n), now = () => performance.now(), dodo = ms => new Promise(f => setTimeout(f, ms));
 let X, el, man = -1, phase = '', P = [], res = {}, tot = 0, finie = 0, O = [], t0 = 0, G = {}, jeton = 0, tp = '', niv = 0, nivV = 0, dit = {}, B = {}, studio = null;
