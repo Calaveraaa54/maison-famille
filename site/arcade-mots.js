@@ -49,6 +49,22 @@ const M = {
     perd: ['{n} a tondu plus loin. Et plus droit.', '{n} t\'attend à l\'arrivée, avec une limonade.', '{n} dit que c\'est le chapeau. C\'est peut-être le chapeau.', 'Derrière {n}, la vue est surtout verte.'],
     botte: ['La paille a gagné.', 'Une botte, ça se contourne.', 'Il y a du foin partout. Dans les oreilles aussi.', 'Le fermier a tout vu.'], mouton: ['Le mouton avait la priorité.', 'Bêê. Il n\'est pas content.', 'Il va bien. Il est juste vexé.', 'Un pull de moins cet hiver.'], perce: ['À travers la paille !', 'Livraison de foin express !', 'La botte n\'a rien vu venir.'], nain: ['Un nain de moins au jardin.', 'Il souriait encore.', 'Le nain était déjà là avant toi. Était.'], turbo: ['Turbo ! Le chapeau tient bon.', 'Trois chevaux, tous énervés !', 'Ça décoiffe la prairie !'], monrecord: ['Ton record est derrière toi !', 'Au-delà, c\'est de l\'herbe inconnue.', 'Nouveau territoire !'], panne: ['Plus une goutte.', 'Le réservoir est vide.', 'Et le silence revient sur la campagne.']
   },
+  perroquet: {
+    attente: ['Le perroquet s\'échauffe. Il fait « rrrr ».', 'Personne encore. Entraîne-toi sur la vache.', 'Les autres arrivent. Ils demandent si c\'est filmé. Non.', 'Préviens les voisins. Ou pas.'],
+    autre: ['Silence, l\'artiste se concentre.', 'Ne ris pas. Pas encore.', '{n} n\'a aucune dignité. C\'est parfait.', 'Retiens bien ce moment.', 'On écoute {n}. On juge après.', '{n} a répété. Ou pas du tout.'],
+    allez: ['Vas-y, personne ne regarde. Ils écoutent.', 'Plus tu attends, plus c\'est gênant.', 'Le perroquet, lui, l\'a fait du premier coup.', 'Allez, avec le ventre !'],
+    jury: ['Le jury délibère', 'Le perroquet prend des notes', 'On vérifie les oreilles', 'Le jury se ressaisit'],
+    top: ['Troublant. On a cru à l\'original.', 'Le perroquet demande un autographe.', 'C\'est un don. On ne sait pas pour quoi, mais c\'est un don.', 'Même le modèle doute.', 'À ne jamais refaire à un entretien d\'embauche.'],
+    bien: ['On reconnaît. De loin, mais on reconnaît.', 'Il y a du métier.', 'Le début était parfait. Le reste était courageux.', 'Le perroquet hoche la tête.', 'Ça se tient. À peu près.'],
+    bof: ['C\'était… un son.', 'Le perroquet regarde ailleurs.', 'L\'intention y était. Le reste, non.', 'Quelque part entre le modèle et un aspirateur.', 'On va dire que c\'est une interprétation libre.'],
+    loin: ['On a appelé un vétérinaire.', 'Le micro demande une pause.', 'Le voisin vient de fermer ses volets.', 'C\'était un autre son. Un autre monde, même.', 'Le perroquet a rendu ses plumes.'],
+    muet: ['Le silence. Un choix artistique.', 'Rien. Mais avec beaucoup de conviction.', 'Le mime, c\'est l\'autre jeu.'],
+    manche: ['Le perroquet est formel.', 'Les oreilles sifflent encore.', 'Aucun animal n\'a été blessé. Juste des tympans.', 'On ne pourra pas désentendre ça.'],
+    pause: ['Repose ta voix.'],
+    record: ['Ta voix vient de dépasser ta réputation.', 'Record ! Tu peux animer les anniversaires.', 'Le perroquet cherche un autre travail.'],
+    fin: ['Ta voix a des couleurs. Surtout du rouge.', 'Encore ? La Walkyrie n\'attend que toi.', 'Bois un verre d\'eau. Tu l\'as mérité.', 'Tu as fait de la peine à un coq.'],
+    gagne: ['Meilleure imitation, pire voisin.', 'Tu gagnes. Tes cordes vocales, non.', 'Le trophée est à toi. La honte aussi.', 'Tu as du coffre, et aucune gêne.'],
+    perd: ['{n} gagne. Et va le refaire à table.', '{n} était plus coq que toi.', 'Battu par {n}. Au cri.', '{n} a tout donné. Surtout le ridicule.'] },
   teint: {
     attente: ['Personne. Ils font semblant de chercher leurs lunettes.', 'Range un peu : tes adversaires vont voir ton salon.', 'Profites-en pour repérer les coussins.', 'Les autres arrivent. Ils cachent le linge sale.', 'On attend. Regarde bien tes murs, ils vont servir.', 'Ils ont dit « deux minutes ». Donc un quart d\'heure.'],
     pause: ['Ne range rien. Ça peut servir.'],

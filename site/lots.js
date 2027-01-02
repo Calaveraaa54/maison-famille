@@ -1,7 +1,7 @@
 // Le jour de cuisine, proposé tout fait : les plats qui partagent les mêmes courses, le même four et la même planche. Sans écran, pour être vérifié seul.
-import { convient, traits, deFond, enG, pourRepas } from './courses-moteur.js?v=142';
-import { deroule, ustensiles, USTENSILES } from './avance-moteur.js?v=142';
-import { saison } from './menu-moteur.js?v=142';
+import { convient, traits, deFond, enG, pourRepas } from './courses-moteur.js?v=143';
+import { deroule, ustensiles, USTENSILES } from './avance-moteur.js?v=143';
+import { saison } from './menu-moteur.js?v=143';
 const VALEUR = { bv: 5, po: 4, fl: 2.4, fr: 1.8, ep: 1.6, sg: 1.6, bo: 1 }, PEU = { oignon: .9, ail: .4, citron: .8, persil: 1, oeuf: .8, beurre: .5, lait: .6 };
 const four = r => r.m.includes('four') && r.k > 0;
 // Ce que deux plats ou plus ont en commun dans le caddie, le plus utile d'abord.
